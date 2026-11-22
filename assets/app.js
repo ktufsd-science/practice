@@ -30,10 +30,10 @@
   // released Grade 5 or Grade 8 clusters whose science that grade has already
   // learned (the "grades" list in clusters/index.json, built by tools/build-index.js).
   const GRADE_NOTE = {
-    3: 'Most clusters come from past Grade 5 state tests; clusters marked in yellow are KTUFSD practice clusters. They only use science you learn in Grade 3, but the reading is written for Grade 5.',
-    4: 'Most clusters come from past Grade 5 state tests; clusters marked in yellow are KTUFSD practice clusters. They only use science you learn by the end of Grade 4, but the reading is written for Grade 5.',
-    6: 'Most clusters come from past Grade 8 state tests; clusters marked in yellow are KTUFSD practice clusters. They only use science you learn in Grade 6.',
-    7: 'Most clusters come from past Grade 8 state tests; clusters marked in yellow are KTUFSD practice clusters. They only use science you learn by the end of Grade 7.'
+    3: 'Most question sets come from past Grade 5 state tests. Sets marked in yellow are KTUFSD practice questions. They only use science you learn in Grade 3, but the reading is written for Grade 5.',
+    4: 'Most question sets come from past Grade 5 state tests. Sets marked in yellow are KTUFSD practice questions. They only use science you learn by the end of Grade 4, but the reading is written for Grade 5.',
+    6: 'Most question sets come from past Grade 8 state tests. Sets marked in yellow are KTUFSD practice questions. They only use science you learn in Grade 6.',
+    7: 'Most question sets come from past Grade 8 state tests. Sets marked in yellow are KTUFSD practice questions. They only use science you learn by the end of Grade 7.'
   };
   const onTab = (c, g) => (c.grades || [c.grade]).includes(g);
 
@@ -67,19 +67,19 @@
           ${[3, 4, 5, 6, 7, 8].map(g => `<button type="button" data-g="${g}" aria-pressed="${grade === g}">Grade ${g}</button>`).join('')}
         </div>
         ${GRADE_NOTE[grade] ? `<p class="grade-note">${GRADE_NOTE[grade]}</p>` : ''}
-        <h2 class="step"><span>2</span> Find the cluster your teacher gave you</h2>
-        <label class="find"><span class="sr">Cluster name</span>
-          <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="Type the cluster name, for example Meerkats">
+        <h2 class="step"><span>2</span> Find the questions your teacher gave you</h2>
+        <label class="find"><span class="sr">Name of the question set</span>
+          <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="Type the name, for example Meerkats">
         </label>
-        <div class="cluster-list" id="grid" role="list"><p class="empty-note">Loading clusters...</p></div>
-        <p class="home-foot">Your answers are saved only in this browser on this Chromebook. Nothing is sent anywhere. Most clusters on this site are released New York State Elementary-Level or Intermediate-Level Science Test clusters (New York State Education Department). Clusters marked in yellow as KTUFSD practice clusters are practice questions, not state test questions. The screen is modeled on the NYS computer-based test so students can practice with its tools. This site is not affiliated with NYSED, NWEA, or Questar.</p>
+        <div class="cluster-list" id="grid" role="list"><p class="empty-note">Loading question sets...</p></div>
+        <p class="home-foot">Your answers are saved only in this browser on this Chromebook. Nothing is sent anywhere. Most question sets on this site are released New York State Elementary-Level or Intermediate-Level Science Test questions (New York State Education Department). Sets marked in yellow as KTUFSD practice questions are not state test questions. The screen is modeled on the NYS computer-based test so students can practice with its tools. This site is not affiliated with NYSED, NWEA, or Questar.</p>
         <details class="privacy">
           <summary>Privacy statement</summary>
           <p>This site does not collect, store, or share any student information. There are no accounts, no logins, no name or email fields, no surveys, and no tracking or analytics of any kind. The site sets no cookies and loads nothing from other websites.</p>
           <p>While a student works, the answers, notes, and tool settings are saved in that student's own browser on that device so the work is not lost if the page closes. That information is never sent to the school, the teacher, or anyone else. It can be erased at any time with the Start over button or by clearing the browser's site data.</p>
           <p>To turn in work, the student copies a results summary and pastes it into a teacher's assignment in Canvas. The summary has no name on it. Canvas, not this site, identifies the student.</p>
           <p>This site is hosted on GitHub Pages. Like any web host, GitHub may keep standard server logs, such as the network address of a device that loads the page. This site cannot see those logs, does not use them, and has no way to connect them to a student. Text-to-speech, if a student turns it on, uses the voice built into the device or browser.</p>
-          <p>Clusters labeled "Released NYS test" are released New York State Elementary-Level or Intermediate-Level Science Test clusters. Clusters labeled "KTUFSD practice cluster" (shown in yellow) use public domain images and real data and are not official state test questions. The site is a classroom practice tool for Ken-Ton Union Free School District science students and teachers.</p>
+          <p>Question sets labeled "Released NYS test" are released New York State Elementary-Level or Intermediate-Level Science Test questions. Sets labeled "KTUFSD practice questions" (shown in yellow) use public domain images and real data and are not official state test questions. The site is a classroom practice tool for Ken-Ton Union Free School District science students and teachers.</p>
         </details>
       </div></main>`;
     app.append(home);
@@ -92,8 +92,8 @@
       const q = norm(find.value);
       const shown = list.filter(c => !q || norm(c.title).includes(q) || c.title.toLowerCase().includes(find.value.trim().toLowerCase()));
       grid.innerHTML = '';
-      if (!list.length) { grid.innerHTML = `<p class="empty-note">No Grade ${grade} clusters have been added yet.</p>`; return; }
-      if (!shown.length) { grid.innerHTML = `<p class="empty-note">No Grade ${grade} cluster matches "${esc(find.value)}". Check the spelling, or make sure you picked the right grade.</p>`; return; }
+      if (!list.length) { grid.innerHTML = `<p class="empty-note">No Grade ${grade} question sets have been added yet.</p>`; return; }
+      if (!shown.length) { grid.innerHTML = `<p class="empty-note">No Grade ${grade} question set matches "${esc(find.value)}". Check the spelling, or make sure you picked the right grade.</p>`; return; }
       shown.forEach(c => {
         const st = store.get('state:' + c.id);
         const inProg = st && !st.submitted && Object.keys(st.answers || {}).length;
@@ -101,7 +101,7 @@
         const authored = c.source === 'ktufsd';
         const row = h('div', { class: 'cluster-row' + (authored ? ' authored' : ''), role: 'listitem' });
         row.innerHTML = `<div class="cr-name"><h3>${c.title}</h3>
-          <div class="meta"><span class="src-tag${authored ? ' authored' : ''}">${authored ? 'KTUFSD practice cluster' : 'Released NYS test'}</span> ${!authored && c.year ? `${c.year}${c.grade !== grade ? ` Grade ${c.grade}` : ''} NYS test` : ''}${c.numbers ? ` · Questions ${c.numbers}` : ''} · ${c.questions} questions</div></div>
+          <div class="meta"><span class="src-tag${authored ? ' authored' : ''}">${authored ? 'KTUFSD practice questions' : 'Released NYS test'}</span> ${!authored && c.year ? `${c.year}${c.grade !== grade ? ` Grade ${c.grade}` : ''} NYS test` : ''}${c.numbers ? ` · Questions ${c.numbers}` : ''} · ${c.questions} questions</div></div>
           <div class="cr-actions"></div>`;
         const act = row.querySelector('.cr-actions');
         if (inProg) act.append(h('span', { class: 'progress-tag' }, 'In progress'));
@@ -134,7 +134,7 @@
       paint();
       find.focus();
     } catch (e) {
-      grid.innerHTML = `<p class="empty-note">The cluster list could not be loaded. Check your internet connection and refresh the page.</p>`;
+      grid.innerHTML = `<p class="empty-note">The list of question sets could not be loaded. Check your internet connection and refresh the page.</p>`;
     }
   }
 
@@ -171,7 +171,7 @@
     app.innerHTML = '<div class="home"><div class="home-main"><div class="wrap"><p class="empty-note">Loading test...</p></div></div></div>';
     let cl;
     try { cl = await loadJSON(`clusters/${id}/cluster.json`); }
-    catch (e) { app.innerHTML = '<div class="home"><div class="home-main"><div class="wrap"><p class="empty-note">This cluster could not be loaded.</p><p><a href="#/">Back to clusters</a></p></div></div></div>'; return; }
+    catch (e) { app.innerHTML = '<div class="home"><div class="home-main"><div class="wrap"><p class="empty-note">These questions could not be loaded.</p><p><a href="#/">Back to the list</a></p></div></div></div>'; return; }
     let state = preview ? null : store.get('state:' + id);
     const resuming = state && !state.submitted && (Object.keys(state.answers).length || state.idx);
     if (!state || state.submitted) { state = freshState(); if (cl.split != null) state.split = Math.max(0, SPLITS.indexOf(cl.split)) ; }
@@ -261,7 +261,7 @@
         <div class="test-name">${T.name}</div>
         <div class="top-links"><button type="button" id="dir-link">Directions</button><button type="button" id="signout">II/ Sign out</button></div>
       </div>
-      ${T.cl.source === 'ktufsd' ? '<div class="authored-strip" role="note">KTUFSD practice cluster</div>' : ''}
+      ${T.cl.source === 'ktufsd' ? '<div class="authored-strip" role="note">KTUFSD practice questions</div>' : ''}
       <div class="nav-bar">
         <button class="btn-review" type="button" id="review">Review</button>
         <h1 id="qtitle" aria-live="polite"></h1>
@@ -683,18 +683,18 @@
       const selfPts = selfItems.reduce((a, x) => a + (+st.selfScores[x.it.n] || 0), 0);
       const scored = selfItems.filter(x => st.selfScores[x.it.n] != null).length;
       card.innerHTML = `<h2>${cl.title}: Grade ${cl.grade} Science</h2>
-        ${cl.source === 'ktufsd' ? '<p class="authored-strip in-card" role="note">KTUFSD practice cluster</p>' : ''}
+        ${cl.source === 'ktufsd' ? '<p class="authored-strip in-card" role="note">KTUFSD practice questions</p>' : ''}
         <div class="meta">Submitted ${new Date(st.submittedAt || Date.now()).toLocaleString()}</div>
         ${showKey ? `<p class="score-big">${autoPts + selfPts} / ${totalPts} points</p>
         <p>${auto.length} question${auto.length === 1 ? ' was' : 's were'} scored automatically. ${selfItems.length ? `${selfItems.length} written or model question${selfItems.length === 1 ? '' : 's'} need${selfItems.length === 1 ? 's' : ''} you to check your work against the scoring guide below (${scored} of ${selfItems.length} checked).` : ''}</p>`
         : `<p>You answered ${res.filter(x => x.s !== 'blank').length} of ${cl.items.length} questions. Your teacher will go over the answers with you.</p>`}
         <div class="row no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button type="button" class="btn-primary" id="r-home">Back to clusters</button>
+          <button type="button" class="btn-primary" id="r-home">Back to the list</button>
           <button type="button" class="btn-plain" id="r-again">Try again</button>
           <button type="button" class="btn-plain" id="r-print">Print</button>
         </div>`;
       card.querySelector('#r-home').addEventListener('click', () => { location.hash = '#/'; });
-      card.querySelector('#r-again').addEventListener('click', () => { if (confirm('Clear your answers and try this cluster again?')) { store.del('state:' + id); location.hash = '#/test/' + id; } });
+      card.querySelector('#r-again').addEventListener('click', () => { if (confirm('Clear your answers and try these questions again?')) { store.del('state:' + id); location.hash = '#/test/' + id; } });
       card.querySelector('#r-print').addEventListener('click', () => window.print());
       paintExtras();
     };
@@ -770,8 +770,8 @@
       const L = [];
       L.push('NYS SCIENCE PRACTICE RESULTS');
       L.push(cl.source === 'ktufsd'
-        ? `Cluster: ${cl.title} (Grade ${cl.grade}, KTUFSD practice cluster, not an official NYS test)`
-        : `Cluster: ${cl.title} (Grade ${cl.grade}, ${cl.year} test, questions ${cl.items[0].n} to ${cl.items[cl.items.length - 1].n})`);
+        ? `Question set: ${cl.title} (Grade ${cl.grade}, KTUFSD practice questions, not an official NYS test)`
+        : `Question set: ${cl.title} (Grade ${cl.grade}, ${cl.year} test, questions ${cl.items[0].n} to ${cl.items[cl.items.length - 1].n})`);
       L.push(`Completed: ${new Date(st.submittedAt || Date.now()).toLocaleString()}`);
       if (showKey) {
         L.push(`Score: ${tot} of ${totalPts} points` + (selfItems.length ? ` (written answers are scored by the student against the ${cl.source === 'ktufsd' ? 'KTUFSD' : 'official'} scoring guide${open ? `; ${open} not checked yet` : ''})` : ''));
