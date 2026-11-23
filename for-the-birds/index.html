@@ -271,6 +271,8 @@ body[data-support="off"] section[data-part^="Session 2"] .fb{display:none!import
 @media print{.nudge,dialog.gate,.checkpoint{display:none!important}}
 #ra-fb{width:20px;height:20px}
 
+.rabar .ra-help{flex-basis:100%;padding:6px 10px;background:#FFF3B0;border-left:4px solid #C9A400;color:#273540;font-weight:600}
+
 </style>
 
 
@@ -288,6 +290,7 @@ body[data-support="off"] section[data-part^="Session 2"] .fb{display:none!import
 <button class="btn" id="ra-page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span>Read this page</span></button>
 <button class="btn sec" id="ra-pause" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span>Pause</span></button>
 <button class="btn sec" id="ra-stop" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span>Stop</span></button>
+<button class="btn sec" id="ra-cant" type="button" aria-expanded="false" aria-controls="ra-help">Can't hear it?</button>
 <details class="read-opts"><summary>Reading settings</summary><button class="btn sec" id="ra-click" aria-pressed="false" title="When this is on, click any sentence to hear it">Click to read</button>
 <label class="sr-only" for="ra-rate">Reading speed</label><select id="ra-rate"><option value="0.75">Slow</option><option value="0.9">A little slow</option><option value="1" selected>Normal speed</option><option value="1.2">Fast</option></select>
 <label class="sr-only" for="ra-voice">Voice</label><select id="ra-voice"></select>
@@ -297,6 +300,7 @@ body[data-support="off"] section[data-part^="Session 2"] .fb{display:none!import
 <div class="sep" aria-hidden="true"></div>
 <div class="grp2" id="mywork"><span class="lbl">My work</span><button class="btn" id="savefile" type="button">Save to a file</button><button class="btn sec" id="openfile" type="button">Open a file</button><span class="filestat" id="filestat" role="status" aria-live="polite"></span></div>
 <input type="file" id="ulfile" accept=".json,application/json" class="hide" aria-label="Choose a saved For the Birds file">
+<div class="ra-help hide" id="ra-help" role="status"><b id="ra-help-lead">Can't hear the reading?</b> <span id="ra-help-text"></span> <button class="btn sec" id="ra-again" type="button">Try again</button></div>
 <span class="sm-t hide" id="ra-none">Read aloud is not available in this browser. Try Chrome.</span>
 </div></div>
 
@@ -1516,7 +1520,71 @@ buildQ10(); bindAll(document); paintChips(); paintSort(); calc("t1"); calc("t2")
 (function(){
  var SS=window.speechSynthesis, P=window.__prefs, savePrefs=window.__savePrefs;
  if(!SS||typeof SpeechSynthesisUtterance==="undefined"){ $("#ra-controls").classList.add("hide"); $("#ra-none").classList.remove("hide"); return; }
- var queue=[], playing=false, paused=false, curEl=null, token=0;
+ // <read-aloud-engine>
+ // READ ALOUD ENGINE (2026-11-22). Source of truth: ktufsd/shared/read-aloud-engine.js. It is pasted word for word
+ // into For the Birds (for-the-birds/site/app.js) and the practice site (questar-practice/assets/tools.js) by
+ // ktufsd/shared/install-read-aloud.py; edit this file and rerun that script, never the pasted copies. Reviewed by Codex.
+ // What it guards against, because students reported hearing nothing:
+ //  - one long utterance being cut off or dropped: text is read in pieces of at most 200 characters
+ //  - a late event from an earlier piece touching the current one: every attempt has its own identity and timers
+ //  - speech that never starts (dropped after a cancel, a stuck engine, a blocked voice): one retry with the
+ //    browser's default voice, then onFail, so the page can show help and a Try again button (a fresh tap)
+ //  - speech that starts but never reports its end: a timer based on the piece's length moves on
+ //  - the code undoing a student's Pause: the pause choice is tracked and every timer stops while paused
+ // The first speak() always runs inside the click that started it, which phones and tablets require.
+ function makeSpeaker(o){
+  var SS=window.speechSynthesis, queue=[], cur=null, gen=0, userPaused=false, state="idle";
+  function setState(s){ if(s!==state){ state=s; if(o.onState) o.onState(s); } }
+  function kill(a){ if(!a) return; a.dead=true; clearTimeout(a.startT); clearTimeout(a.doneT); }
+  function engineCancel(){ try{ if(SS.speaking||SS.pending||SS.paused) SS.cancel(); }catch(e){} }
+  function stop(){ gen++; queue=[]; userPaused=false; kill(cur); cur=null; engineCancel(); setState("idle"); }
+  function fail(kind,a){ var rest=[a.item].concat(queue); stop(); if(o.onFail) o.onFail(kind,rest); }
+  function armStart(a){ clearTimeout(a.startT); a.startT=setTimeout(function(){ if(a.dead||a.started||userPaused) return; if(a.tries<1) retry(a); else fail("nostart",a); },2500); }
+  function armDone(a){ clearTimeout(a.doneT);
+   var words=a.item.text.split(/\s+/).length, ms=Math.round(words/(2.2*(a.rate||1))*1800)+5000;
+   a.doneT=setTimeout(function(){ if(a.dead||userPaused) return; kill(a); cur=null; engineCancel(); next(a.g); },ms); }
+  function retry(a){ kill(a); cur=null; engineCancel(); var g=a.g;
+   setTimeout(function(){ if(g!==gen) return; if(userPaused){ queue.unshift(a.item); return; } attempt(a.item,g,a.tries+1); },250); }
+  function attempt(item,g,tries){
+   var u=new SpeechSynthesisUtterance(item.text), a={item:item,g:g,tries:tries,u:u,started:false,dead:false,rate:o.getRate()};
+   cur=a; u.rate=a.rate; u.volume=1; u.lang="en-US";
+   var v=tries===0?o.getVoice():null; if(v) u.voice=v;   // the retry lets the browser pick its own voice
+   u.onstart=function(){ if(a.dead) return; a.started=true; clearTimeout(a.startT); if(!userPaused) armDone(a); };
+   u.onend=function(){ if(a.dead) return; kill(a); cur=null; next(g); };
+   u.onerror=function(e){ if(a.dead) return; var err=e&&e.error;
+    if(err==="not-allowed"){ fail("tap",a); return; }
+    if(!a.started&&tries<1){ retry(a); return; }
+    fail(a.started?"stalled":"nostart",a); };
+   if(o.onItem&&tries===0) o.onItem(item);
+   try{ if(SS.paused) SS.resume(); }catch(e){}   // left paused by an earlier read, never by the student (userPaused is false here)
+   SS.speak(u); armStart(a); }
+  function next(g){ if(g!==gen||userPaused) return; var item=queue.shift(); if(!item){ setState("idle"); return; } attempt(item,g,0); }
+  return {
+   play:function(items){ stop(); queue=items.slice(); if(!queue.length) return; setState("playing"); next(gen); },
+   stop:stop,
+   pause:function(){ if(state!=="playing") return; userPaused=true; if(cur){ clearTimeout(cur.startT); clearTimeout(cur.doneT); } try{ SS.pause(); }catch(e){} setState("paused"); },
+   resume:function(){ if(state!=="paused") return; userPaused=false; setState("playing"); try{ SS.resume(); }catch(e){}
+    if(cur&&!cur.dead){ if(cur.started) armDone(cur); else armStart(cur); } else next(gen); },
+   state:function(){ return state; }
+  };
+ }
+ // Pieces of at most 200 characters: whole sentences when they fit, then whole words, then a hard cut.
+ function splitForSpeech(t){
+  var out=[], buf="";
+  function push(s){ s=s.trim(); if(/[a-z0-9]/i.test(s)) out.push(s); }
+  (t.match(/[^.!?]+[.!?]*/g)||[t]).forEach(function(p){
+   if(p.length>200){ if(buf){ push(buf); buf=""; } var w="";
+    p.split(/(\s+)/).forEach(function(x){ while(x.length>200){ if(w){ push(w); w=""; } push(x.slice(0,200)); x=x.slice(200); }
+     if((w+x).length>200){ push(w); w=x; } else w+=x; });
+    buf=w; return; }
+   if((buf+p).length>200&&buf){ push(buf); buf=p; } else buf+=p; });
+  if(buf) push(buf);
+  return out;
+ }
+ // Words shown when a student cannot hear the reading.
+ var CANT_HEAR="Turn up the volume. Check that sound is going to your speakers or headphones, and that this tab is not muted. On an iPhone or iPad, also try turning Silent mode off.";
+ // </read-aloud-engine>
+ var playing=false, paused=false, curEl=null;
  var rateSel=$("#ra-rate"), voiceSel=$("#ra-voice"), fbBox=$("#ra-fb");
  if(P.rate) rateSel.value=P.rate; fbBox.checked=P.fb!==false;
  rateSel.addEventListener("change",function(){P.rate=rateSel.value;savePrefs();});
@@ -1526,6 +1594,9 @@ buildQ10(); bindAll(document); paintChips(); paintSort(); calc("t1"); calc("t2")
   voiceSel.innerHTML=vs.map(function(v,i){return '<option value="'+i+'">'+v.name.replace(/^(Google|Microsoft) /,"")+'</option>';}).join("");
   voiceSel._v=vs; var pick=-1;
   if(P.voice) vs.forEach(function(v,i){ if(v.name===P.voice) pick=i; });
+  // Voices stored on the device come first: online voices can be blocked on school wifi and then fail with no sound.
+  if(pick<0) vs.forEach(function(v,i){ if(pick<0&&v.localService&&/en-US/i.test(v.lang)&&/Google|Samantha|Aria|Jenny/i.test(v.name)) pick=i; });
+  if(pick<0) vs.forEach(function(v,i){ if(pick<0&&v.localService&&/en-US/i.test(v.lang)) pick=i; });
   if(pick<0) vs.forEach(function(v,i){ if(pick<0&&/en-US/i.test(v.lang)&&/Google|Samantha|Aria|Jenny/i.test(v.name)) pick=i; });
   if(pick<0) vs.forEach(function(v,i){ if(pick<0&&/en-US/i.test(v.lang)) pick=i; });
   voiceSel.value=String(Math.max(0,pick)); }
@@ -1551,17 +1622,25 @@ buildQ10(); bindAll(document); paintChips(); paintSort(); calc("t1"); calc("t2")
   return out.join("");
  }
  function clean(t){ return t.replace(/_{2,}/g," blank ").replace(/cm²/g," square centimeters").replace(/(\d)\s*cm\b/g,"$1 centimeters").replace(/\bcm\b/g,"centimeters").replace(/km\/hr/g,"kilometers per hour").replace(/\(g\)/g,"(grams)").replace(/\(m\)/g,"(meters)").replace(/\(in\)/g,"(inches)").replace(/(\d)\s*g\b/g,"$1 grams").replace(/(\d)\s*m\b/g,"$1 meters").replace(/\bHS-([A-Z]+)(\d)-(\d)/g,"H S $1 $2 dash $3").replace(/÷/g," divided by ").replace(/×/g," times ").replace(/(\.\s*){2,}/g,". ").replace(/([?!])\s*\./g,"$1").replace(/:\s*\./g,":").replace(/\s+/g," ").trim(); }
- function chunks(t){ var parts=t.match(/[^.!?]+[.!?]*/g)||[t], out=[], buf=""; parts.forEach(function(p){ if((buf+p).length>200&&buf){ out.push(buf); buf=p; } else buf+=p; }); if(buf.trim()) out.push(buf); return out.filter(function(x){return /[a-z0-9]/i.test(x);}); }
+ function chunks(t){ return splitForSpeech(t); }
  function setUI(){ $("#ra-pause").disabled=!playing; $("#ra-stop").disabled=!playing; $("#ra-pause span").textContent=paused?"Resume":"Pause"; $("#ra-page span").textContent=playing?"Start page over":"Read this page"; }
  function mark(el){ if(curEl) curEl.classList.remove("reading"); curEl=el; if(el){ el.classList.add("reading"); var r=el.getBoundingClientRect(); if(r.top<70||r.bottom>window.innerHeight) el.scrollIntoView({block:"center",behavior:"smooth"}); } }
- function stop(){ token++; queue=[]; playing=false; paused=false; try{SS.cancel();}catch(e){} mark(null); setUI(); }
+ var help=$("#ra-help"), cant=$("#ra-cant"), retryItems=null;
+ $("#ra-help-text").textContent=CANT_HEAR;
+ function showHelp(lead){ $("#ra-help-lead").textContent=lead; help.classList.remove("hide"); cant.setAttribute("aria-expanded","true"); }
+ function hideHelp(){ help.classList.add("hide"); cant.setAttribute("aria-expanded","false"); }
+ var speaker=makeSpeaker({
+  getVoice:function(){ return (voiceSel._v&&voiceSel._v[+voiceSel.value])||null; },
+  getRate:function(){ return +rateSel.value||1; },
+  onItem:function(it){ if(it.el!==curEl) mark(it.el); },
+  onState:function(st){ playing=st!=="idle"; paused=st==="paused"; if(!playing) mark(null); setUI(); },
+  onFail:function(kind,items){ retryItems=items; showHelp(kind==="tap"?"Tap Try again to start the reading.":kind==="stalled"?"The reading stopped.":"The reading did not start."); }
+ });
+ function stop(){ speaker.stop(); }
  window.__raStop=stop;
- function next(my){ if(my!==token) return; if(!queue.length){ playing=false; mark(null); setUI(); return; }
-  var item=queue.shift(); if(item.el!==curEl) mark(item.el);
-  var u=new SpeechSynthesisUtterance(item.text); u.rate=+rateSel.value; u.lang="en-US"; var v=voiceSel._v&&voiceSel._v[+voiceSel.value]; if(v) u.voice=v;
-  u.onend=function(){ next(my); }; u.onerror=function(e){ if(e.error!=="interrupted"&&e.error!=="canceled") next(my); };
-  SS.speak(u); }
- function play(els){ stop(); var my=token; els.forEach(function(el){ chunks(clean(speakable(el))).forEach(function(t){ queue.push({el:el,text:t}); }); }); if(!queue.length) return; playing=true; setUI(); next(my); }
+ function play(els){ var items=[]; els.forEach(function(el){ chunks(clean(speakable(el))).forEach(function(t){ items.push({el:el,text:t}); }); }); hideHelp(); retryItems=null; if(!items.length) return; speaker.play(items); }
+ cant.addEventListener("click",function(){ if(help.classList.contains("hide")) showHelp("Can't hear the reading?"); else hideHelp(); });
+ $("#ra-again").addEventListener("click",function(){ var it=retryItems; hideHelp(); retryItems=null; if(it&&it.length) speaker.play(it); else play(pageBlocks($("section.step.on"))); });
  window.__raPlay=play; window.__raText=function(el){ return chunks(clean(speakable(el))); };
  var BLOCKS=".bcard>.sm-t,h2,h3,h4,p,li,figcaption,.q,.starter,label.f,figure>svg[role=img],figure>img,details>summary,.flip,.mc>label,.row,.chain,.sorter .it,table,.stat";
  function pageBlocks(sec){ var all=$$(BLOCKS,sec).filter(function(el){ var r=el.getClientRects(); return r.length>0&&!el.closest(".hide"); });
@@ -1569,7 +1648,7 @@ buildQ10(); bindAll(document); paintChips(); paintSort(); calc("t1"); calc("t2")
  window.__raBlocks=pageBlocks;
  $("#ra-page").addEventListener("click",function(){ play(pageBlocks($("section.step.on"))); });
  $("#ra-stop").addEventListener("click",stop);
- $("#ra-pause").addEventListener("click",function(){ if(!playing) return; if(paused){ SS.resume(); paused=false; } else { SS.pause(); paused=true; } setUI(); });
+ $("#ra-pause").addEventListener("click",function(){ if(!playing) return; if(paused) speaker.resume(); else speaker.pause(); });
  // click to read mode
  var cbtn=$("#ra-click");
  function setClick(on){ P.click=on; savePrefs(); cbtn.setAttribute("aria-pressed",on?"true":"false"); document.body.classList.toggle("clickread",on); }

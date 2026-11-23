@@ -372,3 +372,8 @@ mark.hl { background: var(--hl); color: inherit; padding: 0; }
 .authored-strip { flex: none; background: #ffe14d; color: #1a1a1a; border-bottom: 1px solid #b89b00; padding: 5px 16px; font-size: 14px; font-weight: 600; text-align: center; }
 .authored-strip.in-card { border: 1px solid #b89b00; text-align: left; margin: 0 0 10px; }
 @media print { .authored-strip { border: 1px solid #000; } }
+
+/* Text-to-speech help line, shown only when speech fails to start (2026-11-22). */
+.tts-bar { flex-wrap: wrap; justify-content: center; max-width: min(620px, 94vw); }
+.tts-help { flex-basis: 100%; padding: 6px 10px; background: #fff3b0; border-left: 4px solid #c9a400; color: #273540; font-size: 14px; font-weight: 600; }
+.tts-help[hidden] { display: none; }

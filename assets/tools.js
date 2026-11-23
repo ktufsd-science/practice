@@ -354,23 +354,104 @@ const TOOLS = (() => {
   }
 
   // ---------- text to speech ----------
+ // <read-aloud-engine>
+ // READ ALOUD ENGINE (2026-11-22). Source of truth: ktufsd/shared/read-aloud-engine.js. It is pasted word for word
+ // into For the Birds (for-the-birds/site/app.js) and the practice site (questar-practice/assets/tools.js) by
+ // ktufsd/shared/install-read-aloud.py; edit this file and rerun that script, never the pasted copies. Reviewed by Codex.
+ // What it guards against, because students reported hearing nothing:
+ //  - one long utterance being cut off or dropped: text is read in pieces of at most 200 characters
+ //  - a late event from an earlier piece touching the current one: every attempt has its own identity and timers
+ //  - speech that never starts (dropped after a cancel, a stuck engine, a blocked voice): one retry with the
+ //    browser's default voice, then onFail, so the page can show help and a Try again button (a fresh tap)
+ //  - speech that starts but never reports its end: a timer based on the piece's length moves on
+ //  - the code undoing a student's Pause: the pause choice is tracked and every timer stops while paused
+ // The first speak() always runs inside the click that started it, which phones and tablets require.
+ function makeSpeaker(o){
+  var SS=window.speechSynthesis, queue=[], cur=null, gen=0, userPaused=false, state="idle";
+  function setState(s){ if(s!==state){ state=s; if(o.onState) o.onState(s); } }
+  function kill(a){ if(!a) return; a.dead=true; clearTimeout(a.startT); clearTimeout(a.doneT); }
+  function engineCancel(){ try{ if(SS.speaking||SS.pending||SS.paused) SS.cancel(); }catch(e){} }
+  function stop(){ gen++; queue=[]; userPaused=false; kill(cur); cur=null; engineCancel(); setState("idle"); }
+  function fail(kind,a){ var rest=[a.item].concat(queue); stop(); if(o.onFail) o.onFail(kind,rest); }
+  function armStart(a){ clearTimeout(a.startT); a.startT=setTimeout(function(){ if(a.dead||a.started||userPaused) return; if(a.tries<1) retry(a); else fail("nostart",a); },2500); }
+  function armDone(a){ clearTimeout(a.doneT);
+   var words=a.item.text.split(/\s+/).length, ms=Math.round(words/(2.2*(a.rate||1))*1800)+5000;
+   a.doneT=setTimeout(function(){ if(a.dead||userPaused) return; kill(a); cur=null; engineCancel(); next(a.g); },ms); }
+  function retry(a){ kill(a); cur=null; engineCancel(); var g=a.g;
+   setTimeout(function(){ if(g!==gen) return; if(userPaused){ queue.unshift(a.item); return; } attempt(a.item,g,a.tries+1); },250); }
+  function attempt(item,g,tries){
+   var u=new SpeechSynthesisUtterance(item.text), a={item:item,g:g,tries:tries,u:u,started:false,dead:false,rate:o.getRate()};
+   cur=a; u.rate=a.rate; u.volume=1; u.lang="en-US";
+   var v=tries===0?o.getVoice():null; if(v) u.voice=v;   // the retry lets the browser pick its own voice
+   u.onstart=function(){ if(a.dead) return; a.started=true; clearTimeout(a.startT); if(!userPaused) armDone(a); };
+   u.onend=function(){ if(a.dead) return; kill(a); cur=null; next(g); };
+   u.onerror=function(e){ if(a.dead) return; var err=e&&e.error;
+    if(err==="not-allowed"){ fail("tap",a); return; }
+    if(!a.started&&tries<1){ retry(a); return; }
+    fail(a.started?"stalled":"nostart",a); };
+   if(o.onItem&&tries===0) o.onItem(item);
+   try{ if(SS.paused) SS.resume(); }catch(e){}   // left paused by an earlier read, never by the student (userPaused is false here)
+   SS.speak(u); armStart(a); }
+  function next(g){ if(g!==gen||userPaused) return; var item=queue.shift(); if(!item){ setState("idle"); return; } attempt(item,g,0); }
+  return {
+   play:function(items){ stop(); queue=items.slice(); if(!queue.length) return; setState("playing"); next(gen); },
+   stop:stop,
+   pause:function(){ if(state!=="playing") return; userPaused=true; if(cur){ clearTimeout(cur.startT); clearTimeout(cur.doneT); } try{ SS.pause(); }catch(e){} setState("paused"); },
+   resume:function(){ if(state!=="paused") return; userPaused=false; setState("playing"); try{ SS.resume(); }catch(e){}
+    if(cur&&!cur.dead){ if(cur.started) armDone(cur); else armStart(cur); } else next(gen); },
+   state:function(){ return state; }
+  };
+ }
+ // Pieces of at most 200 characters: whole sentences when they fit, then whole words, then a hard cut.
+ function splitForSpeech(t){
+  var out=[], buf="";
+  function push(s){ s=s.trim(); if(/[a-z0-9]/i.test(s)) out.push(s); }
+  (t.match(/[^.!?]+[.!?]*/g)||[t]).forEach(function(p){
+   if(p.length>200){ if(buf){ push(buf); buf=""; } var w="";
+    p.split(/(\s+)/).forEach(function(x){ while(x.length>200){ if(w){ push(w); w=""; } push(x.slice(0,200)); x=x.slice(200); }
+     if((w+x).length>200){ push(w); w=x; } else w+=x; });
+    buf=w; return; }
+   if((buf+p).length>200&&buf){ push(buf); buf=p; } else buf+=p; });
+  if(buf) push(buf);
+  return out;
+ }
+ // Words shown when a student cannot hear the reading.
+ var CANT_HEAR="Turn up the volume. Check that sound is going to your speakers or headphones, and that this tab is not muted. On an iPhone or iPad, also try turning Silent mode off.";
+ // </read-aloud-engine>
   function ttsBar(getQuestion, getPassage, onClose) {
     const bar = h('div', { class: 'tts-bar', role: 'toolbar', 'aria-label': 'Text to speech' });
+    const SS = window.speechSynthesis;
+    const ok = SS && typeof SpeechSynthesisUtterance !== 'undefined';
+    // A voice stored on the device first: online voices can be blocked on school wifi and fail with no sound.
+    const voice = () => { const vs = SS.getVoices().filter(v => /^en-US/i.test(v.lang));
+      return vs.find(v => v.localService && v.default) || vs.find(v => v.localService) || vs.find(v => v.default) || vs[0] || null; };
+    const status = h('div', { class: 'tts-help', role: 'status', hidden: '' });
+    const lead = h('b'), again = h('button', { type: 'button' }, 'Try again');
+    status.append(lead, document.createTextNode(' ' + CANT_HEAR + ' '), again);
+    let retryItems = null, lastText = '';
+    const cant = h('button', { type: 'button', 'aria-expanded': 'false' }, 'Can\u2019t hear it?');
+    const showHelp = t => { lead.textContent = t; status.hidden = false; cant.setAttribute('aria-expanded', 'true'); };
+    const hideHelp = () => { status.hidden = true; cant.setAttribute('aria-expanded', 'false'); };
+    const sp = ok ? makeSpeaker({
+      getVoice: voice, getRate: () => 0.95,
+      onFail: (kind, items) => { retryItems = items; showHelp(kind === 'tap' ? 'Tap Try again to start the reading.' : kind === 'stalled' ? 'The reading stopped.' : 'The reading did not start.'); }
+    }) : null;
     const say = t => {
-      if (!('speechSynthesis' in window)) { alert('Text-to-speech is not available on this device.'); return; }
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(t.replace(/\s+/g, ' ').trim());
-      u.rate = 0.95;
-      speechSynthesis.speak(u);
+      if (!sp) { alert('Text-to-speech is not available on this device.'); return; }
+      hideHelp(); retryItems = null; lastText = t;
+      sp.play(splitForSpeech(t.replace(/\s+/g, ' ').trim()).map(text => ({ text })));
     };
     const btn = (label, fn) => { const b = h('button', { type: 'button' }, label); b.addEventListener('click', fn); bar.append(b); };
     btn('Read question', () => say(getQuestion()));
     btn('Read passage', () => say(getPassage()));
     btn('Read selection', () => { const s = window.getSelection().toString(); if (s) say(s); });
-    btn('Pause', () => speechSynthesis.paused ? speechSynthesis.resume() : speechSynthesis.pause());
-    btn('Stop', () => speechSynthesis.cancel());
+    btn('Pause', () => { if (!sp) return; if (sp.state() === 'paused') sp.resume(); else sp.pause(); });
+    btn('Stop', () => { if (sp) sp.stop(); });
+    cant.addEventListener('click', () => { if (status.hidden) showHelp('Can\u2019t hear the reading?'); else hideHelp(); });
+    again.addEventListener('click', () => { const it = retryItems; hideHelp(); retryItems = null; if (it && it.length) sp.play(it); else say(lastText || getQuestion()); });
+    bar.append(cant, status);
     document.body.append(bar);
-    return { el: bar, remove() { if ('speechSynthesis' in window) speechSynthesis.cancel(); bar.remove(); } };
+    return { el: bar, remove() { if (sp) sp.stop(); bar.remove(); } };
   }
 
   return { highlightSelection, unhighlight, colorPanel, notePanel, calculator, measureTool, lineReader, ttsBar, evaluate, SCHEMES };
