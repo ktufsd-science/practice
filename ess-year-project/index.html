@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Read the Land</title>
+<meta name="claude:search" content="An interactive choice board for a year-long Honors Earth and Space Science project rooted in Western New York places. Students browse 21 options in five categories on a night-sky page, open each for details, and build a 100-point plan that checks the contract rules and quarterly pacing. Also called a project menu, choice board, or learning contract builder.">
+<meta name="description" content="Honors Earth and Space Science year project. Choose your path to 100 points. Every option is rooted in Western New York.">
+<meta name="theme-color" content="#0c1350">
+<link rel="preload" href="look/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className='js'</script>
+<link rel="stylesheet" href="look/fonts.css">
+<link rel="stylesheet" href="look/front.css">
+<link rel="stylesheet" href="look/front-student.css">
+<link rel="stylesheet" href="board.css">
+</head><body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="sky" aria-hidden="true"><div class="aurora"></div></div><div class="glow" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"><div class="sl far"></div><div class="sl mid"></div><div class="sl near"></div><i class="streak"></i></div>
+
+<div class="top"><div class="hdr">
+<a class="logo" href="#top"><img src="look/kt-logo-white.png" alt="Read the Land, top of page" width="76" height="76"></a>
+<a class="name" href="#top" tabindex="-1"><b>Read the Land</b><small>Honors Earth and Space Science</small></a>
+<a class="tally" href="#plan" aria-live="polite">My plan <b id="tallyPts">0</b> of 100</a>
+<nav class="strip" aria-label="Jump to a section">
+<a href="#how" data-for="how">How it works</a>
+<a href="#observe" data-for="observe">Observe</a>
+<a href="#investigate" data-for="investigate">Investigate</a>
+<a href="#explain" data-for="explain">Explain</a>
+<a href="#create" data-for="create">Create</a>
+<a href="#serve" data-for="serve">Serve</a>
+<a href="#scoring" data-for="scoring">Scoring</a>
+<a href="#plan" data-for="plan">My plan</a>
+</nav>
+</div></div>
+
+<main id="main">
+<section class="scene intro on" data-mood="#0c1350" data-glow="#3b49b2" id="top">
+<div class="copy"><div class="lockup rise"><img src="look/kt-logo-white.png" alt="" width="64" height="64"><span><b>Science</b><small>Honors Earth and Space Science</small></span></div>
+<p class="kicker rise">Your year project</p>
+<h1 class="rise">Read the Land</h1>
+<p class="lede rise wide">The land around Buffalo tells a 400 million year story: tropical seas, a mile of ice, a waterfall that moves, and a lake that makes its own snow. This year, you learn to read it.</p>
+<div class="picks rise">
+<a class="pick" href="#how">See how it works<small>Points, rules, and due dates</small></a>
+<a class="pick" href="#observe">Browse the board<small>21 options in five categories</small></a>
+<a class="pick" href="#plan">Build my plan<small>Pick options and check your contract</small></a>
+</div>
+<p class="teacher rise">You choose the projects, you set the dates, and most of the work happens outside of class.</p></div></section>
+
+<section class="scene how" data-mood="#1f2d38" data-glow="#6f8fa6" id="how">
+<div class="copy"><p class="kicker rise">How it works</p><h2 class="rise">Choose your path to 100 points</h2>
+<p class="lede rise">Every option is worth 10, 20, or 30 to 40 points. More points means more time. Mix and match from the board until your plan reaches 100 by June.</p>
+<ul class="facts rise">
+<li>At least one Deep Dive</li>
+<li>Options from at least three of the five categories</li>
+<li>At least one option that uses data you collect yourself</li>
+<li>No more than three Quick Digs</li>
+</ul>
+<a class="go big rise" href="#observe">Browse the board</a></div>
+<div class="howside rise">
+<div class="tiers">
+<div class="tier"><span class="pips" data-n="1"></span><b>Quick Dig</b><span class="pts">10 points</span><span class="hrs">2 to 4 hours</span><p>One focused product.</p></div>
+<div class="tier"><span class="pips" data-n="2"></span><b>Field Study</b><span class="pts">20 points</span><span class="hrs">6 to 10 hours</span><p>Several sessions, usually with fieldwork or data.</p></div>
+<div class="tier"><span class="pips" data-n="4"></span><b>Deep Dive</b><span class="pts">30 to 40 points</span><span class="hrs">15+ hours</span><p>Sustained work across at least two quarters.</p></div>
+</div>
+<h3 class="minihead">Stay on pace</h3>
+<p class="note">Your contract is due in early October. By the end of each quarter, you should have earned at least this many points.</p>
+<div class="pace">
+<div class="pq"><span class="bar" style="--h:20"></span><b>20</b><small>End of Q1</small></div>
+<div class="pq"><span class="bar" style="--h:50"></span><b>50</b><small>End of Q2</small></div>
+<div class="pq"><span class="bar" style="--h:80"></span><b>80</b><small>End of Q3</small></div>
+<div class="pq"><span class="bar" style="--h:100"></span><b>100</b><small>End of Q4</small></div>
+</div>
+<p class="note">Q4 is light on purpose, so your project does not pile up on top of Regents review.</p>
+<div class="bonus"><b>Bonus</b> Share any option with a real audience (Family Night, a younger class, a local organization) for +5 points, up to +10 total.</div>
+</div></section>
+
+<div id="board"></div>
+
+<section class="scene" data-mood="#3b2a1a" data-glow="#b07a4a" id="scoring">
+<div class="copy"><p class="kicker rise">Scoring</p><h2 class="rise">Every option is scored the same way</h2>
+<p class="lede rise">Learn these four things once, and you know what full points looks like on anything you choose.</p>
+<ul class="facts rise"><li>Meets all four: full points</li><li>Approaching on any one: 70%, with one revision to earn the rest</li></ul></div>
+<div class="crit rise">
+<div><span>1</span><b>Earth science accuracy</b><p>Your science is correct and uses course vocabulary and the ESRT where it fits.</p></div>
+<div><span>2</span><b>Evidence</b><p>Your claims are backed by data, observations, or credible sources, and you explain the connection.</p></div>
+<div><span>3</span><b>Place connection</b><p>Your work is rooted in a specific Western New York place or phenomenon.</p></div>
+<div><span>4</span><b>Craft and reflection</b><p>Your product is clear and finished, with a short reflection on what you learned.</p></div>
+</div></section>
+
+<section class="scene planscene" data-mood="#0c1350" data-glow="#3b49b2" id="plan">
+<div class="copy"><p class="kicker rise">My project contract</p><h2 class="rise">Build my plan</h2>
+<p class="lede rise wide">Add options from the board, give each one a target quarter, and watch the checklist. You can change your plan at every quarterly checkpoint.</p></div>
+<div class="planwrap rise">
+<div class="paper">
+<div class="who">
+<label>Name<input id="f-name" autocomplete="off"></label>
+<label>Teacher<input id="f-teacher" autocomplete="off"></label>
+<label>Period<input id="f-period" autocomplete="off"></label>
+</div>
+<h3>My options</h3>
+<div id="rows"></div>
+<p class="empty" id="empty">Nothing here yet. Open any option on the board and press <b>Add to my plan</b>.</p>
+<h3>My Deep Dive</h3>
+<label class="long">What question or place is driving it, and why I chose it<textarea id="f-why" rows="3"></textarea></label>
+<label class="long">Where I will collect my own data, and how I will get there<textarea id="f-data" rows="3"></textarea></label>
+<div class="btns"><button type="button" class="pill go-on" id="printBtn">Print my contract</button><button type="button" class="pill quiet" id="copyBtn">Copy my plan</button><button type="button" class="pill quiet" id="clearBtn">Start over</button></div>
+<p class="copymsg" id="copyMsg" aria-live="polite"></p>
+<label class="long" for="copyBox"><span class="sr">Your plan as text</span><textarea id="copyBox" rows="12" readonly hidden></textarea></label>
+<p class="savemsg" id="saveMsg" role="status"></p>
+</div>
+<aside class="check" aria-label="Plan check">
+<div class="total"><b id="totPts">0</b><span>of 100 points</span><small id="bonusLine"></small></div>
+<div class="meter"><i id="meterFill"></i></div>
+<ul class="rules" id="rules"></ul>
+<h3>On pace?</h3>
+<div class="pace mini" id="pace"></div>
+<p class="pacemsg" id="paceMsg"></p>
+<p class="note">Bars show the points you plan to finish by each quarter. The dashed line is the minimum. At each checkpoint, your teacher counts points you have earned.</p>
+<p class="sr" id="liveSum" aria-live="polite"></p>
+</aside>
+</div></section>
+</main>
+
+<dialog id="opt" aria-labelledby="optTitle">
+<form method="dialog" class="dlg">
+<p class="dkick" id="optCat"></p>
+<h3 id="optTitle"></h3>
+<div class="chips" id="optChips"></div>
+<h4>What you do</h4><p id="optWhat"></p>
+<dl class="meta"><div><dt>Best window</dt><dd id="optWhen"></dd></div><div><dt>Where</dt><dd id="optWhere"></dd></div><div><dt>Time</dt><dd id="optTime"></dd></div></dl>
+<p class="owndata" id="optData"></p>
+<div class="btns">
+<button type="button" class="pill go-on" id="optAdd">Add to my plan</button>
+<button type="button" class="pill quiet" id="optPrev">Previous</button>
+<button type="button" class="pill quiet" id="optNext">Next option</button>
+<button class="x" value="close" aria-label="Close">Close</button>
+</div></form></dialog>
+
+<div id="printout" aria-hidden="true"></div>
+
+<footer class="foot"><p>Working draft for teacher review. This page has no sign-in and does not send anything anywhere. Your plan stays in this Chromebook's browser until you print it or clear it.</p></footer>
+<noscript><p class="foot">This page needs JavaScript turned on to show the board.</p></noscript>
+<script src="board.js"></script>
+<script src="look/sky.js"></script>
+</body></html>
