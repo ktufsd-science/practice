@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 24-29",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 24-29",
   "pes": [
     "3-LS2-1",
     "3-LS3-2",
@@ -127,7 +128,15 @@
         "facts 3 and 4",
         "facts 4 and 1"
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Choosing the facts that show senses used to detect threats from other organisms: seeing predators (Fact 1) and hearing alarm whistles (Fact 4).",
+        "wrong": {
+          "A": "Fact 1 is right, but Fact 2 is about closing ears to keep out sand, which is not a threat from another organism. May have matched any fact that mentions a sense organ.",
+          "B": "Neither fact is about threats. Fact 2 is about sand and Fact 3 is about finding prey. Likely did not focus on the word threats in the question.",
+          "C": "Fact 4 is right, but Fact 3 is about using smell to find food, not to detect danger. Mixed up finding prey with avoiding predators."
+        }
+      }
     },
     {
       "n": 25,
@@ -206,6 +215,10 @@
         "z2": "insects",
         "z3": "meerkats",
         "z4": "eagles"
+      },
+      "teacher": {
+        "checks": "Building a food chain model that shows matter moving from grasses to insects to meerkats to eagles, using the passage's list of what meerkats eat and what preys on them.",
+        "miss": "Usually the order is reversed (eagles first), so the student reads the arrows as \"eats\" instead of \"is eaten by.\" Other slips put meerkats before insects or do not start with the plant. Check that the student knows matter moves from food to eater."
       }
     },
     {
@@ -223,7 +236,11 @@
         "The greater the mass of a meerkat, the more prey they find per hour.",
         "More prey is found per hour by heavier meerkats."
       ],
-      "exemplar": "The greater the mass of a meerkat, the more prey they find per hour."
+      "exemplar": "The greater the mass of a meerkat, the more prey they find per hour.",
+      "teacher": {
+        "checks": "Reading the meerkat mass graph to show that heavier meerkats find more prey per hour, an advantage for survival.",
+        "miss": "Full credit states the relationship: meerkats with greater mass find more prey per hour. Common gaps: describing the line (it goes up) without naming both variables, or saying bigger meerkats survive without using the prey data."
+      }
     },
     {
       "n": 27,
@@ -241,7 +258,11 @@
         "The graphs show that more helpers in the group allow pups to get more food and gain more mass, which help them survive.",
         "Pups with more helpers get more food and get heavier, which means they will be more likely to survive."
       ],
-      "exemplar": "Pups with more helpers get more food and get heavier, which means they will be more likely to survive."
+      "exemplar": "Pups with more helpers get more food and get heavier, which means they will be more likely to survive.",
+      "teacher": {
+        "checks": "Combining both helper graphs to argue that pups with more adult helpers eat more food and gain more weight, so group living helps them survive.",
+        "miss": "Full credit uses both graphs: more helpers means more food eaten and more weight gained, which helps pups survive. Common gaps: using only one graph, or saying the mob protects pups from predators, which the graphs do not show."
+      }
     },
     {
       "n": 28,
@@ -258,7 +279,11 @@
         "As temperatures have increased/gone up in the desert, the meerkat pups have been getting lighter/less mass.",
         "Meerkat pups are not able to gain as much weight as temperatures in the desert get hotter."
       ],
-      "exemplar": "Meerkat pups are not able to gain as much weight as temperatures in the desert get hotter."
+      "exemplar": "Meerkat pups are not able to gain as much weight as temperatures in the desert get hotter.",
+      "teacher": {
+        "checks": "Using Graph A and Graph B together to show that as desert temperatures rose, the mass of meerkat pups went down, so the environment affects a trait.",
+        "miss": "Full credit links the two graphs: as temperatures went up, pup mass went down. Common gaps: describing only one graph, or reading Graph B as increasing. The changes are small, so some students say nothing changed."
+      }
     },
     {
       "n": 29,
@@ -275,7 +300,15 @@
         "Row 3",
         "Row 4"
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Matching a reasonable claim about hotter, drier deserts with a solution that fits what the passage says about meerkats (burrows keep them cool).",
+        "wrong": {
+          "A": "Row 1 depends on giving meerkats water, but the passage says meerkats never drink water and get it from food. Did not use the passage.",
+          "B": "Row 2 adds jackals, eagles, and snakes, which the passage names as predators, not food. Did not read the list closely.",
+          "C": "Row 3 claims meerkats will adapt by needing less water, as if animals can change because they need to, and offers drinking water they do not use."
+        }
+      }
     }
   ]
 }

@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 10-14",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 10-14",
   "pes": [
     "3-ESS2-1",
     "3-ESS2-2",
@@ -98,7 +99,15 @@
           "width": 230
         }
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Reading the January and July temperature maps to find Atlanta's ranges (41° to 50° and 77° to 86°) and choosing the graph that shows the top of each range.",
+        "wrong": {
+          "A": "Picked low values, not the highest. The January bar (about 35°) is below Atlanta's 41° to 50° range; the student may have read the dark 32° to 41° band just north of Atlanta.",
+          "C": "The July bar (about 82°) is inside Atlanta's range but not the highest, and the January bar (about 55°) is above 41° to 50°. May have read the band south of Atlanta or missed the word highest.",
+          "D": "Swapped the months, showing January hotter than July. The numbers (86° and 50°) are right, but they are matched to the wrong months."
+        }
+      }
     },
     {
       "n": 11,
@@ -115,7 +124,11 @@
         "Temperatures decrease moving northwards.",
         "As one moves north, air temperatures decrease."
       ],
-      "exemplar": "The air temperatures get lower/colder traveling north from Houston."
+      "exemplar": "The air temperatures get lower/colder traveling north from Houston.",
+      "teacher": {
+        "checks": "Reading the temperature maps to describe the pattern that temperatures get colder moving north from Houston.",
+        "miss": "Full credit says temperatures decrease (get colder) moving north. Common gaps are reversing the direction, giving only one city's temperature, or naming a temperature band without describing how it changes."
+      }
     },
     {
       "n": 12,
@@ -134,7 +147,11 @@
         "Atlanta has higher temperatures in July and more rainfall than Los Angeles.",
         "In January, even though Los Angeles and Atlanta have the same average temperature range, Los Angeles has less annual rainfall."
       ],
-      "exemplar": "Atlanta receives an average of 80 inches of rainfall and Los Angeles receives an average of 20 inches of rainfall. Atlanta’s average daily temperature is 77°–86° in July and Los Angeles is 68°–77°."
+      "exemplar": "Atlanta receives an average of 80 inches of rainfall and Los Angeles receives an average of 20 inches of rainfall. Atlanta’s average daily temperature is 77°–86° in July and Los Angeles is 68°–77°.",
+      "teacher": {
+        "checks": "Using the temperature maps and the rainfall map to show that Los Angeles and Atlanta, at about the same latitude, differ in both temperature and rainfall.",
+        "miss": "Full credit includes both temperature and rainfall, for example Atlanta gets about 80 inches of rain and Los Angeles about 20, and Atlanta is warmer in July. The most common gap is leaving out one of the two factors."
+      }
     },
     {
       "n": 13,
@@ -151,7 +168,15 @@
         "Keep existing overflow water pipes in sewer systems open to redirect water away from the city.",
         "Create large open fields in many parts of the city to allow rainwater to soak into the soil."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Evaluating solutions to a weather hazard (flooding from heavy rain in Atlanta) and choosing the one that needs the fewest steps: keeping existing overflow pipes open.",
+        "wrong": {
+          "A": "Building new roads is a large project with many steps. The student may have picked the solution that sounds biggest rather than the one that takes the fewest steps.",
+          "B": "Giving sandbags to every resident means buying, delivering, and placing them at every home, which is many steps. May be thinking about protecting one home rather than the whole city.",
+          "D": "Letting rain soak into soil is a sound idea, but creating large fields in many parts of a city takes many steps. Likely missed the word fewest."
+        }
+      }
     },
     {
       "n": 14,
@@ -169,7 +194,15 @@
         "Running water under the road caused an earthquake.",
         "Water eroded soils from under the road, causing it to collapse."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Using the flood photo (streams on both sides, a pipe under the broken pavement) to explain that running water eroded soil from under the road so it collapsed.",
+        "wrong": {
+          "A": "Thinks the weight of water on top crushed the road. The gap and the pipe showing under the pavement point to soil being carried away from below.",
+          "B": "Nothing in the passage or photo points to lightning. Likely picked from general ideas about storms rather than the evidence shown.",
+          "C": "Confuses moving water with earthquakes. Running water wears away and carries off soil (erosion); it does not cause earthquakes."
+        }
+      }
     }
   ]
 }

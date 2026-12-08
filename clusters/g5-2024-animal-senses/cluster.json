@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 1-4",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 1-4",
   "pes": [
     "4-LS1-2",
     "4-PS4-2"
@@ -189,7 +190,11 @@
         "Elephants receive sound information through their feet in order to find mates, while bats receive sound through their ears to find prey.",
         "Elephants use sound information to find mates, and bats use sound information to find prey."
       ],
-      "exemplar": "Elephants receive sound information through their feet in order to find mates, while bats receive sound through their ears to find prey."
+      "exemplar": "Elephants receive sound information through their feet in order to find mates, while bats receive sound through their ears to find prey.",
+      "teacher": {
+        "checks": "Using the Animal Senses Model to compare how elephants and bats receive sound and what each does with that information.",
+        "miss": "Full credit needs a difference in response: elephants use sound (vibrations through their feet) to find mates, bats use sound (reflected through their ears) to find prey. Common gaps: only saying both hear, or describing how each receives sound but not what it does with it."
+      }
     },
     {
       "n": 2,
@@ -206,7 +211,15 @@
         "Humans cannot hear the sound to respond and the dog might bark.",
         "Humans can hear the sound and respond and the bat might fly away from the sound."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Reading the Sound Frequency Ranges Model to decide which organisms can hear a 35,000 Hz sound and could respond to it.",
+        "wrong": {
+          "A": "Humans part is right, but the elephant bar stops just above 20 Hz, so elephants cannot hear 35,000 Hz. May not have checked the elephant bar against the scale.",
+          "B": "Thinks humans can hear 35,000 Hz. The human bar ends at 20,000 Hz. The uneven spacing of the scale may have made 35,000 look inside the human range.",
+          "D": "Thinks humans can hear 35,000 Hz. The bat can hear it, but the human bar ends at 20,000 Hz, so the human part is wrong."
+        }
+      }
     },
     {
       "n": 3,
@@ -224,7 +237,15 @@
         "Use memories stored in the trunk to recall the Kamba tribe, which has hunted them in the past.",
         "Use memories stored in the trunk to recall the Maasai tribe, which has hunted them in the past."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Explaining the elephants' choice in the Elephant Trail Model as the brain using stored memories of scents, tied to the model's note about avoiding tribes that hunt them.",
+        "wrong": {
+          "A": "Knows memories are in the brain but picked the wrong tribe. The arrows go toward the Kamba, so the elephants are avoiding the Maasai. May have read the arrows as moving away from the Kamba.",
+          "C": "Thinks memories are stored in the trunk, likely because the trunk is where elephants smell. Also picked the tribe the elephants walk toward, not the one they avoid.",
+          "D": "Correct tribe, but thinks the trunk stores memories. Confuses the body part that senses the scent with the brain, which stores and processes the information."
+        }
+      }
     },
     {
       "n": 4,
@@ -258,7 +279,15 @@
         }
       ],
       "key": "D",
-      "adapted": "On paper the four models are printed in a 2 by 2 grid with A and C in the top row and B and D in the bottom row. On screen the grid reads A, B in the top row and C, D in the bottom row; each letter keeps the same picture it has on paper."
+      "adapted": "On paper the four models are printed in a 2 by 2 grid with A and C in the top row and B and D in the bottom row. On screen the grid reads A, B in the top row and C, D in the bottom row; each letter keeps the same picture it has on paper.",
+      "teacher": {
+        "checks": "Choosing the model where light travels from the Sun to the prey and then reflects from the prey into the eagle's eyes.",
+        "wrong": {
+          "A": "Thinks light (or sight) goes out from the eagle's eyes to the prey. A common idea that eyes send something out to see, instead of receiving reflected light.",
+          "B": "Has the reflected light from the prey to the eagle right, but has light going from the eagle to the Sun. Does not know the Sun is the light source.",
+          "C": "Has light going from the prey to the Sun and then to the eagle. Does not see the Sun as the source and the prey as the reflector. May be picking arrow order at random."
+        }
+      }
     }
   ]
 }

@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 30-34",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 30-34",
   "pes": [
     "3-PS2-3",
     "3-PS2-4",
@@ -200,7 +201,15 @@
         "How does the force of gravity affect the strength of the magnetic force on an object?",
         "How do contact magnetic forces affect the energy transferred between objects?"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Recognizing that adding layers of tape (Diagram 3) changes the distance between the magnet and the clips, so the investigation tests how distance affects magnetic force.",
+        "wrong": {
+          "A": "The magnet stays clamped in the holder and does not move, so nothing about its motion is measured. Likely picked the answer that sounds most like a science investigation.",
+          "C": "Noticed the clips hang down but did not see that gravity was never changed. The only thing changed was the number of pieces of tape.",
+          "D": "Nothing about energy was measured; the data is a count of paper clips. May not see the tape as a way to change distance."
+        }
+      }
     },
     {
       "n": 31,
@@ -218,7 +227,15 @@
         "<table style=\"width:100%;table-layout:fixed;font-size:.9em\"><colgroup><col style=\"width:24%\"><col><col><col><col><col></colgroup><tr><th style=\"border:none\"></th><th style=\"padding:4px 3px\">No Tape on Magnet</th><th style=\"padding:4px 3px\">One Piece of Tape on Magnet</th><th style=\"padding:4px 3px\">Three Pieces of Tape on Magnet</th><th style=\"padding:4px 3px\">Five Pieces of Tape on Magnet</th><th style=\"padding:4px 3px\">Seven Pieces of Tape on Magnet</th></tr><tr><th style=\"text-align:left;padding:4px 5px\">Number of Paper Clips Held by Magnet</th><td style=\"padding:4px 3px\">20</td><td style=\"padding:4px 3px\">14</td><td style=\"padding:4px 3px\">6</td><td style=\"padding:4px 3px\">6</td><td style=\"padding:4px 3px\">4</td></tr></table>",
         "<table style=\"width:100%;table-layout:fixed;font-size:.9em\"><colgroup><col style=\"width:24%\"><col><col><col><col><col></colgroup><tr><th style=\"border:none\"></th><th style=\"padding:4px 3px\">No Tape on Magnet</th><th style=\"padding:4px 3px\">One Piece of Tape on Magnet</th><th style=\"padding:4px 3px\">Three Pieces of Tape on Magnet</th><th style=\"padding:4px 3px\">Five Pieces of Tape on Magnet</th><th style=\"padding:4px 3px\">Seven Pieces of Tape on Magnet</th></tr><tr><th style=\"text-align:left;padding:4px 5px\">Number of Paper Clips Held by Magnet</th><td style=\"padding:4px 3px\">20</td><td style=\"padding:4px 3px\">5</td><td style=\"padding:4px 3px\">10</td><td style=\"padding:4px 3px\">6</td><td style=\"padding:4px 3px\">1</td></tr></table>"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Predicting results for two magnets (Diagram 4): a stronger magnet holds more clips at each amount of tape, and the count still drops as tape increases.",
+        "wrong": {
+          "A": "This is the same data as one magnet. Does not expect two magnets to be stronger, or copied the table from the passage.",
+          "B": "Kept the pattern of fewer clips with more tape but predicted fewer clips than one magnet. Thinks two magnets are weaker, or reversed the idea.",
+          "D": "Starts higher with no tape but the numbers jump up and down (5, then 10). Did not check that the count should keep dropping as tape is added."
+        }
+      }
     },
     {
       "n": 32,
@@ -238,7 +255,11 @@
         "the thickness of paper/object held on refrigerator",
         "the weight/mass of object/paper held on refrigerator"
       ],
-      "exemplar": "the strength of the magnet"
+      "exemplar": "the strength of the magnet",
+      "teacher": {
+        "checks": "Applying what the tape and two-magnet investigations showed (strength and distance matter) to one design factor for a refrigerator magnet.",
+        "miss": "Full credit names one factor such as the magnet's strength, the thickness of the paper or object between magnet and refrigerator, or the weight of what it holds. Common gaps: naming looks, color, or shape, which the investigations did not test."
+      }
     },
     {
       "n": 33,
@@ -255,7 +276,15 @@
         "How does keeping the number of coils around the nail constant affect the number of paper clips held by the electromagnet connected to the 8-volt battery?",
         "For an increasing number of coils around the nail, how did the number of paper clips held by the electromagnet change for the electromagnet connected to the 4-volt and 8-volt battery?"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Picking the question that compares the 4-volt and 8-volt columns at the same number of coils, which isolates the effect of voltage.",
+        "wrong": {
+          "A": "This question looks only down the 4-volt column, so it is about coils, not voltage. Mixed up which variable was being tested.",
+          "C": "Uses only the 8-volt battery, so there is no comparison of voltages. Likely saw \"constant\" and thought it described a fair test.",
+          "D": "This question is about adding coils. It reads down the columns instead of across the rows, so it tests coils, not voltage."
+        }
+      }
     },
     {
       "n": 34,
@@ -272,7 +301,15 @@
         "Averaging data from more trials can help determine which variables are controlled.",
         "Averaging data from more than three trials always increases the error in the data."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Understanding that repeating trials gives more data, which reduces the effect of mistakes in any single trial and makes results more reliable.",
+        "wrong": {
+          "B": "Thinks repeated trials always give the same numbers. Real trials vary a little, and that variation is why repeating helps.",
+          "C": "Confuses averaging results with choosing controlled variables. Controlled variables are decided before the test, not found by averaging.",
+          "D": "Reversed the idea. More trials reduce the effect of error; they do not increase it."
+        }
+      }
     }
   ]
 }

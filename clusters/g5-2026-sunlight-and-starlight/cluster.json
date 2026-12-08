@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 1-4",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 1-4",
   "pes": [
     "4-PS4-2",
     "5-ESS1-2"
@@ -206,7 +207,11 @@
         "z1": "down-right",
         "z2": "left"
       },
-      "exemplarImage": "q1-exemplary.png"
+      "exemplarImage": "q1-exemplary.png",
+      "teacher": {
+        "checks": "Modeling that we see an object when light from the Sun reflects off the object and travels into our eyes.",
+        "miss": "The upper arrow points down and right (Sun to sign) and the lower arrow points left (sign to eyes). A common slip is an arrow pointing right, from eyes to sign, as if eyes send something out to see."
+      }
     },
     {
       "n": 2,
@@ -239,7 +244,15 @@
           "width": 315
         }
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Using the shadow data table to predict a 5:15 p.m. shadow: afternoon shadows point east and grow longer toward sunset, so its length falls between 3.02 m and 13.21 m.",
+        "wrong": {
+          "A": "Length is reasonable, but the shadow points west like a morning shadow. Did not use that the Sun is in the west in the afternoon.",
+          "B": "Direction is right, but 2.9 m is shorter than the 3:45 p.m. shadow. Missed that afternoon shadows keep getting longer as the Sun gets lower.",
+          "C": "Copied the direction of the 10:45 a.m. diagram. Did not change the shadow to point east for the afternoon."
+        }
+      }
     },
     {
       "n": 3,
@@ -256,7 +269,15 @@
         "<table><tr><th>Month</th><th>Daylight</th></tr><tr><td>December</td><td>12 h 9 min</td></tr><tr><td>June</td><td>11 h 51 min</td></tr></table>",
         "<table><tr><th>Month</th><th>Daylight</th></tr><tr><td>December</td><td>11 h 51 min</td></tr><tr><td>June</td><td>12 h 9 min</td></tr></table>"
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Using the sunrise and sunset times (12 h 9 min of daylight in September) and knowing daylight is shortest in December and longest in June.",
+        "wrong": {
+          "B": "Has the right two values but reversed the seasons. May think winter has longer days.",
+          "C": "Thinks daylight barely changes during the year and has December longer than June. Values are close to the September amount.",
+          "D": "Has June longer than December but thinks the change is only a few minutes. Does not know how big the seasonal change in daylight is."
+        }
+      }
     },
     {
       "n": 4,
@@ -308,6 +329,10 @@
           "sagittarius",
           "gemini"
         ]
+      },
+      "teacher": {
+        "checks": "Using the constellation model to find which constellations face the night side of Earth on March 21 (away from the Sun) and which are hidden by daylight.",
+        "miss": "Virgo or Libra goes in Visible; Pisces, Sagittarius, or Gemini goes in Not Visible. A common slip is choosing Pisces as visible. On March 21 Pisces is on the Sun's side of Earth, so it is in the daytime sky."
       }
     }
   ]

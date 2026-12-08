@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 5 ELS Released Items, Questions 21-25",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 5 ELS Released Items, Questions 21-25",
   "pes": [
     "3-LS1-1",
     "3-LS4-3",
@@ -192,7 +193,11 @@
         "z3": "ladybug",
         "z4": "bacteria"
       },
-      "adapted": "On paper, students write the name of each organism in the empty boxes of the model. On screen, they place each organism name in a box. The stem wording is unchanged."
+      "adapted": "On paper, students write the name of each organism in the empty boxes of the model. On screen, they place each organism name in a box. The stem wording is unchanged.",
+      "teacher": {
+        "checks": "Completing the Movement of Matter Model: the lupine takes in air and water, the caterpillar eats the lupine, the ladybug eats the caterpillar, and bacteria break all three down.",
+        "miss": "Common slips are swapping the caterpillar and ladybug (reversing who eats whom) or putting bacteria where the plant belongs. Check whether the student used the arrow from Air and water to place the producer and the arrow to Decomposed material to place the decomposer."
+      }
     },
     {
       "n": 22,
@@ -209,7 +214,15 @@
         "Row 3",
         "Row 4"
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Identifying light from the Sun as the lupine's energy source and that the plant captures it and changes it into a form it can use.",
+        "wrong": {
+          "A": "Right source (Sun) but wrong explanation. Plants do not get motion energy from sunlight; they capture light and change it into food. May have stopped reading after Sun.",
+          "B": "Thinks plants get energy from water and pass it to the ladybug. Water is matter, not the plant's energy source, and the passage says the ladybug eats only animals.",
+          "C": "Common idea that plants get their food or energy from soil. Plants get their materials mainly from air and water and their energy from sunlight."
+        }
+      }
     },
     {
       "n": 23,
@@ -226,7 +239,15 @@
         "Over a one-year period, both of these butterflies have similar life cycle stages, but their growth rate is different.",
         "Over a one-year period, both of these butterflies complete one life cycle and their growth rate is the same."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Comparing the two life cycle models: both butterflies go through the same four stages, but the Karner blue completes the cycle twice in a year and the frosted elfin once.",
+        "wrong": {
+          "A": "Saw that the stages match but missed that the timing differs. The Karner blue model shows the cycle twice in one year.",
+          "B": "Thinks the stages are different. Both models show egg, caterpillar, pupa, and adult; the models start at different stages, which may make them look different.",
+          "D": "Missed that the Karner blue completes two life cycles in one year, which the passage states and the model shows. Their growth rates are not the same."
+        }
+      }
     },
     {
       "n": 24,
@@ -280,7 +301,11 @@
         "There are more areas where the frosted elfin butterfly lives, which makes it more likely for this butterfly to survive."
       ],
       "exemplar": "Frosted elfin butterfly. Argument with evidence: The frosted elfin butterfly has been observed in many areas in New York State while the Karner blue butterfly is only found in one habitat.",
-      "adapted": "On paper, students mark one of the two boxes in the table and write the argument on the lines. On screen, they select a box in the table and type the argument. The stem wording is unchanged."
+      "adapted": "On paper, students mark one of the two boxes in the table and write the argument on the lines. On screen, they select a box in the table and type the argument. The stem wording is unchanged.",
+      "teacher": {
+        "checks": "Using the 2018 map to argue that the frosted elfin, observed in many places in New York, has a better chance of survival than the Karner blue, found only in one habitat near Albany.",
+        "miss": "Full credit picks frosted elfin and uses the map: it is observed in many areas of New York, while the Karner blue lives only in one habitat near Albany. Common gaps are picking Karner blue, or picking frosted elfin with a reason not taken from the map."
+      }
     },
     {
       "n": 25,
@@ -298,7 +323,15 @@
         "Controlled burns destroy all plants in the environment, prevent wild blue lupine growth for years, and allow more space for the Karner blue butterfly.",
         "The habitat of the Karner blue butterfly is enlarged by controlled burns since the butterfly needs to move to different locations in New York State."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Using the passage and the Benefits of Controlled Burns table to explain that burns keep the habitat right for wild blue lupine, the Karner blue caterpillar's only food.",
+        "wrong": {
+          "B": "Reversed the table. Controlled burns keep large trees from taking over and burn the leaves and twigs covering the soil.",
+          "C": "Thinks fire destroys everything. The table says burns clear leaves and twigs so seeds can grow, and losing the lupine would starve the caterpillar, not help it.",
+          "D": "Not supported. The passage never says burns enlarge the habitat or that the butterfly moves around New York. Likely a guess."
+        }
+      }
     }
   ]
 }

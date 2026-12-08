@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 15-18",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 5 ELS Released Items, Questions 15-18",
   "pes": [
     "4-ESS2-2",
     "5-ESS3-1"
@@ -108,7 +109,15 @@
         "Chesapeake Bay",
         "South Atlantic"
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Reading the Number of Fish Factories bar graph to compare each region's 1955 and 2015 bars and find the largest drop.",
+        "wrong": {
+          "A": "North Atlantic did drop to zero, but it started near 5, while South Atlantic started at 10. May have noticed which region disappeared without comparing starting heights.",
+          "B": "Mid-Atlantic dropped from about 5 to zero, about half the South Atlantic drop. Likely did not compare the 1955 bar heights.",
+          "C": "Chesapeake Bay changed the least and is the only region still with factories in 2015. May have read the question as asking which region has factories left, or looked only at the last bars."
+        }
+      }
     },
     {
       "n": 16,
@@ -134,7 +143,11 @@
         "Method: Limit the amount of menhaden that can be caught.<br>Explanation: This will keep the population of menhaden stable, providing enough food for other fish in the ecosystem.",
         "Method: Identify menhaden as a keystone species.<br>Explanation: The population of menhaden is monitored and controlled because of its importance as a food source for other organisms."
       ],
-      "exemplar": "Method: Limit the amount of menhaden that can be caught. Explanation: This will keep the population of menhaden stable, providing enough food for other fish in the ecosystem."
+      "exemplar": "Method: Limit the amount of menhaden that can be caught. Explanation: This will keep the population of menhaden stable, providing enough food for other fish in the ecosystem.",
+      "teacher": {
+        "checks": "Naming a protection method from the passage (limiting catches, managing menhaden as a keystone species) and explaining how it keeps the coastal ecosystem healthy.",
+        "miss": "Full credit needs both a method and why it helps the ecosystem: keeping enough menhaden means the fish, birds, and mammals that eat them have food. Common gaps: naming the method with no explanation, or saying it protects menhaden without linking it to other organisms."
+      }
     },
     {
       "n": 17,
@@ -163,7 +176,11 @@
         "During that time period, industrial fishery catches decreased to about 150,000 metric tons, while bait fishery catches increased to about 30,000 metric tons.",
         "During this time period, the metric tons of industrial catches were in the 100,000s, while bait fishery catches were only in the 10,000s."
       ],
-      "exemplar": "Fishery type: Industrial. Evidence: For that time period, industrial fisheries took from about 350,000 to about 145,000 metric tons, while bait fisheries took from about 15,000 to about 30,000 metric tons."
+      "exemplar": "Fishery type: Industrial. Evidence: For that time period, industrial fisheries took from about 350,000 to about 145,000 metric tons, while bait fisheries took from about 15,000 to about 30,000 metric tons.",
+      "teacher": {
+        "checks": "Comparing amounts on the industrial and bait fishery graphs for 1986 to 2010 and backing the choice of industrial with numbers from both graphs.",
+        "miss": "Full credit picks Industrial and gives numbers showing it caught far more (hundreds of thousands of tons versus tens of thousands). Common gap: choosing Commercial Bait because its line goes up, without noticing the two graphs use very different scales."
+      }
     },
     {
       "n": 18,
@@ -180,7 +197,15 @@
         "<table style=\"table-layout:fixed;width:330px\"><colgroup><col style=\"width:38%\"><col style=\"width:31%\"><col style=\"width:31%\"></colgroup><tr><th colspan=\"3\">Location C</th></tr><tr><th><span style=\"white-space:nowrap\">Ocean Depth</span><br><span style=\"font-weight:400\">(m)</span></th><th>Ocean<br>Bottom<br>Surface</th><th>Evidence</th></tr><tr><td>between<br>30 and 40</td><td>steep<br>slope</td><td>isolines<br>close<br>together</td></tr></table>",
         "<table style=\"table-layout:fixed;width:330px\"><colgroup><col style=\"width:38%\"><col style=\"width:31%\"><col style=\"width:31%\"></colgroup><tr><th colspan=\"3\">Location D</th></tr><tr><th><span style=\"white-space:nowrap\">Ocean Depth</span><br><span style=\"font-weight:400\">(m)</span></th><th>Ocean<br>Bottom<br>Surface</th><th>Evidence</th></tr><tr><td>between<br>40 and 50</td><td>steep<br>slope</td><td>isolines<br>far apart</td></tr></table>"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Reading isolines on the ocean depth map: the depth range at a lettered point, and whether lines far apart (flat) or close together (steep) describe the bottom.",
+        "wrong": {
+          "A": "The table pairs \"relatively flat\" with \"isolines close together,\" which do not match; close lines mean steep. Location A also sits near the line labeled 30, so the depth is misread.",
+          "C": "C sits between the lines labeled 40 and 50, not 30 and 40. Likely read the depth from the wrong lines.",
+          "D": "The table pairs \"steep slope\" with \"isolines far apart,\" which do not match; far apart lines mean a gentle slope. Does not yet connect line spacing to steepness."
+        }
+      }
     }
   ]
 }

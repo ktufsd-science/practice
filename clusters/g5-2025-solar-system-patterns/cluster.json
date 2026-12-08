@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 5 ELS Released Items, Questions 26-30",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 5 ELS Released Items, Questions 26-30",
   "pes": [
     "5-ESS1-1",
     "5-ESS1-2"
@@ -129,7 +130,11 @@
         "The Sun is close to Earth, while the other stars are far away from Earth. This makes the Sun look bigger and brighter, even though Beta Pavonis is 2.3 times larger.",
         "The Sun appears bigger and brighter because it is 1 AU away from Earth, which is less than 13,000 and 8,600,000 AU for the other stars."
       ],
-      "exemplar": "The Sun appears bigger and brighter because it is 1 AU away from Earth, which is less than 13,000 and 8,600,000 AU for the other stars."
+      "exemplar": "The Sun appears bigger and brighter because it is 1 AU away from Earth, which is less than 13,000 and 8,600,000 AU for the other stars.",
+      "teacher": {
+        "checks": "Using the distances in the table (Sun 1 AU, other stars 13,000 and 8,600,000 AU) to argue the Sun looks bigger and brighter because it is closer, not because it is larger.",
+        "miss": "Credit needs numerical evidence tied to distance, such as the Sun at 1 AU compared to 13,000 or 8,600,000 AU. Common misses: saying the Sun is closer with no numbers, or claiming the Sun is the biggest star, which the passage contradicts."
+      }
     },
     {
       "n": 27,
@@ -147,7 +152,15 @@
         "<table><tr><th>Summer</th><th>Fall</th><th>Winter</th><th>Spring</th></tr><tr><td>Sagittarius</td><td>Pisces</td><td>Gemini</td><td>Virgo</td></tr></table>"
       ],
       "key": "D",
-      "adapted": "On paper the four answer tables are arranged two by two (A and C on top, B and D below) with each letter printed under its table. On screen they are listed A, B, C, D with the letter beside each table. No wording changed."
+      "adapted": "On paper the four answer tables are arranged two by two (A and C on top, B and D below) with each letter printed under its table. On screen they are listed A, B, C, D with the letter beside each table. No wording changed.",
+      "teacher": {
+        "checks": "Reading the constellation model to find the constellation on Earth's night side (facing away from the Sun) at the start of each season.",
+        "wrong": {
+          "A": "Uses the right four constellations but swaps summer with fall and winter with spring. Likely did not line up each season's Earth position with the constellation directly beyond it.",
+          "B": "For summer and fall, picked the constellation on the far side of the Sun (Gemini, Virgo), which would be in the daytime sky. Does not yet see that we view stars on the side facing away from the Sun.",
+          "C": "For winter and spring, picked constellations on the far side of the Sun (Sagittarius, Pisces), which would be hidden by daylight. Summer and fall are also shifted one season."
+        }
+      }
     },
     {
       "n": 28,
@@ -163,7 +176,11 @@
         "The nighttime side of Earth faces different regions of space as Earth revolves around the Sun, so New York State observers see different constellations in the nighttime sky.",
         "Earth orbits the Sun, so different constellations are visible at different times of the year."
       ],
-      "exemplar": "Earth orbits the Sun, so different constellations are visible at different times of the year."
+      "exemplar": "Earth orbits the Sun, so different constellations are visible at different times of the year.",
+      "teacher": {
+        "checks": "Explaining that the yearly constellation pattern is caused by Earth orbiting the Sun, so the night side faces different stars through the year.",
+        "miss": "Credit needs Earth's orbit (revolution) around the Sun as the cause. The most common miss is naming Earth's rotation, which explains day and night, not a yearly pattern. Some students say the constellations themselves move around Earth."
+      }
     },
     {
       "n": 29,
@@ -180,7 +197,15 @@
         "greater because Earth is tilted on its axis",
         "greater because Earth rotates on its axis"
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Using the orbit model to see that the North Pole tilts away from the Sun on December 21, so it gets less daylight than on June 21 because of Earth's tilt.",
+        "wrong": {
+          "B": "Right comparison, wrong cause. Rotation makes day and night every day of the year; it does not explain why daylight changes between June and December.",
+          "C": "Reversed the comparison. In the model the North Pole is on the shaded side on December 21 and the lit side on June 21.",
+          "D": "Reversed the comparison and named rotation as the cause. Rotation explains day and night, not seasonal changes in daylight."
+        }
+      }
     },
     {
       "n": 30,
@@ -215,7 +240,15 @@
       ],
       "optionsLayout": "grid",
       "key": "D",
-      "adapted": "On paper the four graphs are printed side by side in one row with each letter under its graph. On screen they are shown in two rows of two (A, B above C, D) with the letter beside each graph. No wording changed."
+      "adapted": "On paper the four graphs are printed side by side in one row with each letter under its graph. On screen they are shown in two rows of two (A, B above C, D) with the letter beside each graph. No wording changed.",
+      "teacher": {
+        "checks": "Turning the June 2018 calendar photos into a graph: nearly full at the start, almost no Moon visible around June 13 and 14, full again by the end of the month.",
+        "wrong": {
+          "A": "Saw the Moon full at the end of June and assumed it grew all month. Missed that it was also full on June 1 and 2.",
+          "B": "Followed only the first half of the month (full to dark) and missed that the Moon grows back to full after June 14.",
+          "C": "Has a curved pattern but flipped. Shows the most Moon in mid month, when the calendar shows almost none on June 13 and 14."
+        }
+      }
     }
   ]
 }

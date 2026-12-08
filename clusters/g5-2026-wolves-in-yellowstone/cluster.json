@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 10-13",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 10-13",
   "pes": [
     "3-LS2-1",
     "3-LS4-2",
@@ -110,7 +111,15 @@
         "Large prey are hunted and killed by wolves.",
         "Regions in which wolves live are defended from other wolves."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Identifying which fact does not support the argument that living in a pack helps wolves survive.",
+        "wrong": {
+          "B": "Caring for pups is a group benefit that supports the argument. Most likely missed the word not in the question.",
+          "C": "Hunting large prey together is a pack benefit that supports the argument. Most likely missed the word not in the question.",
+          "D": "Defending territory as a group supports the argument. Most likely missed the word not in the question."
+        }
+      }
     },
     {
       "n": 11,
@@ -127,7 +136,15 @@
         "Traits of wolves are inherited from parents, and variations of these traits exist in a pack.",
         "Internal structures of wolves allow for survival, growth, and successful reproduction."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Summarizing the coat color studies: differences between black and gray wolves give each some advantages in surviving and reproducing.",
+        "wrong": {
+          "A": "The studies do not say the environment changes coat color. May have picked a true idea that the passage does not support.",
+          "C": "The studies do not say coat color is passed from parents. May have been drawn in by the fact that wolves choose mates of the opposite color.",
+          "D": "Coat color is an outside feature, and the studies do not mention internal structures. Likely picked familiar wording without checking the passage."
+        }
+      }
     },
     {
       "n": 12,
@@ -158,7 +175,11 @@
         "No credit: A description that the food source would &ldquo;changce&rdquo; does not imply an increase.",
         "No credit: A description that the food source would increase with no reason for this increase, such as &ldquo;There would be more cottonwood for elk and beavers to eat.&rdquo;"
       ],
-      "exemplar": "Food source: cottonwood/willow<br>Effect on food source: The cottonwood (or willow) would probably increase because more deer would be killed by the wolves, so the deer would not be eating the plants. <i>OR</i> There would be more willow (or cottonwoods) because less deer would be eating them due to more wolves eating more deer. <i>OR other valid response</i>"
+      "exemplar": "Food source: cottonwood/willow<br>Effect on food source: The cottonwood (or willow) would probably increase because more deer would be killed by the wolves, so the deer would not be eating the plants. <i>OR</i> There would be more willow (or cottonwoods) because less deer would be eating them due to more wolves eating more deer. <i>OR other valid response</i>",
+      "teacher": {
+        "checks": "Using the food web to name a food source of white-tailed deer and predict that it would increase if more wolves ate more deer.",
+        "miss": "Full credit needs cottonwood or willow, a statement that it would increase, and a reason (fewer deer eating it because wolves eat deer). Common gaps are saying it would just change, giving no reason, or naming elk or beavers as the food source."
+      }
     },
     {
       "n": 13,
@@ -175,7 +196,15 @@
         "From 2000 to 2004, the number of wolves increased while the number of elk decreased.",
         "The highest wolf populations were in 2004 and 2008, while the highest elk populations were in 1995 and 2000."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using the wolf and elk graphs to find evidence that wolves depend on elk, comparing how the two populations change over the same years.",
+        "wrong": {
+          "A": "Picked a loose description of 2010 to 2017; both lines go up and down in those years. May not see that wolves rising as elk fall shows wolves eating elk.",
+          "B": "Misread the graphs. Both populations dropped from 2005 to 2006 (wolves about 80 to 45, elk about 10,000 to 6000).",
+          "D": "Read the peaks correctly, but listing the highest years does not show a relationship between the two populations."
+        }
+      }
     }
   ]
 }

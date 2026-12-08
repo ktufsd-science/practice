@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 5 ELS Released Items, Questions 31-36",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 5 ELS Released Items, Questions 31-36",
   "pes": [
     "3-PS2-1",
     "3-PS2-3",
@@ -150,7 +151,11 @@
         "There is no change in the balloon&rsquo;s motion in Figure 1."
       ],
       "exemplar": "Balanced. Evidence: The balloon is at rest.",
-      "adapted": "On paper, students mark one of the two boxes in the table and write the evidence on the lines. On screen, they select a box in the table and type the evidence. The stem wording is unchanged."
+      "adapted": "On paper, students mark one of the two boxes in the table and write the evidence on the lines. On screen, they select a box in the table and type the evidence. The stem wording is unchanged.",
+      "teacher": {
+        "checks": "Using Figure 1 (balloons hanging still) to identify the forces on a balloon at rest as balanced.",
+        "miss": "Full credit picks Balanced and gives evidence from Figure 1, such as the balloon is at rest or not moving. Common gaps are picking Unbalanced because gravity is pulling on the balloon, or using evidence from Figure 3 instead of Figure 1."
+      }
     },
     {
       "n": 32,
@@ -167,7 +172,15 @@
         "The wool cloth transferred electric charge from one balloon to the other balloon, causing the balloons to move apart.",
         "The wool cloth caused the magnetic properties of each balloon to be the opposite of the other balloon, causing the balloons to move apart."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Explaining Figures 1 to 3: rubbing with wool gave each balloon an electric charge, so the balloons pushed away from each other.",
+        "wrong": {
+          "B": "Confuses static electricity with magnetism. Rubbing a balloon with wool gives it an electric charge; it does not make it a magnet.",
+          "C": "Knows charge is involved but thinks the cloth moved charge from one balloon to the other. Each balloon was rubbed with its own cloth, and both got the same kind of charge, so they pushed apart.",
+          "D": "Confuses static electricity with magnetism. Also, opposite properties would make the balloons pull together, not move apart."
+        }
+      }
     },
     {
       "n": 33,
@@ -196,7 +209,11 @@
         "Question:<br>&mdash; What effect does distance have on the interaction between the balloon and the paper?<br>&mdash; What effect does distance have on electrical forces?<br>&mdash; Is there more electrical force on the paper as a charged balloon gets closer to the paper?<br>&mdash; At what height will the papers be lifted up?",
         "<b>Note</b>: Questions must include a questioning word and/or a question mark."
       ],
-      "exemplar": "Variable: distance. Question: What effect does distance have on the interaction between the balloon and the paper?"
+      "exemplar": "Variable: distance. Question: What effect does distance have on the interaction between the balloon and the paper?",
+      "teacher": {
+        "checks": "Identifying the variable changed in the second investigation (the distance or height of the balloon above the paper, Figures 4 to 6) and writing a question about it.",
+        "miss": "Full credit names distance (or height, closeness) and writes a question that includes it, with a question word or question mark. Common gaps are naming rubbing or the paper as the variable, or writing a statement instead of a question."
+      }
     },
     {
       "n": 34,
@@ -213,7 +230,15 @@
         "The force of friction on the paper pushed the paper toward the balloon.",
         "The force exerted by the balloon on the paper was greater than the force exerted by gravity on the paper."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Explaining Figure 6: the paper moved up because the balloon's pull on it was greater than gravity's pull down.",
+        "wrong": {
+          "A": "Thinks a zero net force can start motion. The paper went from resting to moving, so the forces on it were unbalanced.",
+          "B": "Compares forces on two different objects, so it does not explain why the paper moved. The paper rose because the balloon's pull on it was greater than gravity.",
+          "C": "Friction does not pull paper upward toward a balloon. Likely named a familiar force without checking that it fits Figure 6."
+        }
+      }
     },
     {
       "n": 35,
@@ -230,7 +255,15 @@
         "because repeating trials allows for less data to be considered",
         "because all scientific investigations must have only two trials"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Understanding why a trial is repeated with identical materials: to check that the results are reliable.",
+        "wrong": {
+          "A": "The second balloon is the same material, size, and color, so those are not being tested. Missed that the stem keeps everything the same.",
+          "C": "Reversed the purpose. Repeating trials gives more data to consider, not less.",
+          "D": "There is no rule that investigations need exactly two trials. Likely a guess."
+        }
+      }
     },
     {
       "n": 36,
@@ -247,7 +280,15 @@
         "The can moved across the table.",
         "The can was positioned on top of a table."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using the third investigation to identify evidence of an energy conversion: the can starting to roll shows energy changed into motion energy.",
+        "wrong": {
+          "A": "Describes the setup, not a result. Holding the balloon near the can is not evidence that energy changed form.",
+          "B": "Nothing in the passage or figure says the balloon lost air. May have picked from general ideas about balloons rather than the investigation.",
+          "D": "Describes where the can was, not a change. A can sitting on a table is not evidence of energy changing form."
+        }
+      }
     }
   ]
 }

@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 5-9",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 5-9",
   "pes": [
     "5-PS1-2",
     "5-PS1-3",
@@ -115,7 +116,15 @@
         "hardness and surface reflectivity",
         "streak and surface reflectivity"
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Using the data table to pick the two properties where talc differs from both calcite and halite (hardness 1 versus 3 and 2 to 2.5; crystal shape not observable versus cubic).",
+        "wrong": {
+          "B": "Crystal shape is right, but talc's white streak matches the clear/white streak of calcite and halite. Compared only part of the streak column.",
+          "C": "Hardness is right, but all five minerals are non-metallic. Did not check whether the property actually differs in the table.",
+          "D": "Neither property separates talc. Streak overlaps (white) and all three are non-metallic. Likely did not compare the rows in the table."
+        }
+      }
     },
     {
       "n": 6,
@@ -209,7 +218,11 @@
           "hematite"
         ]
       },
-      "explanation": "OR a complete model with the same mineral names indicated in a different order within the same region of the model"
+      "explanation": "OR a complete model with the same mineral names indicated in a different order within the same region of the model",
+      "teacher": {
+        "checks": "Classifying minerals by three properties from the data table and placing them in the matching overlap of the Venn diagram.",
+        "miss": "Talc and halite go in Hardness and Reflectivity; garnet and hematite go in Reflectivity and Color. A common slip is putting calcite with hardness less than 3 (its hardness is exactly 3), or using streak color instead of the Color column."
+      }
     },
     {
       "n": 7,
@@ -242,7 +255,15 @@
           "width": 260
         }
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Showing that total mass stays the same when substances are mixed: each beaker holds 30 g of vinegar plus 10 g of mineral, so every beaker totals 40 g, even when halite dissolves.",
+        "wrong": {
+          "A": "Thinks the halite's mass is gone because it can no longer be seen. Shows beaker 1 at 30 g, the vinegar alone, even though it holds 40 g like beaker 3.",
+          "C": "Counted only one substance in each beaker (10 g in beaker 1, 30 g in beaker 4) instead of adding the vinegar and mineral together.",
+          "D": "Neither bar is 40 g. May think dissolving or bubbling makes mass disappear. Did not add 30 g of vinegar and 10 g of mineral."
+        }
+      }
     },
     {
       "n": 8,
@@ -273,7 +294,11 @@
         "No credit: The response demonstrates a misunderstanding of the bubbles as a reactant and not as the new substance formed.",
         "No credit: The response lists everything in the beaker directly from the model and fails to identify bubbles as the new substance formed."
       ],
-      "exemplar": "Beaker number: 2 Evidence in model: Bubbles of gas were produced from the calcite pieces in vinegar. The gas is the new substance."
+      "exemplar": "Beaker number: 2 Evidence in model: Bubbles of gas were produced from the calcite pieces in vinegar. The gas is the new substance.",
+      "teacher": {
+        "checks": "Identifying evidence of a new substance in the beaker model: the bubbles (gas) that form when calcite is in vinegar (beaker 2).",
+        "miss": "Full credit names beaker 2 and the bubbles or gas as evidence of a new substance. Common gaps: calling the bubbles air, treating the bubbles as something that was mixed in, or listing everything in the beaker without pointing to the bubbles."
+      }
     },
     {
       "n": 9,
@@ -290,7 +315,15 @@
         "The hematite pieces became more rounded.",
         "The garnet pieces had an increase in reflectivity."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Recognizing solubility in the beaker model: the halite dissolved, so no pieces are visible in beaker 1.",
+        "wrong": {
+          "B": "Pieces that settle to the bottom did not dissolve. May think anything that goes into the liquid shows solubility.",
+          "C": "The model does not show any change in the hematite's shape, and a change in shape is not dissolving. Likely a guess.",
+          "D": "Reflectivity is not shown changing in the model and is not related to dissolving. May have chosen a property word from the data table."
+        }
+      }
     }
   ]
 }

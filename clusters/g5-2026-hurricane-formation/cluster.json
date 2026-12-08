@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 24-27",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 24-27",
   "pes": [
     "3-ESS2-1",
     "3-ESS2-2",
@@ -223,7 +224,15 @@
         "<span style=\"display:inline-block;min-width:12em\">1-condensation</span> 2-evaporation",
         "<span style=\"display:inline-block;min-width:12em\">1-evaporation</span> 2-condensation"
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Naming the water cycle processes in the hurricane table: water vapor entering the air from warm ocean water (evaporation) and rising vapor cooling into clouds (condensation).",
+        "wrong": {
+          "A": "Has condensation right but calls process 1 groundwater flow. Groundwater flow is water moving underground, not vapor rising from the ocean.",
+          "B": "Has evaporation right, but groundwater flow does not form clouds. Did not connect cooling vapor to condensation.",
+          "C": "Swapped the two terms. Knows both are water cycle processes but mixes up which one makes vapor and which one makes clouds."
+        }
+      }
     },
     {
       "n": 25,
@@ -309,7 +318,11 @@
           }
         }
       ],
-      "adapted": "No wording change. The empty box beside each date is a select-to-check cell (one choice), and the term choices are dragged into the boxes in the passage. The date and the passage are two parts of one 1-credit question, and both must be correct for credit."
+      "adapted": "No wording change. The empty box beside each date is a select-to-check cell (one choice), and the term choices are dragged into the boxes in the passage. The date and the passage are two parts of one 1-credit question, and both must be correct for credit.",
+      "teacher": {
+        "checks": "Reading the three Houston graphs to pick August 29 (most rain, strongest wind, coolest air) and describing how the hurricane changed each condition.",
+        "miss": "Both parts must be right: August 29, then decrease, increase, increase. August 28 is the usual near miss because its wind is almost as high. In the passage, students often mark temperature as increase or remain constant instead of reading its drop."
+      }
     },
     {
       "n": 26,
@@ -327,7 +340,15 @@
         "In the spring, the monthly surface water temperature is at its highest, supplying energy to help develop storms into hurricanes.",
         "In the spring, the monthly precipitation near Houston is at its highest, supplying energy to help develop storms into hurricanes."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Using the water temperature table and the passage (storms need a supply of warm ocean water) to explain why hurricanes strengthen near Houston in late summer.",
+        "wrong": {
+          "A": "Right season, wrong energy source. Treats rain as fuel; the passage says warm ocean water supplies the energy.",
+          "C": "Right idea about water temperature but misread the table. The water is warmest in July and August (about 86°F), not in spring.",
+          "D": "Wrong on both parts. Precipitation is not the energy source, and Houston's wettest month on the graph is July, not a spring month."
+        }
+      }
     },
     {
       "n": 27,
@@ -346,7 +367,15 @@
         "New York City is closer to the equator, has lower air temperatures in winter months, and less precipitation in July.",
         "New York City is closer to the equator, has lower air temperatures in summer months, and greater precipitation in December."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Using the world map and both cities' climate graphs to compare distance from the equator, summer air temperature, and July precipitation.",
+        "wrong": {
+          "A": "Location and winter temperature are right, but misread December precipitation. New York City's December bar (about 130 mm) is taller than Houston's (about 90 mm).",
+          "C": "Says New York City is closer to the equator. The temperature and July rain parts fit the graphs, so the error is reading the map.",
+          "D": "Same map error as C; the other two parts fit the graphs. Likely did not check which city's dot is nearer the equator line."
+        }
+      }
     }
   ]
 }

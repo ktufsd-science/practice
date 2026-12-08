@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 32-35",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 32-35",
   "pes": [
     "5-ESS2-1",
     "4-ESS3-1",
@@ -107,7 +108,15 @@
         "geosphere and hydrosphere",
         "atmosphere and biosphere"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Identifying the Earth systems that interact in the oil seep model: oil from rock under the ocean floor (geosphere) moving up through ocean water (hydrosphere).",
+        "wrong": {
+          "A": "Water is right, but the model shows no air interaction. May have focused on the oil reaching the top of the water instead of where it comes from.",
+          "B": "Rock is right, but the model shows no living things. May confuse oil coming from long ago living things with the biosphere shown in the model.",
+          "D": "Neither system is the focus of the model, which shows rock and ocean water. May not know which sphere is which."
+        }
+      }
     },
     {
       "n": 33,
@@ -128,7 +137,11 @@
         "No credit: An effect that is not linked with a negative effect on the environment, such as that offshore drilling could take away the oil from underground.",
         "No credit: Naming an oil seep and restating that it occurs when crude oil leaks through natural cracks in the ocean floor is not linked to an associated negative effect on the environment."
       ],
-      "exemplar": "Offshore drilling can cause oil spills on the ocean surface, which pollutes the water."
+      "exemplar": "Offshore drilling can cause oil spills on the ocean surface, which pollutes the water.",
+      "teacher": {
+        "checks": "Describing a negative effect of offshore drilling on the environment, using the oil seep information and the map as context.",
+        "miss": "Full credit names a specific harm, such as oil spills polluting the water or harming fish, birds, or their habitats. Common gaps are vague answers (it affects habitats), answers about losing the oil, or restating what an oil seep is."
+      }
     },
     {
       "n": 34,
@@ -145,7 +158,11 @@
         "No credit: A description of the function of windmills (such as making more electricity with large windmills called wind turbines) and not how they protect the environment.",
         "No credit: A description that is too general and does not specify how the environment is protected, such as helping conserve Earth&rsquo;s natural resources or not damaging things."
       ],
-      "exemplar": "Wind turbines produce electricity without burning fossil fuels, which pollute the environment."
+      "exemplar": "Wind turbines produce electricity without burning fossil fuels, which pollute the environment.",
+      "teacher": {
+        "checks": "Explaining how wind energy protects the environment compared with burning fossil fuels.",
+        "miss": "Full credit names a specific benefit, such as no air pollution or no burning of fossil fuels. Common gaps are describing how turbines make electricity without saying how that helps the environment, or vague answers like it does not damage things."
+      }
     },
     {
       "n": 35,
@@ -162,7 +179,15 @@
         "motion",
         "sound"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using the wind turbine model to identify that the energy of moving air (motion) is changed into electrical energy.",
+        "wrong": {
+          "A": "May be thinking of solar panels, which use light. The model shows wind turning the blades, so the input is motion.",
+          "B": "Did not use the model's first step, wind turns the blades. Heat is not part of the turbine model. Likely a guess.",
+          "D": "May know turbines make noise, but sound is not what produces the electricity. The model shows moving wind turning the blades."
+        }
+      }
     }
   ]
 }

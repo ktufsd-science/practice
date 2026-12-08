@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 14-18",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 14-18",
   "pes": [
     "3-5-ETS1-2",
     "4-PS3-2",
@@ -185,7 +186,11 @@
         "No credit: the evidence provided describes the back-and-forth pattern of conversation, not a pattern to transfer information.",
         "No credit: the methods and supporting evidence do not come from the table."
       ],
-      "exemplar": "Method 1: Drum Signals<br>Evidence: Sound patterns made by a drum communicate information.<br>Method 2: Morse Code<br>Evidence: Patterns of long and short flashing lights or dots and dashes to symbolize letters and numbers."
+      "exemplar": "Method 1: Drum Signals<br>Evidence: Sound patterns made by a drum communicate information.<br>Method 2: Morse Code<br>Evidence: Patterns of long and short flashing lights or dots and dashes to symbolize letters and numbers.",
+      "teacher": {
+        "checks": "Using the table to name two communication methods that rely on a pattern and describing each method's pattern.",
+        "miss": "Credit needs two methods from the table, each with evidence that describes its pattern (drum beat combinations, long and short signals, repeated hand signs, 0s and 1s). Common misses: copying the table word for word, supporting only one method, or describing back and forth conversation."
+      }
     },
     {
       "n": 15,
@@ -202,7 +207,15 @@
         "Sound energy is converted into electrical energy in the string.",
         "Heat energy is converted into sound energy in the can."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Recognizing that in a string-and-can telephone, sound energy (vibrations) is transferred through the string from one can to the other.",
+        "wrong": {
+          "B": "Thinks the string carries electricity like a phone wire. Nothing in a string-and-can telephone uses electricity.",
+          "C": "Same electricity idea. Does not see that the voice's vibrations travel along the string as sound.",
+          "D": "Confuses heat with sound. The voice makes the can vibrate; no heat energy is involved."
+        }
+      }
     },
     {
       "n": 16,
@@ -219,7 +232,15 @@
         "The mallet loses energy, and this energy is transferred to the drum, but not to the surrounding air.",
         "The mallet loses energy, and this energy is transferred to the drum and then to the surrounding air."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Tracing energy transfer when objects collide: the moving mallet loses energy to the drum, which passes it to the surrounding air as sound.",
+        "wrong": {
+          "A": "Reversed the direction of transfer. The moving mallet starts with the energy and gives it away.",
+          "B": "Thinks the air supplies the energy. The mallet's motion is the source, and the air receives energy as sound.",
+          "C": "Got the first transfer right but stopped at the drum. Missed that the drum's vibrations move the air, which is how the sound reaches a listener."
+        }
+      }
     },
     {
       "n": 17,
@@ -251,7 +272,11 @@
         "No credit: the explanation does not specify the criteria and constraints that the use of drum signals does not meet.",
         "No credit: the explanation does not specify how the method best meets the criteria and constraints."
       ],
-      "exemplar": "Method: Morse code with flashlight<br>Explanation: It can be seen by friends at all times, but the drum can only be used before 7:00 p.m."
+      "exemplar": "Method: Morse code with flashlight<br>Explanation: It can be seen by friends at all times, but the drum can only be used before 7:00 p.m.",
+      "teacher": {
+        "checks": "Comparing two proposed solutions against the criteria and constraints and explaining why Morse code with a flashlight fits best.",
+        "miss": "Credit needs Method 1 (Morse code with flashlight) plus a specific criterion or constraint it meets or the drum fails, such as being quiet after 7:00 p.m. Choosing the drum earns no credit. Common gap: saying it is better or easier with no a criterion or constraint."
+      }
     },
     {
       "n": 18,
@@ -281,7 +306,11 @@
         "No credit: the wavelengths of Waves A and B are incorrectly compared as being different.",
         "No credit: an imprecise term, such as Wave A being “more intense” than Wave B, does not imply an increase in amplitude."
       ],
-      "exemplar": "Amplitude: Amplitude of Wave A is greater/more than the amplitude of Wave B.<br>Wavelength: Wavelength of Wave A is the same as the wavelength of Wave B."
+      "exemplar": "Amplitude: Amplitude of Wave A is greater/more than the amplitude of Wave B.<br>Wavelength: Wavelength of Wave A is the same as the wavelength of Wave B.",
+      "teacher": {
+        "checks": "Comparing the amplitude and wavelength of Wave A (normal voice) and Wave B (whisper) in the sound wave model.",
+        "miss": "Credit needs both: Wave A has a greater amplitude than Wave B, and the two wavelengths are the same. Common misses: saying the wavelengths differ, writing altitude for amplitude, using vague words like more intense, or describing only one wave."
+      }
     }
   ]
 }

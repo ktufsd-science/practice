@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 28-31",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 5 ELS Released Items, Questions 28-31",
   "pes": [
     "3-LS3-1",
     "4-LS1-1",
@@ -74,7 +75,11 @@
         "No credit: An explanation that does not include attraction caused by taste but does include seed spread does not address why the seed pods are eaten.",
         "No credit: An explanation that includes implied attraction caused by honey taste but does not adequately describe reproduction does not address contribution to reproduction."
       ],
-      "exemplar": "The sweet taste of the seed pods attracts animals to eat them and spread the seeds."
+      "exemplar": "The sweet taste of the seed pods attracts animals to eat them and spread the seeds.",
+      "teacher": {
+        "checks": "Explaining how a plant structure (sweet seed pods) helps the honey locust reproduce by getting animals to eat the pods and spread the seeds.",
+        "miss": "Full credit needs both parts: the sweet taste attracts animals to eat the pods, and the animals then spread the seeds. Common gaps are naming only that animals like the taste, or only that seeds get spread, with no link between them."
+      }
     },
     {
       "n": 29,
@@ -91,7 +96,15 @@
         "Some honey locust trees have thorns.",
         "Honey locust trees can live in areas with poor air quality."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Recognizing a variation in a trait (some honey locust trees have thorns and some do not) using the passage and the two trunk photos.",
+        "wrong": {
+          "A": "Picked a way people use the tree, not a trait of the tree. May not know a trait is a feature of the organism itself.",
+          "B": "Picked a trait all honey locusts share. A variation means the trait differs from tree to tree, like thorns versus no thorns.",
+          "D": "Picked an ability the passage gives for honey locusts in general. It does not describe a difference between trees, so it is not a variation."
+        }
+      }
     },
     {
       "n": 30,
@@ -109,7 +122,15 @@
         "The thorns of these trees provide habitats for moths and caterpillars.",
         "The thorns of these trees make it difficult to eat the tree&rsquo;s bark."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Using the passage (deer eat the bark in winter) to argue that thorns help a honey locust survive by protecting its bark.",
+        "wrong": {
+          "A": "Gives thorns a job that leaves do. May not know which plant part makes food, and did not use the passage clue about deer eating bark.",
+          "B": "Gives thorns a job that roots do. Did not connect thorns to the passage clue that deer eat the bark in winter.",
+          "C": "The passage says nothing about moths or caterpillars, and a home for other animals would not help the tree survive. Likely a guess."
+        }
+      }
     },
     {
       "n": 31,
@@ -126,7 +147,15 @@
         "<table style=\"table-layout:fixed;width:180px\"><colgroup><col style=\"width:28%\"><col></colgroup><tr><td>1</td><td>decrease</td></tr><tr><td>2</td><td>increase</td></tr><tr><td>3</td><td>improve</td></tr></table>",
         "<table style=\"table-layout:fixed;width:180px\"><colgroup><col style=\"width:28%\"><col></colgroup><tr><td>1</td><td>increase</td></tr><tr><td>2</td><td>increase</td></tr><tr><td>3</td><td>improve</td></tr></table>"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Using the passage (black locust groups block light to low-growing prairie plants) to trace how an added tree reduces grass, then grasshoppers and owls, and upsets the ecosystem.",
+        "wrong": {
+          "A": "Missed that the black locust blocks light from low plants, so grass and clover decrease. Got the rest right, so the misreading is at the first step.",
+          "C": "Knows the grass decreases but did not follow the food chain. Less grass means less food for grasshoppers, and fewer grasshoppers means less food for owls.",
+          "D": "Thinks adding a tree helps every part of the ecosystem. Did not use the passage clue that the trees block light from low-growing plants."
+        }
+      }
     }
   ]
 }

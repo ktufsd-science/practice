@@ -4,7 +4,8 @@
   "grade": 5,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 5 ELS Released Items, Questions 11-15",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 5 ELS Released Items, Questions 11-15",
   "pes": [
     "4-ESS2-2",
     "3-5-ETS1-2"
@@ -84,7 +85,15 @@
         "along some boundaries where oceans and continents meet",
         "along all boundaries where oceans and continents meet"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Reading the Ring of Fire map to see that most earthquake dots line up along some, but not all, places where oceans and continents meet.",
+        "wrong": {
+          "A": "A few dots appear inside Asia and Australia, but most are along coastlines around the Pacific. May have focused on the scattered inland dots instead of the overall pattern.",
+          "B": "A few small groups of dots are out in the ocean, but most are at the edges of the Pacific. May have focused on those groups instead of the overall pattern.",
+          "D": "Overgeneralized. The Atlantic coast of North America, where New York is, has no earthquake dots, so not every ocean and continent edge has earthquakes."
+        }
+      }
     },
     {
       "n": 12,
@@ -101,7 +110,11 @@
         "They both mainly occur in similar locations along the Ring of Fire.",
         "Where there are more earthquakes, there tends to be more volcanoes."
       ],
-      "exemplar": "Many earthquakes and volcanoes occur in the same places/locations."
+      "exemplar": "Many earthquakes and volcanoes occur in the same places/locations.",
+      "teacher": {
+        "checks": "Describing the pattern on the Ring of Fire map: earthquakes and volcanoes mostly occur in the same places.",
+        "miss": "Full credit states that earthquakes and volcanoes occur in the same or similar places, such as along the Ring of Fire. Common gaps are describing only earthquakes or only volcanoes, or listing places without saying the two patterns match."
+      }
     },
     {
       "n": 13,
@@ -118,7 +131,11 @@
         "There are fewer destructive earthquakes in New York State because it’s not on the Ring of Fire.",
         "There are no dots shown on the map in New York State but there are dots shown on the map in Oregon, so there is a lower chance of a destructive earthquake in New York State."
       ],
-      "exemplar": "There is a greater chance of a destructive earthquake occurring in Oregon because it’s located near the Ring of Fire, where many destructive earthquakes have occurred."
+      "exemplar": "There is a greater chance of a destructive earthquake occurring in Oregon because it’s located near the Ring of Fire, where many destructive earthquakes have occurred.",
+      "teacher": {
+        "checks": "Using the Ring of Fire map and the passage (the 20 most destructive earthquakes occurred along the Ring of Fire) to compare earthquake chances in Oregon and New York.",
+        "miss": "Full credit says Oregon has a greater chance (or New York a lower one) with evidence: Oregon is near the Ring of Fire with many earthquake dots, and New York has none. Common gaps are a comparison with no evidence, or evidence with no clear comparison."
+      }
     },
     {
       "n": 14,
@@ -135,7 +152,15 @@
         "southwest",
         "southeast"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Using the key and compass rose on the Chance of Earthquake Damage map to find the darkest area (medium to high chance) in northeastern New York.",
+        "wrong": {
+          "A": "The northwest is mostly the striped low chance area, with one small light gray spot. May have mixed up directions on the compass rose.",
+          "C": "The southwest is striped, the lowest chance. May have read the key backwards or mixed up directions.",
+          "D": "The southeast, around New York City, is light gray (low to medium chance), not the darkest shading. May have assumed a big city has more risk or misread the shades."
+        }
+      }
     },
     {
       "n": 15,
@@ -152,7 +177,15 @@
         "solutions 4 and 5",
         "solutions 5 and 3"
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Evaluating the students' solutions against the passage to choose the two that help the most residents: strengthening existing buildings (1) and designing walls that absorb forces (2).",
+        "wrong": {
+          "B": "Solution 2 is strong, but Solution 3 conflicts with the passage, which says buildings on soft, shallow soil above bedrock shake faster. May not have checked each solution against the passage.",
+          "C": "Solution 4 conflicts with the passage, which says shorter buildings on shallow soil shake faster. It also covers only new buildings, while the passage stresses the many existing buildings.",
+          "D": "Solution 5 is reasonable, but Solution 3 conflicts with the passage, which says buildings on soft, shallow soil above bedrock shake faster, not less."
+        }
+      }
     }
   ]
 }
