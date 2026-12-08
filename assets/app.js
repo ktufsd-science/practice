@@ -655,6 +655,12 @@
   }
 
   // ---------- results ----------
+  // The results page has one job first: get the student to copy their results
+  // into the Canvas quiz. Score and the copy steps sit at the top; skill areas
+  // and a look back at each question follow. Written answers are scored by the
+  // teacher in Canvas, not by the student. The copied text carries a teacher
+  // section built from the per-question "teacher" notes in cluster.json.
+  // Everything is computed in this browser; nothing is sent.
   async function showResults(id) {
     let cl;
     try { cl = await loadJSON(`clusters/${id}/cluster.json`); } catch (e) { location.hash = '#/'; return; }
@@ -663,55 +669,22 @@
     document.title = 'Results: ' + cl.title;
     const showKey = cl.showKeyAfterSubmit !== false;
     const res = cl.items.map(it => ({ it, r: st.answers[it.n], s: ITEMS.score(it, st.answers[it.n]) }));
-    // An item is self-scored only when every part the computer can check is
-    // right and something is left for the student to judge (a written part).
-    const needsSelf = it => it.type === 'multi' ? it.parts.some(needsSelf) : (it.type === 'cr' || it.scoring === 'self' || it.key == null);
-    const auto = res.filter(x => x.s === 'correct' || x.s === 'incorrect' || (x.s === 'blank' && !needsSelf(x.it)));
-    const selfItems = res.filter(x => x.s === 'self' || (x.s === 'blank' && needsSelf(x.it)));
-    selfItems.filter(x => x.s === 'blank').forEach(x => { st.selfScores[x.it.n] = 0; });
-    const totalPts = cl.items.reduce((a, it) => a + (it.points || 1), 0);
-
-    app.innerHTML = '';
-    const page = h('div', { class: 'results' });
-    const wrap = h('div', { class: 'wrap' });
-    page.append(wrap);
-    app.append(page);
-
-    let paintExtras = () => {};
-    const paintScore = () => {
-      const autoPts = auto.filter(x => x.s === 'correct').reduce((a, x) => a + (x.it.points || 1), 0);
-      const selfPts = selfItems.reduce((a, x) => a + (+st.selfScores[x.it.n] || 0), 0);
-      const scored = selfItems.filter(x => st.selfScores[x.it.n] != null).length;
-      card.innerHTML = `<h2>${cl.title}: Grade ${cl.grade} Science</h2>
-        ${cl.source === 'ktufsd' ? '<p class="authored-strip in-card" role="note">KTUFSD practice questions</p>' : ''}
-        <div class="meta">Submitted ${new Date(st.submittedAt || Date.now()).toLocaleString()}</div>
-        ${showKey ? `<p class="score-big">${autoPts + selfPts} / ${totalPts} points</p>
-        <p>${auto.length} question${auto.length === 1 ? ' was' : 's were'} scored automatically. ${selfItems.length ? `${selfItems.length} written or model question${selfItems.length === 1 ? '' : 's'} need${selfItems.length === 1 ? 's' : ''} you to check your work against the scoring guide below (${scored} of ${selfItems.length} checked).` : ''}</p>`
-        : `<p>You answered ${res.filter(x => x.s !== 'blank').length} of ${cl.items.length} questions. Your teacher will go over the answers with you.</p>`}
-        <div class="row no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          <button type="button" class="btn-primary" id="r-home">Back to the list</button>
-          <button type="button" class="btn-plain" id="r-again">Try again</button>
-          <button type="button" class="btn-plain" id="r-print">Print</button>
-        </div>`;
-      card.querySelector('#r-home').addEventListener('click', () => { location.hash = '#/'; });
-      card.querySelector('#r-again').addEventListener('click', () => { if (confirm('Clear your answers and try these questions again?')) { store.del('state:' + id); location.hash = '#/test/' + id; } });
-      card.querySelector('#r-print').addEventListener('click', () => window.print());
-      paintExtras();
-    };
-    const card = h('section', { class: 'score-card' });
-    wrap.append(card);
-    paintScore();
-
-    // Skill-area feedback and the copy-your-results summary. Everything here is
-    // computed in this browser from the student's own answers; nothing is sent.
-    let siteIndex = [];
-    try { siteIndex = (await loadJSON('clusters/index.json')).clusters || []; } catch (e) { }
-    const evidence = (window.PE_FEEDBACK && PE_FEEDBACK[cl.grade <= 5 ? 5 : 8]) || [];
     const itemPts = it => it.points || 1;
-    // Points earned on an item, or null while a written answer still needs the student's own check.
-    const earned = ({ it, s }) => s === 'correct' ? itemPts(it)
-      : (s === 'self' || (s === 'blank' && needsSelf(it))) ? (st.selfScores[it.n] == null ? null : (+st.selfScores[it.n] || 0))
-      : 0;
+    // Anything the computer cannot fully check (a written answer, or a typed
+    // table answer the key does not list) goes to the teacher.
+    const hasWritten = it => it.type === 'multi' ? it.parts.some(hasWritten) : (it.type === 'cr' || it.scoring === 'self' || it.key == null);
+    const forTeacher = x => x.s === 'self';
+    // Points earned, or null while the teacher still has to score it.
+    const earned = x => x.s === 'correct' ? itemPts(x.it) : forTeacher(x) ? null : 0;
+    const teacherItems = res.filter(forTeacher);
+    const totalPts = cl.items.reduce((a, it) => a + itemPts(it), 0);
+    const gotPts = res.reduce((a, x) => a + (earned(x) || 0), 0);
+    const teacherPts = teacherItems.reduce((a, x) => a + itemPts(x.it), 0);
+    const plain = html => { const d = h('div'); d.innerHTML = String(html || ''); d.querySelectorAll('p, div, br, li, td').forEach(n => n.after(' ')); return d.textContent.replace(/\s+/g, ' ').trim(); };
+    const qRange = `questions ${cl.items[0].n} to ${cl.items[cl.items.length - 1].n}`;
+
+    // Skill-area groups (NYSED evidence statements from the Educator Guide).
+    const evidence = (window.PE_FEEDBACK && PE_FEEDBACK[cl.grade <= 5 ? 5 : 8]) || [];
     const groups = [];
     res.forEach(x => {
       const ev = evidence.find(e => e.pes.includes(x.it.pe));
@@ -721,24 +694,136 @@
       if (!g.pes.includes(x.it.pe)) g.pes.push(x.it.pe);
       g.items.push(x);
     });
+
+    // ----- the text the student pastes into Canvas -----
+    const buildSummary = () => {
+      const flat = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+      const L = [];
+      L.push('NYS SCIENCE PRACTICE RESULTS');
+      L.push(cl.source === 'ktufsd'
+        ? `Question set: ${cl.title} (Grade ${cl.grade}, KTUFSD practice questions, not an official NYS test)`
+        : `Question set: ${cl.title} (Grade ${cl.grade}, ${cl.year} test, ${qRange})`);
+      L.push(`Completed: ${new Date(st.submittedAt || Date.now()).toLocaleString()}`);
+      L.push(teacherItems.length
+        ? `Score: ${gotPts} of ${totalPts - teacherPts} computer-scored points. Teacher to score: ${teacherItems.map(x => 'Q' + x.it.n).join(', ')} (${teacherPts} point${teacherPts === 1 ? '' : 's'}). Possible total ${totalPts}.`
+        : `Score: ${gotPts} of ${totalPts} points.`);
+
+      // Teacher read-out: what went wrong and what it likely means.
+      L.push('', 'FOR THE TEACHER');
+      const missed = res.filter(x => x.s === 'incorrect' || (x.s === 'blank' && earned(x) === 0));
+      const right = res.filter(x => x.s === 'correct');
+      if (!missed.length && !teacherItems.length) L.push('Every question correct.');
+      missed.forEach(x => {
+        const n = x.it.teacher || {};
+        if (x.s === 'blank') { L.push(`- Q${x.it.n} (${x.it.pe}) left blank.${n.checks ? ' It checks: ' + flat(n.checks) : ''}`); return; }
+        // Drag-and-drop answers read as the letters in box order (C, A, D, B) so the line stays short.
+        const dd = x.it.type === 'dragdrop' && x.it.key && !Object.values(x.it.key).some(Array.isArray);
+        const chose = dd ? Object.keys(x.it.key).map(z => x.r[z] || '_').join(', ') : flat(ITEMS.describe(x.it, x.r));
+        const k = dd ? Object.values(x.it.key).join(', ') : ITEMS.describeKey(x.it);
+        const why = x.it.type === 'mc' && n.wrong && n.wrong[x.r] ? n.wrong[x.r] : n.miss;
+        L.push(`- Q${x.it.n} (${x.it.pe}) missed. Chose ${chose}${k ? `; correct is ${flat(plain(k))}` : ''}.`);
+        if (n.checks) L.push(`  It checks: ${flat(n.checks)}`);
+        if (why) L.push(`  What this suggests: ${flat(why)}`);
+      });
+      teacherItems.forEach(x => {
+        const n = x.it.teacher || {};
+        L.push(`- Q${x.it.n} (${x.it.pe}) written answer, ${itemPts(x.it)} point${itemPts(x.it) === 1 ? '' : 's'}, needs your score (answer and scoring guide below).`);
+        if (n.miss) L.push(`  Look for: ${flat(n.miss)}`);
+      });
+      if (right.length) L.push(`Correct: ${right.map(x => 'Q' + x.it.n).join(', ')}.`);
+
+      L.push('', 'SKILL AREAS');
+      groups.forEach(g => {
+        const pts = g.items.map(earned);
+        const got = pts.reduce((a, p) => a + (p || 0), 0), max = g.items.reduce((a, x) => a + itemPts(x.it), 0);
+        const wait = pts.some(p => p == null);
+        L.push(`${got} of ${max}${wait ? ' so far' : ''}: ${g.ev ? g.ev.text : 'Other skills'} [${g.pes.join(', ')}]`);
+      });
+
+      L.push('', 'ANSWERS');
+      res.forEach(x => {
+        const e = earned(x);
+        const outcome = x.s === 'blank' && e === 0 ? 'not answered, 0 points'
+          : e == null ? 'written answer, teacher to score'
+          : `${e} of ${itemPts(x.it)} point${itemPts(x.it) === 1 ? '' : 's'}`;
+        L.push(`Q${x.it.n} (${x.it.pe}): ${outcome}`);
+        const a = flat(ITEMS.describe(x.it, x.r));
+        if (a && x.s !== 'blank') L.push(`   Answer: ${a}`);
+        if (forTeacher(x)) {
+          const rub = x.it.rubric || (x.it.parts || []).flatMap(p => p.rubric || []);
+          if (rub.length) L.push(`   Scoring guide: ${rub.map(plain).join(' | ')}`);
+          const ex = x.it.exemplar || (x.it.parts || []).map(p => p.exemplar).filter(Boolean).join(' ');
+          if (ex) L.push(`   Example answer: ${plain(ex)}`);
+        }
+      });
+      return L.join('\n');
+    };
+
+    app.innerHTML = '';
+    const page = h('div', { class: 'results' });
+    const wrap = h('div', { class: 'wrap' });
+    page.append(wrap);
+    app.append(page);
+
+    // ----- top card: score, then the two turn-in steps -----
+    const card = h('section', { class: 'score-card turnin' });
+    const scoreLine = !showKey
+      ? `<p class="score-sub">You answered ${res.filter(x => x.s !== 'blank').length} of ${cl.items.length} questions.</p>`
+      : teacherItems.length
+        ? `<p class="score-big">${gotPts} / ${totalPts - teacherPts} points</p>
+           <p class="score-sub">Your teacher will score your written answer${teacherItems.length === 1 ? '' : 's'} (${teacherPts} more point${teacherPts === 1 ? '' : 's'}).</p>`
+        : `<p class="score-big">${gotPts} / ${totalPts} points</p>`;
+    card.innerHTML = `<h2>You finished ${esc(cl.title)}</h2>
+      ${cl.source === 'ktufsd' ? '<p class="authored-strip in-card" role="note">KTUFSD practice questions</p>' : ''}
+      ${scoreLine}
+      <div class="turnin-box">
+        <h3>Turn in your results</h3>
+        <ol class="turnin-steps">
+          <li><span>Press the yellow button.</span>
+            <button type="button" class="btn-copy" id="r-copy">Copy my results</button>
+            <span class="send-status" role="status" id="r-copy-msg"></span></li>
+          <li><span>Go back to your <b>Canvas quiz</b> tab. Click in the answer box and paste (<kbd>Ctrl</kbd> + <kbd>V</kbd>). Then submit the quiz.</span></li>
+        </ol>
+        <details class="turnin-text">
+          <summary>See what you are turning in</summary>
+          <textarea class="send-text" readonly rows="10" aria-label="Your results"></textarea>
+        </details>
+      </div>`;
+    wrap.append(card);
+    const ta = card.querySelector('textarea'), msg = card.querySelector('#r-copy-msg'), det = card.querySelector('details');
+    ta.value = buildSummary();
+    card.querySelector('#r-copy').addEventListener('click', async () => {
+      ta.value = buildSummary();
+      try {
+        await navigator.clipboard.writeText(ta.value);
+        msg.textContent = 'Copied! Now go back to your Canvas quiz and paste.';
+      } catch (e) {
+        det.open = true; ta.focus(); ta.select();
+        const ok = document.execCommand && document.execCommand('copy');
+        msg.textContent = ok ? 'Copied! Now go back to your Canvas quiz and paste.' : 'The text below is selected. Press Ctrl + C to copy it.';
+      }
+    });
+
+    if (!showKey) {
+      wrap.append(h('p', { class: 'res-foot' }, 'Your teacher will go over the answers with you.'));
+    }
+
+    // ----- how you did, by skill area -----
+    let siteIndex = [];
+    try { siteIndex = (await loadJSON('clusters/index.json')).clusters || []; } catch (e) { }
     const jump = n => { const t = document.getElementById('res-q' + n); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-
-    const topics = h('section', { class: 'score-card topics' });
-    const summary = h('section', { class: 'score-card send-card no-print' });
-    card.after(topics); topics.after(summary);
-
-    const paintTopics = () => {
-      if (!showKey) { topics.style.display = 'none'; return; }
-      topics.innerHTML = `<h2>How you did by skill area</h2>
-        <p class="topic-lead">The state test groups questions by the skill they measure. Here is how your answers line up with those skills for Grade ${cl.grade}.</p>`;
+    if (showKey) {
+      const topics = h('section', { class: 'score-card topics' });
+      topics.innerHTML = `<h2>How you did</h2>
+        <p class="topic-lead">Each row is one skill the state test checks.</p>`;
       groups.forEach(g => {
         const pts = g.items.map(earned), pending = pts.some(p => p == null);
         const got = pts.reduce((a, p) => a + (p || 0), 0), max = g.items.reduce((a, x) => a + itemPts(x.it), 0);
-        const state = pending ? ['wait', 'Check your written answer below'] : got === max ? ['ok', 'You got it'] : got === 0 ? ['no', 'Needs another look'] : ['part', 'Partly there'];
+        const state = pending ? ['blank', 'Teacher will score'] : got === max ? ['ok', 'You got it'] : got === 0 ? ['no', 'Needs another look'] : ['self', 'Partly there'];
         const row = h('div', { class: 'topic' });
-        row.innerHTML = `<div class="topic-head"><span class="topic-dom">${g.ev ? esc(g.ev.domain) : 'Other skills'}</span><span class="res-tag ${state[0] === 'part' ? 'self' : state[0] === 'wait' ? 'blank' : state[0]}">${state[1]}</span></div>
+        row.innerHTML = `<div class="topic-head"><span class="topic-dom">${g.ev ? esc(g.ev.domain) : 'Other skills'}</span><span class="res-tag ${state[0]}">${state[1]}</span></div>
           <div class="topic-text">${g.ev ? esc(g.ev.text) : 'Questions on ' + esc(g.pes.join(', '))}</div>
-          <div class="topic-meta">${pending ? '' : `${got} of ${max} point${max === 1 ? '' : 's'}. `}Question${g.items.length === 1 ? '' : 's'} <span class="qlinks"></span> <span class="topic-pe">${esc(g.pes.join(', '))}</span></div>`;
+          <div class="topic-meta">Question${g.items.length === 1 ? '' : 's'} <span class="qlinks"></span></div>`;
         const ql = row.querySelector('.qlinks');
         g.items.forEach((x, i) => {
           const b = h('button', { type: 'button', class: 'link-btn' }, String(x.it.n));
@@ -748,87 +833,27 @@
         if (!pending && got < max) {
           const tab = siteIndex.some(c => c.id === id && onTab(c, store.get('grade'))) ? store.get('grade') : cl.grade;
           const more = siteIndex.filter(c => c.id !== id && onTab(c, tab) && (c.pes || []).some(p => g.pes.includes(p))).slice(0, 3);
-          const next = h('div', { class: 'topic-next' }, '<b>Next step:</b> reread the questions above and the scoring guide, then try this skill again.');
           if (more.length) {
-            next.append(' More practice: ');
+            const next = h('div', { class: 'topic-next' }, '<b>More practice on this skill:</b> ');
             more.forEach((c, i) => {
-              const b = h('button', { type: 'button', class: 'link-btn' }, `${c.title} (${c.year})`);
+              const b = h('button', { type: 'button', class: 'link-btn' }, `${c.title} (${c.year || 'KTUFSD'})`);
               b.addEventListener('click', () => { location.hash = '#/test/' + c.id; });
               next.append(b); if (i < more.length - 1) next.append(', ');
             });
+            row.append(next);
           }
-          row.append(next);
         }
         topics.append(row);
       });
-    };
+      wrap.append(topics);
+      wrap.append(h('h2', { class: 'res-heading' }, 'Look back at each question'));
+    }
 
-    const buildSummary = () => {
-      const flat = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
-      const tot = res.reduce((a, x) => a + (earned(x) || 0), 0);
-      const open = res.filter(x => earned(x) == null).length;
-      const L = [];
-      L.push('NYS SCIENCE PRACTICE RESULTS');
-      L.push(cl.source === 'ktufsd'
-        ? `Question set: ${cl.title} (Grade ${cl.grade}, KTUFSD practice questions, not an official NYS test)`
-        : `Question set: ${cl.title} (Grade ${cl.grade}, ${cl.year} test, questions ${cl.items[0].n} to ${cl.items[cl.items.length - 1].n})`);
-      L.push(`Completed: ${new Date(st.submittedAt || Date.now()).toLocaleString()}`);
-      if (showKey) {
-        L.push(`Score: ${tot} of ${totalPts} points` + (selfItems.length ? ` (written answers are scored by the student against the ${cl.source === 'ktufsd' ? 'KTUFSD' : 'official'} scoring guide${open ? `; ${open} not checked yet` : ''})` : ''));
-      }
-      L.push('', 'QUESTIONS');
-      res.forEach(x => {
-        const e = earned(x);
-        const outcome = !showKey ? (x.s === 'blank' ? 'not answered' : 'answered')
-          : x.s === 'blank' && !needsSelf(x.it) ? 'not answered, 0 points'
-          : e == null ? 'written answer, not scored yet' : `${e} of ${itemPts(x.it)} point${itemPts(x.it) === 1 ? '' : 's'}${x.s === 'self' || needsSelf(x.it) ? ' (self-scored)' : ''}`;
-        L.push(`Q${x.it.n} (${x.it.pe}): ${outcome}`);
-        const a = flat(ITEMS.describe(x.it, x.r));
-        if (a) L.push(`   Answer: ${a}`);
-      });
-      if (showKey) {
-        L.push('', 'SKILL AREAS');
-        groups.forEach(g => {
-          const pts = g.items.map(earned);
-          const got = pts.reduce((a, p) => a + (p || 0), 0), max = g.items.reduce((a, x) => a + itemPts(x.it), 0);
-          L.push(`${got} of ${max}: ${g.ev ? g.ev.text : 'Other skills'} [${g.pes.join(', ')}]`);
-        });
-      }
-      return L.join('\n');
-    };
-
-    const paintSummary = () => {
-      summary.innerHTML = `<h2>Turn in your results</h2>
-        <p>This site does not send anything to your teacher. To turn in your results, copy the summary below and paste it into your teacher's Canvas assignment. It does not include your name; Canvas shows who turned it in.</p>
-        <textarea class="send-text" readonly rows="9" aria-label="Results summary"></textarea>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
-          <button type="button" class="btn-primary" id="r-copy">Copy my results</button>
-          <button type="button" class="btn-plain" id="r-save">Save as a text file</button>
-          <span class="send-status" role="status" id="r-copy-msg"></span>
-        </div>`;
-      const ta = summary.querySelector('textarea'), msg = summary.querySelector('#r-copy-msg');
-      ta.value = buildSummary();
-      summary.querySelector('#r-copy').addEventListener('click', async () => {
-        ta.value = buildSummary();
-        try { await navigator.clipboard.writeText(ta.value); msg.textContent = 'Copied. Paste it into your Canvas assignment.'; }
-        catch (e) { ta.focus(); ta.select(); msg.textContent = document.execCommand && document.execCommand('copy') ? 'Copied. Paste it into your Canvas assignment.' : 'Press Ctrl+C to copy the selected text.'; }
-      });
-      summary.querySelector('#r-save').addEventListener('click', () => {
-        const a = h('a', { download: `${id}-results.txt`, href: URL.createObjectURL(new Blob([buildSummary()], { type: 'text/plain' })) });
-        document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
-        msg.textContent = 'Saved to your Downloads folder.';
-      });
-    };
-
-    paintExtras = () => { paintTopics(); paintSummary(); };
-    paintExtras();
-
-    const TAG = { correct: ['ok', 'Correct'], incorrect: ['no', 'Incorrect'], self: ['self', 'Check with scoring guide'], blank: ['blank', 'Not answered'] };
-    res.forEach(({ it, r, s }) => {
+    // ----- each question -----
+    const TAG = { correct: ['ok', 'Correct'], incorrect: ['no', 'Incorrect'], self: ['blank', 'Teacher will score'], blank: ['blank', 'Not answered'] };
+    if (showKey) res.forEach(({ it, r, s }) => {
       const el = h('article', { class: 'res-item', id: 'res-q' + it.n });
-      const tag = showKey ? TAG[s] : (s === 'blank' ? TAG.blank : ['blank', 'Answered']);
-      // Plain-text stem for the results page: drop tables and pictures, and
-      // keep spaces between blocks (innerText on a detached node runs them together).
+      const tag = TAG[s];
       const stemTxt = h('div'); stemTxt.innerHTML = it.stem;
       stemTxt.querySelectorAll('table, img, figure, svg').forEach(n => n.remove());
       stemTxt.querySelectorAll('p, div, br, li').forEach(n => n.after(' '));
@@ -836,31 +861,22 @@
         <div class="res-stem">${stemTxt.textContent.replace(/\s+/g, ' ').trim()}</div>`;
       if (it.type === 'cr') el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Your answer:</b></div><div class="res-student"></div>`);
       else el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Your answer:</b> <span class="ya"></span></div>`);
-      const ya = el.querySelector('.res-student, .ya');
-      ya.textContent = ITEMS.describe(it, r);
-      if (showKey) {
-        const k = ITEMS.describeKey(it);
-        if (k && it.scoring !== 'self') el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Correct answer:</b> ${k}</div>`);
-        if (it.rubric) el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Scoring guide:</b></div><ul class="res-rubric">${it.rubric.map(x => `<li>${x}</li>`).join('')}</ul>`);
-        if (it.exemplar) el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Example answer:</b> ${it.exemplar}</div>`);
-        if (it.exemplarImage) el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Example answer:</b><br><img src="clusters/${id}/${it.exemplarImage}" alt="Example correct response" style="max-width:100%;border:1px solid #ccc;margin-top:6px"></div>`);
-        if (it.explanation) el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Why:</b> ${it.explanation}</div>`);
-        if (s === 'self') {
-          const ss = h('div', { class: 'self-score no-print' }, '<span>Score your answer:</span>');
-          [[1, 'My answer has everything (1 point)'], [0, 'My answer is missing something (0 points)']].forEach(([v, lbl]) => {
-            const b = h('button', { type: 'button', 'aria-pressed': st.selfScores[it.n] === v }, lbl);
-            b.addEventListener('click', () => {
-              st.selfScores[it.n] = v; store.set('state:' + id, st);
-              ss.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-              paintScore();
-            });
-            ss.append(b);
-          });
-          el.append(ss);
-        }
-        if (it.pe) el.insertAdjacentHTML('beforeend', `<div class="res-row" style="font-size:12.5px;color:#5a6670;margin-top:8px">${it.pe}</div>`);
-      }
+      el.querySelector('.res-student, .ya').textContent = ITEMS.describe(it, r);
+      const k = ITEMS.describeKey(it);
+      if (k && it.scoring !== 'self') el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Correct answer:</b> ${k}</div>`);
+      if (it.rubric) el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>What a full answer needs:</b></div><ul class="res-rubric">${it.rubric.map(x => `<li>${x}</li>`).join('')}</ul>`);
+      if (it.exemplar) el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Example answer:</b> ${it.exemplar}</div>`);
+      if (it.exemplarImage) el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Example answer:</b><br><img src="clusters/${id}/${it.exemplarImage}" alt="Example correct response" style="max-width:100%;border:1px solid #ccc;margin-top:6px"></div>`);
+      if (it.explanation) el.insertAdjacentHTML('beforeend', `<div class="res-row"><b>Why:</b> ${it.explanation}</div>`);
       wrap.append(el);
     });
+
+    // ----- bottom: leave or retry, kept away from the turn-in steps -----
+    const foot = h('div', { class: 'res-actions' });
+    foot.innerHTML = `<button type="button" class="btn-plain" id="r-home">Back to the list</button>
+      <button type="button" class="btn-plain" id="r-again">Try these questions again</button>`;
+    foot.querySelector('#r-home').addEventListener('click', () => { location.hash = '#/'; });
+    foot.querySelector('#r-again').addEventListener('click', () => { if (confirm('Did you already turn in your results? Trying again clears your answers.')) { store.del('state:' + id); location.hash = '#/test/' + id; } });
+    wrap.append(foot);
   }
 })();

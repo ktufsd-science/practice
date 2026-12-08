@@ -377,3 +377,25 @@ mark.hl { background: var(--hl); color: inherit; padding: 0; }
 .tts-bar { flex-wrap: wrap; justify-content: center; max-width: min(620px, 94vw); }
 .tts-help { flex-basis: 100%; padding: 6px 10px; background: #fff3b0; border-left: 4px solid #c9a400; color: #273540; font-size: 14px; font-weight: 600; }
 .tts-help[hidden] { display: none; }
+
+/* Results page turn-in box (2026-12-07): score first, then two numbered steps
+   with one big yellow Copy button, so students find the text to paste. */
+.score-sub { margin: 2px 0 0; font-size: 16px; color: #3c4850; }
+.turnin .score-big { margin: 6px 0 0; }
+.turnin-box { margin-top: 16px; border: 3px solid #c9a400; background: #fffbe6; padding: 14px 18px; }
+.turnin-box h3 { margin: 0 0 8px; font-size: 20px; color: #1a1a1a; }
+.turnin-steps { margin: 0; padding-left: 26px; font-size: 17px; line-height: 1.5; }
+.turnin-steps li { margin: 8px 0; padding-left: 4px; }
+.turnin-steps li::marker { font-weight: 700; }
+.turnin-steps li > span:first-child { display: block; }
+.btn-copy { margin-top: 8px; background: #ffe14d; color: #1a1a1a; border: 2px solid #8a7300; font: inherit; font-size: 19px; font-weight: 700; padding: 10px 26px; cursor: pointer; }
+.btn-copy:hover { background: #ffd61a; }
+.btn-copy:focus-visible { outline: 3px solid #1a56a3; outline-offset: 2px; }
+.turnin .send-status { margin-top: 8px; font-size: 16px; font-weight: 700; }
+.turnin-text { margin-top: 10px; font-size: 14px; }
+.turnin-text summary { cursor: pointer; color: #1a56a3; }
+.turnin-text textarea { margin-top: 8px; }
+kbd { font: inherit; font-weight: 700; border: 1px solid #8a969e; border-bottom-width: 2px; padding: 0 5px; background: #fff; }
+.res-heading { font-size: 20px; color: var(--nav-bar); margin: 22px 0 10px; }
+.res-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.res-foot { font-size: 16px; }
