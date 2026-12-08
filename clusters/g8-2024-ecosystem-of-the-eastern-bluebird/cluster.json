@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 44-48",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 44-48",
   "pes": [
     "MS-LS2-2",
     "MS-LS2-4",
@@ -126,7 +127,15 @@
         "<table class=\"opt-table\" style=\"border-collapse:collapse\"><tr><th style=\"border:1px solid #000;padding:2px 14px\">Predator</th><th style=\"border:1px solid #000;padding:2px 14px\">Prey</th></tr><tr><td style=\"border:1px solid #000;padding:2px 14px;text-align:center\">bluebird</td><td style=\"border:1px solid #000;padding:2px 14px;text-align:center\">mouse</td></tr></table>"
       ],
       "optionsLayout": "grid",
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Reading the arrows in the food web model (each arrow points from the food to the eater) to identify a correct predator and prey pair for the bluebird.",
+        "wrong": {
+          "A": "Read the cricket to bluebird arrow backward. The arrow shows energy moving into the bluebird, so the bluebird eats the cricket.",
+          "C": "Reversed the arrow between the bluebird and the hawk. It points to the hawk, so the hawk is the predator.",
+          "D": "There is no arrow between the bluebird and the mouse in the model. May have assumed a bird eats a small animal without checking the arrows."
+        }
+      }
     },
     {
       "n": 45,
@@ -151,7 +160,11 @@
         "<b>Revision:</b><br>&mdash; Crickets are the direct source of food for the bluebird.<br>&mdash; Bluebirds eat insects, not corn.",
         "<b>Evidence:</b><br>&mdash; The arrow points from the cricket to the bluebird, which indicates that bluebirds eat insects for energy.<br>&mdash; The arrows in the model show flow of energy, so energy flows from crickets to bluebirds.<br>&mdash; The model shows an arrow between bluebirds and crickets, so bluebirds eat crickets for energy."
       ],
-      "exemplar": "<b>Revised explanation:</b> Crickets are the direct source of food for the bluebird.<br><b>Evidence from model:</b> The arrow points from the cricket to the bluebird, which indicates that bluebirds eat insects for energy."
+      "exemplar": "<b>Revised explanation:</b> Crickets are the direct source of food for the bluebird.<br><b>Evidence from model:</b> The arrow points from the cricket to the bluebird, which indicates that bluebirds eat insects for energy.",
+      "teacher": {
+        "checks": "Revising a claim with the food web model: the cricket, not the corn, is the bluebird's direct food source, shown by the arrow from cricket to bluebird.",
+        "miss": "Full credit needs both a revision naming the cricket (or insects) as the direct food source and evidence from the model, such as the arrow pointing from the cricket to the bluebird. Common gaps are a correct revision with no arrow evidence, or reading arrows backward."
+      }
     },
     {
       "n": 46,
@@ -178,7 +191,11 @@
         "Allow 1 credit for competition and two acceptable environmental factors. Acceptable responses include, but are not limited to:",
         "&mdash; Both birds have a common need for living space and both use nests.<br>&mdash; House sparrows and bluebirds need food and both eat insects."
       ],
-      "exemplar": "<b>Pattern of Interaction:</b> competition<br><b>Factor 1:</b> Both birds have a common need for living space and both use nests.<br><b>Factor 2:</b> House sparrows and bluebirds need food and both eat insects."
+      "exemplar": "<b>Pattern of Interaction:</b> competition<br><b>Factor 1:</b> Both birds have a common need for living space and both use nests.<br><b>Factor 2:</b> House sparrows and bluebirds need food and both eat insects.",
+      "teacher": {
+        "checks": "Using the house sparrow passage to identify competition with the bluebird and the shared resources that create it.",
+        "miss": "Full credit needs competition plus two shared needs, such as nesting space and food (both eat insects). Common gaps are choosing parasitism because sparrows destroy eggs, giving only one factor, or describing sparrow behavior instead of a resource both birds need."
+      }
     },
     {
       "n": 47,
@@ -195,7 +212,15 @@
         "As the climate warms, Eastern bluebird ranges will decrease west of Oklahoma City and shift farther north into the Toronto region.",
         "As the climate warms, the range of the Eastern bluebird will shift south to Miami and west toward Cheyenne."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Comparing the two range maps to see that with 2°C of warming the range is lost along its western edge (west of Oklahoma City) and gained to the north around Toronto.",
+        "wrong": {
+          "A": "San Antonio sits in a black (range lost) area on the 2°C map, so the range does not grow there. Likely misread the shades in the key.",
+          "B": "Some range is lost near Minneapolis, but the word only makes this wrong; black areas run down the western edge to San Antonio. Looked at part of the map instead of the whole.",
+          "D": "Neither map shows a shift toward Miami or Cheyenne. The range shrinks on its western edge and grows to the north, so the student likely did not compare the shaded areas."
+        }
+      }
     },
     {
       "n": 48,
@@ -212,7 +237,15 @@
         "Bluebird boxes are more expensive to buy and maintain than buying and using pesticides.",
         "Bluebird boxes attract other types of birds to the area which discourage insects from eating crops."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Explaining how bluebird boxes reduce harm from pesticides: bluebirds eat the crop insects, so farmers need less pesticide.",
+        "wrong": {
+          "B": "Confuses insect control with pollination. Pesticides kill insects; they do not pollinate, and the passage never mentions pollination.",
+          "C": "Cost is not what the question asks, and the passage gives no cost information. This choice does not explain any effect on the environment.",
+          "D": "The passage says the bluebirds themselves eat the insects. Nothing supports attracting other birds, so this is likely a misread or a guess."
+        }
+      }
     }
   ]
 }

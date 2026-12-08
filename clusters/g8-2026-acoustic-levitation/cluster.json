@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 6-9",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 6-9",
   "pes": [
     "MS-PS1-7",
     "MS-PS4-1",
@@ -71,7 +72,15 @@
         "Row 3",
         "Row 4"
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Using the levitator model (speakers above and below) to show sound waves travel down and up, and that sound is a longitudinal wave whose air particles vibrate along that same up and down line.",
+        "wrong": {
+          "A": "Shows particles vibrating parallel to the waves, which is the right idea for sound, but ignores the speaker positions. The speakers are above and below, so the waves travel vertically, not sideways.",
+          "B": "Wrong on both counts. Waves from top and bottom speakers travel vertically, and the vibration shown is perpendicular to the waves, which treats sound as a transverse wave.",
+          "C": "Wave directions are right, but the particles vibrate sideways, across the wave. Treats sound as a transverse wave instead of a longitudinal one."
+        }
+      }
     },
     {
       "n": 7,
@@ -153,7 +162,11 @@
         "z1": "B",
         "z2": "F"
       },
-      "adapted": "On paper, students write the letter of the correct choice on each Letter line in the flowchart. On screen, they place the lettered choice in each dashed box. The stem wording is unchanged. The two lists of choices, printed side by side under their own headings, appear in one choice bank headed by both labels."
+      "adapted": "On paper, students write the letter of the correct choice on each Letter line in the flowchart. On screen, they place the lettered choice in each dashed box. The stem wording is unchanged. The two lists of choices, printed side by side under their own headings, appear in one choice bank headed by both labels.",
+      "teacher": {
+        "checks": "Predicting that higher amplification keeps the wavelength the same but increases the amplitude (taller crests, deeper troughs, choice B), which makes the sound louder.",
+        "miss": "Common slips are picking a wave with a different wavelength (A or C) or choosing a frequency change (D or E). Either suggests mixing up amplitude and frequency. Picking C or Quieter means the student did not connect more energy with a bigger wave."
+      }
     },
     {
       "n": 8,
@@ -171,7 +184,15 @@
         "<table style=\"table-layout:fixed;width:250px\"><colgroup><col style=\"width:14%\"><col></colgroup><tr><td>1</td><td style=\"text-align:left\">fused silica</td></tr><tr><td>2</td><td style=\"text-align:left\">least</td></tr><tr><td>3</td><td style=\"text-align:left\">highest frequency</td></tr></table>"
       ],
       "key": "B",
-      "adapted": "On paper the four answer tables are arranged two by two (A and C on top, B and D below) with each letter printed under its table. On screen they are listed A, B, C, D with the letter beside each table. No wording changed."
+      "adapted": "On paper the four answer tables are arranged two by two (A and C on top, B and D below) with each letter printed under its table. On screen they are listed A, B, C, D with the letter beside each table. No wording changed.",
+      "teacher": {
+        "checks": "Reading the density graph to identify fused silica as most dense, reasoning that equal volumes mean it has the greatest mass, and linking its higher voltage to greater wave energy.",
+        "wrong": {
+          "A": "Reversed the graph, picking the least dense substance and least mass, and chose frequency. The graph's horizontal axis is voltage, which the passage compares to energy, not frequency.",
+          "C": "Has the right reasoning about mass and energy but picked the least dense substance. May have read the lowest point on the graph or the first label instead of the highest density value.",
+          "D": "Found the densest substance but did not see that equal volume plus greater density means greater mass. Also chose frequency, though the graph shows voltage, a measure of energy."
+        }
+      }
     },
     {
       "n": 9,
@@ -188,7 +209,11 @@
         "No credit: The explanation inaccurately specifies the medium needed for sound to travel as oxygen only. It also incorrectly describes the effect of gravity on sound transmission and incorrectly implies the existence of sound in space. This response is insufficient for credit due to an incorrect explanation.",
         "No credit: The explanation does not address why sound cannot travel in space. This response is insufficient for credit due to an incomplete explanation."
       ],
-      "exemplar": "Sound needs a medium to travel, and space is a vacuum."
+      "exemplar": "Sound needs a medium to travel, and space is a vacuum.",
+      "teacher": {
+        "checks": "Explaining that sound is a mechanical wave that needs a medium, so a speaker based levitator cannot work in the vacuum of space.",
+        "miss": "Full credit says sound needs a medium (air, gas, or matter) to travel and space has none. Common gaps are naming only oxygen as the medium, blaming the lack of gravity, or implying sound exists in space but is weaker."
+      }
     }
   ]
 }

@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 24-27",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 24-27",
   "pes": [
     "MS-PS1-2",
     "MS-PS1-5",
@@ -247,7 +248,15 @@
         "Before the reaction water is a vapor, while after the reaction water is a liquid.",
         "Before the reaction the substances are a solid, a liquid, and a gas, while after the reaction the substances are a solid and a gas."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Using the states in the word equation to identify a property that changes: oxygen is a gas before the reaction and part of solid rust after.",
+        "wrong": {
+          "B": "Iron and rust are both solids, so this describes a property that stays the same, not one that is different.",
+          "C": "Water is a reactant, not a product. The equation shows no water after the reaction, so the student may not have read the products side.",
+          "D": "The only product is iron(III) hydroxide, a solid. Misread the products side as including a gas."
+        }
+      }
     },
     {
       "n": 25,
@@ -266,7 +275,15 @@
         "<table style=\"border-collapse:collapse;width:300px;margin:2px 0 4px\"><tr><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:700\">Element</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:700\">Reactants</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:700\">Products</td></tr><tr><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">Iron</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">4</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">4</td></tr><tr><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">Hydrogen</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">12</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">12</td></tr><tr><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">Oxygen</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">12</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">12</td></tr></table>",
         "<table style=\"border-collapse:collapse;width:300px;margin:2px 0 4px\"><tr><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:700\">Element</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:700\">Reactants</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:700\">Products</td></tr><tr><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">Iron</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">1</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">4</td></tr><tr><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">Hydrogen</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">8</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">7</td></tr><tr><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">Oxygen</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">18</td><td style=\"border:1px solid #000;padding:3px 8px;text-align:center;font-weight:400\">7</td></tr></table>"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Counting atoms in 4Fe + 6H₂O + 3O₂ → 4Fe(OH)₃ to show conservation of matter: 4 iron, 12 hydrogen, and 12 oxygen on each side.",
+        "wrong": {
+          "A": "The totals for iron and hydrogen do not match on each side. Does not expect atoms to be conserved, or guessed.",
+          "B": "Iron and oxygen are right, but hydrogen is counted as 6. Used the coefficient on water and ignored the subscript 2.",
+          "D": "Counting 1 iron in the reactants ignores the coefficient 4, and the unequal totals show the student did not check that atoms are conserved."
+        }
+      }
     },
     {
       "n": 26,
@@ -301,7 +318,11 @@
         "Test Tube 3: Rust did not form because there was no water vapor in the test tube, and rust needs H<sub>2</sub>O to form.",
         "Note: If test tube 1 or 2 is selected, the student must state oxygen, not air."
       ],
-      "exemplar": "Test tube number: 1. Explanation: Rust formed because the nail was exposed to both oxygen and water in the test tube."
+      "exemplar": "Test tube number: 1. Explanation: Rust formed because the nail was exposed to both oxygen and water in the test tube.",
+      "teacher": {
+        "checks": "Using the rust reaction (iron, water, and oxygen) to explain the result in one test tube.",
+        "miss": "Full credit names the reactant present or missing: tube 1 had water and oxygen, tube 2 had no oxygen, tube 3 had no water vapor. Tubes 1 and 2 must say oxygen, not air. A common gap is restating the result with no reason."
+      }
     },
     {
       "n": 27,
@@ -320,7 +341,15 @@
         "Design 3 is the best because the nails and the untreated wood for the shed are the least expensive.",
         "Design 4 is the best because the nails and shed materials will not rust and are long lasting."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Evaluating the four shed designs in the table against all the criteria: pressure-treated lumber, holds up in winter, reasonably priced, and does not rust.",
+        "wrong": {
+          "B": "Design 2 nails are moderately expensive and their coating thickness varies, affecting rust resistance, so they may not meet the no rust criterion.",
+          "C": "Focused only on price. Design 3 uses untreated wood that rots quickly, and its nails rust if exposed to air.",
+          "D": "Design 4 uses plastic composite boards, not pressure-treated lumber, and is the most expensive. Saw \"does not rust\" but missed the lumber criterion."
+        }
+      }
     }
   ]
 }

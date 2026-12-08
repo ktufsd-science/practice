@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 1-5",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 1-5",
   "pes": [
     "MS-PS1-2",
     "MS-PS1-3",
@@ -278,6 +279,10 @@
         "z2": "E",
         "z3": "C",
         "z4": "D"
+      },
+      "teacher": {
+        "checks": "Matching particle diagrams and motion descriptions to the states in the photo: steam is a gas (A, constantly change positions) and sap is a liquid (C, closely spaced but can change positions).",
+        "miss": "Common slips are using the packed solid diagram (B) or vibrate in position (F) for the sap, or swapping the two motion descriptions. Check whether the student links spread out particles to gas and close but loose particles to liquid."
       }
     },
     {
@@ -295,7 +300,15 @@
         "The temperature increases and the kinetic energy remains the same.",
         "The temperature and the kinetic energy increase."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Reading the flat part of the heating graph (X to Y) as no change in temperature, so the average kinetic energy of the particles also stays the same while the sap boils.",
+        "wrong": {
+          "B": "Read the flat line correctly but thinks added heat must raise kinetic energy. Does not know the energy goes into changing water to steam.",
+          "C": "Misread the graph (X and Y are on the flat part) and separated temperature from kinetic energy.",
+          "D": "Assumed heating always raises temperature and did not look at where X and Y sit on the flat section."
+        }
+      }
     },
     {
       "n": 3,
@@ -312,7 +325,15 @@
         "The sample with the greater volume is maple sap.",
         "The sample with the greater density is maple sap."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Using the density graph (sap about 1.0 g/mL, syrup 1.4 g/mL) to reason that with equal 5 mL volumes, the less dense sap has less mass.",
+        "wrong": {
+          "A": "Reversed the density relationship. Syrup is denser, so the same volume of syrup has more mass.",
+          "C": "Missed that both samples are 5 mL. Volume cannot tell them apart.",
+          "D": "Read the graph backward. The graph shows density rising as sap becomes syrup, so sap is less dense."
+        }
+      }
     },
     {
       "n": 4,
@@ -329,7 +350,15 @@
         "Syrup 2 does not require refrigeration.",
         "The ingredients in Syrup 2 include natural resources that have been chemically combined to make the syrup."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Using the ingredient lists on the labels to identify Syrup 2 as synthetic, made from natural resources chemically processed into new substances.",
+        "wrong": {
+          "A": "Compared the nutrition numbers instead of the ingredients. Calories are close (200 and 210), and Syrup 1 lists more nutrients.",
+          "B": "Number of servings reflects container size, not whether the syrup was made through chemical processing.",
+          "C": "Picked a storage instruction from the label. Not needing refrigeration is not by itself evidence that a material is synthetic."
+        }
+      }
     },
     {
       "n": 5,
@@ -388,7 +417,11 @@
         "Credit, Step C: Both the top and bottom of the pancake were brown and the middle was white. This color change is evidence for a new substance."
       ],
       "exemplar": "Step B: Bubbles formed in the batter, which is evidence of a new substance. Step C: Bubbles formed in heated batter, which is evidence of a new substance.",
-      "adapted": "On screen, a lettered step is dragged into the box and the explanation is typed."
+      "adapted": "On screen, a lettered step is dragged into the box and the explanation is typed.",
+      "teacher": {
+        "checks": "Choosing a pancake step with a chemical reaction (B or C) and citing an observation from the procedure table as evidence of a new substance.",
+        "miss": "Full credit names Step B or C and cites bubbles forming (a gas produced) or browning (a color change showing a new substance). Common gaps are choosing Step A (only mixing), citing the dry ingredients becoming liquid, or saying heat alone proves a reaction."
+      }
     }
   ]
 }

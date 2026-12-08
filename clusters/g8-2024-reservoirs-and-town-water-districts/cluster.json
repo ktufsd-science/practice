@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 17-22",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 17-22",
   "pes": [
     "MS-ESS3-3",
     "MS-ESS3-1",
@@ -165,7 +166,11 @@
         "Acceptable responses include, but are not limited to: A lower percentage of water was lost in 2018 than in 2014, even though a similar amount of water was used.",
         "Acceptable responses include, but are not limited to: Even though population has increased from 2014 to 2018, the water usage has hardly increased at all because the water lost has decreased."
       ],
-      "exemplar": "A higher population should mean more water is being used, but the usage is almost the same because water lost was cut from 12% in 2014 to 9% in 2018.<br><i>OR</i><br>A lower percentage of water was lost in 2018 than in 2014, even though a similar amount of water was used.<br><i>OR</i><br>Even though population has increased from 2014 to 2018, the water usage has hardly increased at all because the water lost has decreased."
+      "exemplar": "A higher population should mean more water is being used, but the usage is almost the same because water lost was cut from 12% in 2014 to 9% in 2018.<br><i>OR</i><br>A lower percentage of water was lost in 2018 than in 2014, even though a similar amount of water was used.<br><i>OR</i><br>Even though population has increased from 2014 to 2018, the water usage has hardly increased at all because the water lost has decreased.",
+      "teacher": {
+        "checks": "Using the town water data table to compare 2014 and 2018 and explain how monitoring lowered the percentage of water lost.",
+        "miss": "Full credit compares the two years: water lost fell from 12% to 9% while total water used stayed about the same even as population grew. Common gaps are restating one year only, or saying total water use went down (it went up slightly)."
+      }
     },
     {
       "n": 18,
@@ -183,7 +188,15 @@
         "Rivers and reservoirs form every year as a result of water coming from melting ice and snow in the springtime.",
         "Water is distributed equally throughout Albany County because of past mountain building processes caused by tectonic plate motion."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Using the reservoir map to explain that streams carved by past erosion feed the reservoir and are its main water source.",
+        "wrong": {
+          "A": "Picked a process (land uplift) that the map does not show. Likely matched \"geologic\" to uplift without looking at the streams entering the reservoir.",
+          "C": "Thinks rivers and reservoirs form new each year from snowmelt. Confuses a seasonal water input with the past geologic processes that shaped the land.",
+          "D": "Thinks water is spread evenly across the county. The map shows water collected in one reservoir fed by streams, not an even distribution."
+        }
+      }
     },
     {
       "n": 19,
@@ -201,7 +214,15 @@
         "Putting salt on roads for safety reasons also kills plants near the reservoirs, which increases the amount of water in the reservoir that can be used by humans.",
         "Putting salt on roads in winter will have no effect on water quality and usage because salt and water do not react."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Arguing that road salt next to the reservoir (map and photograph) can wash into the reservoir and nearby wells and contaminate the water supply.",
+        "wrong": {
+          "B": "Reasons that because organisms need some salt, extra salt is harmless. Does not connect large amounts of runoff salt to drinking water quality.",
+          "C": "Thinks fewer plants means more usable water. Treats a harmful effect as a benefit and ignores that the salt itself enters the water.",
+          "D": "Thinks salt only matters if it chemically reacts with water. Misses that salt dissolves and travels with runoff into the reservoir."
+        }
+      }
     },
     {
       "n": 20,
@@ -233,7 +254,11 @@
         "Acceptable responses include, but are not limited to: Use a rain barrel to trap and reuse precipitation."
       ],
       "exemplar": "Water lost: any value from 164 to 180 ft<br>Action: Limit the amount of water used in the household, such as turning off water while brushing teeth, taking shorter showers, and only running the dishwasher infrequently.<br><i>OR</i><br>Plant only native plants outside that require little water.<br><i>OR</i><br>Don&rsquo;t have a grass lawn that needs to be watered.<br><i>OR</i><br>Use a rain barrel to trap and reuse precipitation.",
-      "adapted": "The printed blank for the amount of water lost ends with the unit ft; on screen it is a short typed box with the answer expected in feet, and the Action lines become one typed box."
+      "adapted": "The printed blank for the amount of water lost ends with the unit ft; on screen it is a short typed box with the answer expected in feet, and the Action lines become one typed box.",
+      "teacher": {
+        "checks": "Reading the Lake Mead elevation graph to find the drop from January 2000 to June 2022, and proposing one action to conserve water.",
+        "miss": "Full credit needs a value from 164 to 180 ft and one realistic conservation action (shorter showers, native plants, no watered lawn, rain barrels). A common slip is reporting the June 2022 elevation (about 1045 ft) instead of the change."
+      }
     },
     {
       "n": 21,
@@ -252,7 +277,15 @@
         "there was a cyclic trend to the amount of water in the Colorado River Basin between 2000 and 2022 therefore no new mitigation plans are needed",
         "water conservation plans are needed because water levels in the rivers leading into Lake Mead are a major cause for the downward trend in lake surface elevation"
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Drawing a conclusion from the Lake Mead graph and the satellite images: shrinking rivers into Lake Mead drive the downward trend, so conservation plans are needed.",
+        "wrong": {
+          "A": "Took the \"mineral deposits\" label in the satellite images as the main problem. The deposits are exposed old lakeshore, evidence of water loss, not a purification issue.",
+          "B": "Reversed the trend. The graph and satellite images show water decreasing, not increasing toward flooding.",
+          "C": "Focused on the small rises and falls in the graph and missed the overall decline from about 1210 ft to about 1045 ft."
+        }
+      }
     },
     {
       "n": 22,
@@ -278,7 +311,11 @@
         "Water usage, acceptable responses include, but are not limited to: More water will be used. / There will be a greater usage of water. / It will increase.",
         "Impact to Colorado River Basin, acceptable responses include, but are not limited to: Water levels will drop in the lakes and rivers found in the basin. / More mineral deposits will be found where rivers once flowed. / The shape of the river channel will change. / The composition of the land surface will change. / Less water is available to other organisms in the ecosystem."
       ],
-      "exemplar": "Water usage: More water will be used.<br>Impact to Colorado River Basin: Water levels will drop in the lakes and rivers found in the basin."
+      "exemplar": "Water usage: More water will be used.<br>Impact to Colorado River Basin: Water levels will drop in the lakes and rivers found in the basin.",
+      "teacher": {
+        "checks": "Using the supply and demand graph to argue that a growing population will increase water use and lower water levels in the Colorado River Basin.",
+        "miss": "Full credit states that water use will increase and gives one impact on the basin (lower lake and river levels, more exposed mineral deposits, less water for other organisms). Common gaps are describing only usage, or saying supply will rise to meet demand."
+      }
     }
   ]
 }

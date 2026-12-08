@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 19-23",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 19-23",
   "pes": [
     "MS-LS1-3",
     "MS-LS1-8",
@@ -101,7 +102,15 @@
         "The mouth, stomach, and intestines are organs of the human digestive system.",
         "The tissues of the muscular system move the human skeletal system."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Choosing evidence that body systems interact (the muscular system moving the skeletal system), as shown by the muscle and bone in the soccer player illustration.",
+        "wrong": {
+          "A": "Lists parts of a cell. This is one level of organization, not evidence of systems working together.",
+          "B": "Describes tissues making up organs, which is a level of organization within the body, not two systems interacting.",
+          "C": "Names organs inside a single system (digestive). Does not show one system interacting with another."
+        }
+      }
     },
     {
       "n": 20,
@@ -195,7 +204,11 @@
       "rubric": [
         "Allow 1 credit for the correct sequence: Stimulus, Sensory receptor, Transmitted to the brain, Transmitted from the brain, Behavior response."
       ],
-      "exemplar": "C, B, E, D, A"
+      "exemplar": "C, B, E, D, A",
+      "teacher": {
+        "checks": "Modeling how the goalie processes information: stimulus, sensory receptor, transmitted to the brain, transmitted from the brain, behavior response.",
+        "miss": "Common slips are swapping \"transmitted to the brain\" and \"transmitted from the brain,\" or placing the sensory receptor before the stimulus. Have the student match each box to the numbered steps in the goalie model."
+      }
     },
     {
       "n": 21,
@@ -212,7 +225,15 @@
         "Row C",
         "Row D"
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Identifying the organelles labeled X in the muscle cell model as mitochondria, which take in oxygen, give off carbon dioxide, and release energy stored in chemical bonds.",
+        "wrong": {
+          "B": "Right organelle, wrong function. Building complex molecules uses energy; mitochondria release energy in cellular respiration.",
+          "C": "Chloroplasts are found in plant cells and capture light. The model shows an animal muscle cell taking in oxygen and releasing carbon dioxide.",
+          "D": "Chloroplasts are not in muscle cells, and the model shows carbon dioxide leaving the organelle, not being used. May be confusing respiration with photosynthesis."
+        }
+      }
     },
     {
       "n": 22,
@@ -241,7 +262,11 @@
         "Missing Reactant: Sugar; glucose/C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>",
         "Body System: digestive; circulatory"
       ],
-      "exemplar": "Missing Reactant: Sugar. Body System: digestive"
+      "exemplar": "Missing Reactant: Sugar. Body System: digestive",
+      "teacher": {
+        "checks": "Identifying sugar (glucose) as the missing reactant in the Production of Energy Model and a body system that supplies it (digestive or circulatory).",
+        "miss": "Credit needs both parts. Common gaps are naming a substance already in the model (oxygen, water, carbon dioxide) or naming the respiratory system, which supplies oxygen, not sugar."
+      }
     },
     {
       "n": 23,
@@ -258,7 +283,15 @@
         "Row C",
         "Row D"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using the Body Response Model to pair skin, the organ that senses temperature, with the response to rising body temperature during activity: sweat glands secrete fluid.",
+        "wrong": {
+          "A": "Constricting blood vessels is on the \"body temperature falls\" side of the model, and eyes do not sense body temperature.",
+          "B": "Shivering is a response to falling body temperature, but activity raises it. Ears do not sense body temperature.",
+          "D": "Generating heat is a response to falling temperature. Likely read the wrong side of the model and did not check the sensory organ."
+        }
+      }
     }
   ],
   "split": 50

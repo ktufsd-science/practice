@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 47-51",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 47-51",
   "pes": [
     "MS-LS3-2",
     "MS-LS4-2",
@@ -204,7 +205,11 @@
       "rubric": [
         "Credit: indicating sexual and a correctly completed model: 23 chromosomes in each of the two top cells and 46 chromosomes in the bottom cell."
       ],
-      "exemplar": "Sexual; 23, 23, 46"
+      "exemplar": "Sexual; 23, 23, 46",
+      "teacher": {
+        "checks": "Identifying guppy reproduction as sexual and modeling chromosome numbers: 23 in each sex cell and 46 in the offspring cell (the passage says 23 pairs).",
+        "miss": "Choosing asexual ignores the male and female mating in the passage. Placing 46, 46, 92 means the student read 23 pairs as 23 and doubled. Placing 23 in the bottom cell means the student does not see the offspring getting a set from each parent."
+      }
     },
     {
       "n": 48,
@@ -221,7 +226,15 @@
         "Guppies in their natural habitat are threatened with extinction and are being caught and raised in aquariums to protect the species.",
         "The pattern of embryological development for aquarium guppies is not closely related to that of guppies in their natural habitat."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Recognizing a statement about anatomical similarities and differences (similar body structures, different appearance) as evidence of an evolutionary relationship.",
+        "wrong": {
+          "B": "Picked fossil evidence, which the passage never gives and is not anatomical comparison. Aquarium guppies are too recent to compare by fossils.",
+          "C": "Describes conservation, not evidence of relatedness. Likely chose a statement that sounds true about protecting a species.",
+          "D": "Embryology is not in the passage, and the claim contradicts the passage, which says both are the same species."
+        }
+      }
     },
     {
       "n": 49,
@@ -290,7 +303,11 @@
         "Acceptable responses include, but are not limited to: The percent of males with large, colorful spots increased over time because females prefer mating with males with these traits, resulting in more male offspring exhibiting these traits and fewer males with small, non-colorful spots.",
         "Acceptable responses include, but are not limited to: Males with colorful spots are preferred by females for mating, so that trait increases over time in offspring, causing a decrease in the percent of guppies with small, non-colorful spots."
       ],
-      "exemplar": "The percent of males with large, colorful spots increased over time because females prefer mating with males with these traits, resulting in more male offspring exhibiting these traits and fewer males with small, non-colorful spots.<br><i>OR</i><br>Males with colorful spots are preferred by females for mating, so that trait increases over time in offspring, causing a decrease in the percent of guppies with small, non-colorful spots."
+      "exemplar": "The percent of males with large, colorful spots increased over time because females prefer mating with males with these traits, resulting in more male offspring exhibiting these traits and fewer males with small, non-colorful spots.<br><i>OR</i><br>Males with colorful spots are preferred by females for mating, so that trait increases over time in offspring, causing a decrease in the percent of guppies with small, non-colorful spots.",
+      "teacher": {
+        "checks": "Labeling the rising line as large, colorful spots and the falling line as small, non-colorful spots, then explaining the change with female mate preference.",
+        "miss": "Full credit labels both lines correctly and explains that females prefer males with large, colorful spots, so those males have more offspring and small spots become less common. Common gaps are explaining only one line, citing predators, or saying males chose to grow spots."
+      }
     },
     {
       "n": 50,
@@ -306,7 +323,11 @@
         "Acceptable responses include, but are not limited to: The guppy populations will have less spots at month 25 than at month 20 because the graph shows a continuing decrease in number of spots.",
         "Acceptable responses include, but are not limited to: By month 25 there should be less than nine spots per fish because the number of spots begins decreasing at 6 months."
       ],
-      "exemplar": "The guppy populations will have less spots at month 25 than at month 20 because the graph shows a continuing decrease in number of spots.<br><i>OR</i><br>By month 25 there should be less than nine spots per fish because the number of spots begins decreasing at 6 months."
+      "exemplar": "The guppy populations will have less spots at month 25 than at month 20 because the graph shows a continuing decrease in number of spots.<br><i>OR</i><br>By month 25 there should be less than nine spots per fish because the number of spots begins decreasing at 6 months.",
+      "teacher": {
+        "checks": "Using the cichlid pond line in Graph 1 to predict fewer spots at month 25, supported with numbers from the graph.",
+        "miss": "Full credit predicts fewer spots than at month 20 (below about 9) and cites numbers showing the decline, such as about 12 at month 6 to about 9 at month 20. Common gaps are no numbers or reading the rivulus or control line."
+      }
     },
     {
       "n": 51,
@@ -323,7 +344,15 @@
         "Introducing guppy fishes to eat mosquitoes and other native species does not involve the use of chemicals.",
         "Cleaning up breeding areas will naturally reduce mosquito populations without significantly harming other species in an ecosystem."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Evaluating mosquito control solutions for the one that reduces mosquitoes while protecting other species (draining standing water).",
+        "wrong": {
+          "A": "Valued speed and reach over biodiversity. Airborne insecticide spread widely kills other insects too.",
+          "B": "The choice itself describes chemicals moving to other organisms through the food web. Likely did not weigh the harm it states.",
+          "C": "Missed that the choice says guppies also eat other native species. Avoiding chemicals does not make it the best for biodiversity."
+        }
+      }
     }
   ]
 }

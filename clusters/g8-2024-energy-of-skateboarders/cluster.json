@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 12-16",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 12-16",
   "pes": [
     "MS-PS3-1",
     "MS-PS3-2"
@@ -123,7 +124,11 @@
         "Acceptable responses include, but are not limited to: Kinetic energy is proportional to the mass of the skater. At position 5, the kinetic energy of the 40-kg skater is 1600 J and the kinetic energy of the 80-kg skater is 3200 J.",
         "Note: The quantitative information used at any point must be correct."
       ],
-      "exemplar": "As the mass of the skaters increased, the kinetic energy increased. The 80-kg skater had a kinetic energy of 3200 J at position 5, while the other two skaters were only 2400 J and 1600 J for the same position.<br><i>OR</i><br>Kinetic energy increased as the mass of the skaters increased. At positions 1 through 9 the kinetic energy of the 80-kg skater was always greater than the other two skaters. At position 1 it was 900 J compared to 740 J and 500 J.<br><i>OR</i><br>Kinetic energy is proportional to the mass of the skater. At position 5, the kinetic energy of the 40-kg skater is 1600 J and the kinetic energy of the 80-kg skater is 3200 J."
+      "exemplar": "As the mass of the skaters increased, the kinetic energy increased. The 80-kg skater had a kinetic energy of 3200 J at position 5, while the other two skaters were only 2400 J and 1600 J for the same position.<br><i>OR</i><br>Kinetic energy increased as the mass of the skaters increased. At positions 1 through 9 the kinetic energy of the 80-kg skater was always greater than the other two skaters. At position 1 it was 900 J compared to 740 J and 500 J.<br><i>OR</i><br>Kinetic energy is proportional to the mass of the skater. At position 5, the kinetic energy of the 40-kg skater is 1600 J and the kinetic energy of the 80-kg skater is 3200 J.",
+      "teacher": {
+        "checks": "Using the kinetic energy graph to describe how mass affects kinetic energy, supported by correct values from one ramp position.",
+        "miss": "Full credit needs the pattern (more mass, more kinetic energy) plus correct values at one position, such as 3200, 2400, and 1600 J at position 5. Common gaps are no numbers, values misread between gridlines, or describing how energy changes with position instead of mass."
+      }
     },
     {
       "n": 13,
@@ -213,6 +218,10 @@
         "z2": "r3400",
         "z3": "sp",
         "z4": "r9"
+      },
+      "teacher": {
+        "checks": "Setting up a graph of the 80 kg skater table: speed on the horizontal axis (0 to 9 by 0.2) and kinetic energy on the vertical axis (0 to 3400 by 100).",
+        "miss": "All four boxes must be correct. Common slips are choosing Position Number as a variable, swapping the axes, or picking a range that fits the wrong data (0 to 5 fits position, not speed) or will not fit the grid (0 to 4000 by 50)."
       }
     },
     {
@@ -231,7 +240,15 @@
         "<table style=\"border-collapse:collapse;text-align:center\"><tr><th style=\"border:1px solid #000;padding:2px 14px\">Speed</th><th style=\"border:1px solid #000;padding:2px 14px\">Kinetic Energy</th></tr><tr><td style=\"border:1px solid #000;padding:2px 14px\">Decreases</td><td style=\"border:1px solid #000;padding:2px 14px\">Stays the Same</td></tr></table>"
       ],
       "optionsLayout": "grid",
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Reading the 80 kg skater table to see that kinetic energy increases as speed increases.",
+        "wrong": {
+          "B": "Ignored the kinetic energy column, which climbs from 0 to 3200 J as speed rises. May think only mass sets kinetic energy.",
+          "C": "Reversed the relationship. Both columns in the table increase together from position 0 to 5.",
+          "D": "Neither part matches the table, where speed and kinetic energy both rise from position 0 to 5. Most likely a guess."
+        }
+      }
     },
     {
       "n": 15,
@@ -306,7 +323,11 @@
           "1936"
         ]
       },
-      "explanation": "KE = ½ (50 kg)(8.8 m/s)² = 1936 J"
+      "explanation": "KE = ½ (50 kg)(8.8 m/s)² = 1936 J",
+      "teacher": {
+        "checks": "Substituting into KE = ½mv² with the 50 kg mass and the 8.8 m/s speed at position 5 from the table: ½(50)(8.8)² = 1936 J.",
+        "miss": "Common slips are using 80 kg from the table instead of 50 kg, not squaring the speed (220 J), leaving off the ½ (3872 J), or taking a speed from another position. Check that the student read that speed does not depend on mass here."
+      }
     },
     {
       "n": 16,
@@ -323,7 +344,15 @@
         "The length of the ramp would have to double and remain at the same elevation.",
         "The length of the ramp would be reduced by half and remain at the same elevation."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Using the elevation model to recognize that potential energy at position 10 depends on height, so the ramp top must rise above its current 4 meters.",
+        "wrong": {
+          "A": "Reversed the relationship. Lowering the top to 2 meters would decrease the skater's potential energy, not increase it.",
+          "C": "Thinks a longer ramp stores more energy. Potential energy depends on height above the ground, and this choice keeps the same elevation.",
+          "D": "Changes length, not height. At the same 4 meter elevation, potential energy at position 10 stays the same."
+        }
+      }
     }
   ]
 }

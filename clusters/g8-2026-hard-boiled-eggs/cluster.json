@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 39-43",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 39-43",
   "pes": [
     "MS-PS1-2",
     "MS-PS1-4",
@@ -321,7 +322,11 @@
           }
         }
       ],
-      "adapted": "No wording change. On paper, students write the letter of a diagram on the line in each dashed box. On screen, they drag the diagram, labeled with its letter, into each box, as the exemplary response shows. A choice may be used in both boxes, as a letter may be written twice on paper. The printed \"Letter:\" prompt stays in the cropped figure as printed and is covered when a diagram is placed. The two parts are one 1-credit question, and both must be correct for credit."
+      "adapted": "No wording change. On paper, students write the letter of a diagram on the line in each dashed box. On screen, they drag the diagram, labeled with its letter, into each box, as the exemplary response shows. A choice may be used in both boxes, as a letter may be written twice on paper. The printed \"Letter:\" prompt stays in the cropped figure as printed and is covered when a diagram is placed. The two parts are one 1-credit question, and both must be correct for credit.",
+      "teacher": {
+        "checks": "Modeling water particles as liquid (C) and then gas (B) during heating, and recognizing that temperature rises in Time Period 1 while the phase change happens in Time Period 2.",
+        "miss": "Both parts must be right. Placing A (tightly packed rows) for boiling liquid confuses liquid with solid. Choosing Time Period 2 for the temperature increase misses that water stays at its boiling point while it changes to vapor."
+      }
     },
     {
       "n": 40,
@@ -339,7 +344,11 @@
         "No credit: The physical change of the shell breaking is incorrectly provided as evidence of chemical change, and the discussion of chemical change does not include evidence from the table. This response is insufficient for credit due to lack of evidence.",
         "No credit: While the response indicates that a new substance was made, no evidence from the table is provided. This response is insufficient for credit due to lack of evidence."
       ],
-      "exemplar": "The clear, thick liquid of the egg turned white.<br><i>OR</i><br>The soft, yellow yolk became a solid and will not go back to an uncooked egg.<br><i>OR other valid response</i>"
+      "exemplar": "The clear, thick liquid of the egg turned white.<br><i>OR</i><br>The soft, yellow yolk became a solid and will not go back to an uncooked egg.<br><i>OR other valid response</i>",
+      "teacher": {
+        "checks": "Using the observations table to cite evidence of a chemical change in the egg: the clear liquid turned to a white solid, or the liquid yolk became solid.",
+        "miss": "Full credit names a specific change from the table, such as clear liquid becoming white solid or the liquid yolk becoming solid. Common gaps are listing nearly every observation, citing the broken shell (a physical change), or claiming a new substance without table evidence."
+      }
     },
     {
       "n": 41,
@@ -356,7 +365,15 @@
         "The phase of the egg affects the egg’s mass and the amount of cooking time and energy transferred to the egg.",
         "Time needed increases for eggs with more mass because less energy needs to be transferred to cook the egg."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Reading the egg mass graph to see that heavier eggs take longer to cook, and linking the longer time to transferring more energy.",
+        "wrong": {
+          "B": "Reversed the graph trend. The line rises, so eggs with more mass take more time, not less.",
+          "C": "Brought in phase, which the graph does not show. The graph compares only egg mass and cooking time.",
+          "D": "Read the time trend correctly but reversed the energy reasoning. A more massive egg needs more energy transferred, which is why it takes longer."
+        }
+      }
     },
     {
       "n": 42,
@@ -373,7 +390,15 @@
         "The total mass of the egg increases as the egg boils because water gets trapped in the egg shell.",
         "The total mass of the egg is conserved when the egg is cooked and becomes hard-boiled."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Adding the shell, egg white, and yolk masses after boiling to show they equal each uncooked egg's mass, so total mass is conserved.",
+        "wrong": {
+          "A": "The table gives only one mass for each part, measured after boiling, so it cannot show the egg white or shell changing. May have compared columns instead of adding them.",
+          "B": "Has the right idea of conservation but invented a trade between yolk and white that the table does not show. Did not add the parts to compare with the whole egg.",
+          "C": "Did not add the parts. The shell, white, and yolk together equal the uncooked mass exactly, so no water was gained."
+        }
+      }
     },
     {
       "n": 43,
@@ -391,7 +416,15 @@
         "<table style=\"table-layout:fixed;width:230px\"><colgroup><col style=\"width:14%\"><col></colgroup><tr><td>1</td><td>less</td></tr><tr><td>2</td><td>less</td></tr><tr><td>3</td><td>decrease</td></tr></table>"
       ],
       "key": "B",
-      "adapted": "On paper the four answer tables are arranged in a row with each letter printed under its table. On screen they are listed A, B, C, D with the letter beside each table. No wording changed."
+      "adapted": "On paper the four answer tables are arranged in a row with each letter printed under its table. On screen they are listed A, B, C, D with the letter beside each table. No wording changed.",
+      "teacher": {
+        "checks": "Using the elevation table and both graphs: Caroga Lake is higher, so water boils at a lower temperature and more time is needed to raise the egg's temperature.",
+        "wrong": {
+          "A": "Got more time right but reversed the boiling point graph. Higher elevation (Caroga Lake, 450 m) means a lower boiling point, not a greater one.",
+          "C": "Reversed the boiling point graph and the extra time graph, and chose decrease even though cooking raises the egg's temperature. Likely guessing or matched the terms as a set.",
+          "D": "Read the boiling point correctly but missed that the extra time graph rises with elevation. Also chose decrease, though heating raises the egg's temperature."
+        }
+      }
     }
   ]
 }

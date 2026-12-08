@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 49-52",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 49-52",
   "pes": [
     "MS-ESS1-2",
     "MS-PS2-4",
@@ -66,7 +67,15 @@
         "Jupiter travels the slowest because it has the greatest mass of all the planets.",
         "Neptune travels the slowest because it has the shortest orbital path around the Sun."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Linking orbital speed to distance from the Sun (closer planets feel a stronger pull and travel faster), as the passage describes.",
+        "wrong": {
+          "B": "Mars is not the closest planet, so it is not the fastest. Credits Jupiter's pull, which the passage does not connect to orbital speed.",
+          "C": "Ties speed to the planet's own mass. The passage links speed to distance from the Sun, and Jupiter is not the farthest planet, so it is not the slowest.",
+          "D": "Right planet, wrong reason. Neptune is farthest from the Sun, so it has the longest orbital path, not the shortest."
+        }
+      }
     },
     {
       "n": 50,
@@ -163,7 +172,11 @@
           }
         }
       ],
-      "adapted": "No wording change. On screen, selecting a box in a table places the checkmark in it, and only one box in each table can be checked. The two tables are two parts of one 1-credit question, and both must be correct for credit."
+      "adapted": "No wording change. On screen, selecting a box in a table places the checkmark in it, and only one box in each table can be checked. The two tables are two parts of one 1-credit question, and both must be correct for credit.",
+      "teacher": {
+        "checks": "Completing an argument that gravitational force depends on the masses of both objects (Sun and planet) and the distance between them, using the masses in the model.",
+        "miss": "Both choices must be right. Choosing mass of only the planet fixes on Jupiter being the biggest planet and forgets the Sun's mass counts too. Choosing composition, tilt, or rotation shows the student does not know distance is the other factor in gravity."
+      }
     },
     {
       "n": 51,
@@ -180,7 +193,15 @@
         "109",
         "330,000"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Dividing the Sun's equatorial diameter by Earth's from the model (1,392,000 km and 12,760 km) to get a ratio of about 109.",
+        "wrong": {
+          "A": "No simple pair of diameters in the model gives 3. Likely a guess or an estimation slip with the large numbers.",
+          "B": "Likely divided the Sun's mass (333,000) by Earth's diameter (12,760), mixing two different properties from the labels.",
+          "D": "Compared masses instead of diameters. The Sun's mass is about 333,000 times Earth's, but the question asks about diameter."
+        }
+      }
     },
     {
       "n": 52,
@@ -197,7 +218,15 @@
         "the Milky Way Galaxy → our solar system → the Sun → the universe",
         "the Milky Way Galaxy → the Sun → our solar system → the universe"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Ordering objects by size scale: the Sun is inside our solar system, which is inside the Milky Way Galaxy, which is inside the universe.",
+        "wrong": {
+          "A": "Placed the galaxy inside the solar system. Does not know a galaxy contains billions of stars and their systems, including ours.",
+          "C": "Reversed the first three, treating the galaxy as the smallest. May think of a galaxy as a single object or not know what it contains.",
+          "D": "Placed the galaxy as smallest. Likely does not understand that the Milky Way contains our solar system and the Sun."
+        }
+      }
     }
   ]
 }

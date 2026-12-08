@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 34-38",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 34-38",
   "pes": [
     "MS-ESS2-3",
     "MS-ESS2-1"
@@ -72,7 +73,15 @@
         "one tectonic plate is moving faster than the other tectonic plate",
         "one tectonic plate is moving north and one tectonic plate is moving south"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Reading the seafloor age model (0 at the ridge, matching ages out to 118 million years on both sides) as evidence that the plates are spreading apart.",
+        "wrong": {
+          "A": "Knows the ridge is a plate boundary but chose the wrong type. Youngest rock at the ridge and older rock moving outward shows new seafloor forming and spreading, not colliding.",
+          "C": "Did not notice the age lines match on both sides (10, 40, 68, 83, 118). The mirror pattern points to both sides moving away at similar rates.",
+          "D": "Pictured sliding past each other. The ages increase east and west away from the ridge, not north and south, so the motion is apart."
+        }
+      }
     },
     {
       "n": 35,
@@ -85,12 +94,16 @@
       "stem": "Describe the evidence that supports the claim that patterns in the ages of rocks on the seafloor indicate past plate motions between South America and Africa. [1]",
       "rubric": [
         "Credit: The description provided identifies the age pattern seen and how it shows past plate motion.",
-        "Credit: The description provided identifies the age pattern seen, and the use of the term \u201cdivergent\u201d implies past plate motion.",
+        "Credit: The description provided identifies the age pattern seen, and the use of the term “divergent” implies past plate motion.",
         "No credit: The description provided includes the past plate motion, but it does not identify the age pattern seen. This response is insufficient for credit due to an incomplete description.",
         "No credit: The description provided identifies the age pattern seen, but it fails to link that pattern to past plate motion. This response is insufficient for credit due to an incomplete description.",
-        "No credit: The description provided includes the past plate motion, but mentions the \u201clines\u201d without identifying the age pattern seen. This response is insufficient for credit due to an incomplete description."
+        "No credit: The description provided includes the past plate motion, but mentions the “lines” without identifying the age pattern seen. This response is insufficient for credit due to an incomplete description."
       ],
-      "exemplar": "The ocean floor gets older the farther you move away from the ridge, so new ocean floor must be created at the ridge and then move away from the ridge.<br><i>OR</i><br>The pattern of youngest-aged rocks at the ridge to older-aged rocks farther from the ridge is evidence the ocean floor moves.<br><i>OR</i><br>The ocean crust must be moving since the age of the ocean floor increases as you move farther out from the ridge.<br><i>OR other valid response</i>"
+      "exemplar": "The ocean floor gets older the farther you move away from the ridge, so new ocean floor must be created at the ridge and then move away from the ridge.<br><i>OR</i><br>The pattern of youngest-aged rocks at the ridge to older-aged rocks farther from the ridge is evidence the ocean floor moves.<br><i>OR</i><br>The ocean crust must be moving since the age of the ocean floor increases as you move farther out from the ridge.<br><i>OR other valid response</i>",
+      "teacher": {
+        "checks": "Describing the age pattern in the ridge model (youngest at the ridge, older farther away, matching on both sides) and linking it to plates moving apart.",
+        "miss": "Full credit names the age pattern and links it to plate motion (new seafloor forms at the ridge and moves away). Common gaps are saying the plates moved without the age pattern, giving the pattern with no link to motion, or mentioning lines without ages."
+      }
     },
     {
       "n": 36,
@@ -100,14 +113,22 @@
       "type": "mc",
       "pe": "MS-ESS2-3",
       "points": 1,
-      "stem": "The <i>Glossopteris</i> was a shrub-like land plant with leaves that grew on many continents 350\u2013320 million years ago. Today, fossils of this plant are also found on Antarctica. Which claim is most likely correct about Antarctica 350\u2013320 million years ago?",
+      "stem": "The <i>Glossopteris</i> was a shrub-like land plant with leaves that grew on many continents 350–320 million years ago. Today, fossils of this plant are also found on Antarctica. Which claim is most likely correct about Antarctica 350–320 million years ago?",
       "options": [
         "Antarctica was covered by a large ocean.",
         "Antarctica was located in a cold, dry climate zone near the South Pole.",
         "Antarctica was located in a warmer climate zone closer to the equator.",
         "Antarctica has not moved in its geologic past."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Inferring from Glossopteris fossils (a land plant) on Antarctica that Antarctica was once in a warmer climate closer to the equator.",
+        "wrong": {
+          "A": "Missed that Glossopteris was a land plant. Its fossils show the area was land, not ocean.",
+          "B": "Described Antarctica's present position near the South Pole. A shrub-like plant growing there suggests a warmer climate in the past, not the cold one today.",
+          "D": "Assumed continents stay in place. Matching fossils on separated land masses are evidence that Antarctica moved."
+        }
+      }
     },
     {
       "n": 37,
@@ -124,7 +145,15 @@
         "<table style=\"width:100%\"><tr><th style=\"width:42%;padding:6px\">Land Masses</th><th style=\"padding:6px\">Evidence</th></tr><tr><td style=\"padding:6px\">India and Australia</td><td style=\"text-align:left;padding:6px\">&bull; same animal fossils<br>&bull; rocks of similar age</td></tr></table>",
         "<table style=\"width:100%\"><tr><th style=\"width:42%;padding:6px\">Land Masses</th><th style=\"padding:6px\">Evidence</th></tr><tr><td style=\"padding:6px\">South America and Antarctica</td><td style=\"text-align:left;padding:6px\">&bull; same plant fossils<br>&bull; rocks of similar structure</td></tr></table>"
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Checking each pair of land masses against the map key to find the pair where both listed evidence types appear: South America and Antarctica share Glossopteris and the black similar-structure rocks.",
+        "wrong": {
+          "A": "The fossils match, but Africa shows rocks of similar age (speckled), not rocks with similar structure (black). Likely mixed up the two rock symbols in the key.",
+          "B": "Glossopteris and the black similar-structure rocks appear on both, but the Lystrosaurus symbol sits north of Australia, off the mainland, so the animal fossil evidence does not match. Likely counted the nearby symbol as Australia.",
+          "C": "Neither India nor Australia shows the speckled similar-age rocks, and Lystrosaurus is not on the Australian mainland. Likely guessed from the two land masses looking close together."
+        }
+      }
     },
     {
       "n": 38,
@@ -143,7 +172,11 @@
         "No credit: A description of molten rock rising is provided, but it does not include the the cycling of materials. This response is insufficient for credit due to an incomplete description.",
         "No credit: The response uses text from the model title and question but does not answer the question. This response is insufficient for credit because it does not answer the question."
       ],
-      "exemplar": "Rising magma below Earth\u2019s surface occurs at mid-ocean ridges, creating new igneous ocean floor.<br><i>OR</i><br>Heat causes molten rock below Earth\u2019s surface to rise and cool/harden.<br><i>OR</i><br>Convection currents cause molten rock to rise and solidify.<br><i>OR other valid response</i>"
+      "exemplar": "Rising magma below Earth’s surface occurs at mid-ocean ridges, creating new igneous ocean floor.<br><i>OR</i><br>Heat causes molten rock below Earth’s surface to rise and cool/harden.<br><i>OR</i><br>Convection currents cause molten rock to rise and solidify.<br><i>OR other valid response</i>",
+      "teacher": {
+        "checks": "Using the energy flow model to describe molten rock rising at the ridge (driven by heat) and cooling to form new igneous ocean floor.",
+        "miss": "Full credit describes molten rock rising and cooling or hardening into new rock at the ridge. Common gaps are naming molten rock without describing a process, saying it rises without saying it forms new rock, or restating the model title and question."
+      }
     }
   ]
 }

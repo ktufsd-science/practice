@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 25-28",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 25-28",
   "pes": [
     "MS-PS1-1",
     "MS-PS1-5",
@@ -238,7 +239,11 @@
         "r3c3": "h-upleft"
       },
       "exemplarImage": "exemplary-25.png",
-      "adapted": "No wording change. Tiles are dragged (or tapped, then tapped on a space) from the choices into the grid; each tile can be used once. Self-scored: the exemplary response accepts two arrangements."
+      "adapted": "No wording change. Tiles are dragged (or tapped, then tapped on a space) from the choices into the grid; each tile can be used once. Self-scored: the exemplary response accepts two arrangements.",
+      "teacher": {
+        "checks": "Building a ball and stick model of one ammonia molecule (NH3): one nitrogen tile with three hydrogen tiles whose bonds line up with the nitrogen's bonds.",
+        "miss": "Common slips are using a carbon or oxygen tile, using fewer than three hydrogens, or placing hydrogens whose bond lines do not meet the nitrogen's bonds. These suggest the student is not reading NH3 as one N and three H, or ignoring bond direction."
+      }
     },
     {
       "n": 26,
@@ -255,7 +260,15 @@
         "Matter is cycled to the atmosphere as ammonia gas molecules are released from the soil where they are formed.",
         "A new substance with similar physical and chemical properties as nitrogen and hydrogen is formed."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Using the ammonia equation to show conservation of matter: the same numbers of nitrogen and hydrogen atoms are present before and after the reaction.",
+        "wrong": {
+          "A": "Confuses conservation of matter with energy. The question is about atoms, and kinetic energy is not shown in the equation.",
+          "C": "Describes movement through the nitrogen cycle, not conservation in the reaction. The equation shows atoms rearranging, not ammonia leaving the soil.",
+          "D": "Does not address conservation, and misdescribes a chemical reaction. A new substance has different properties from the reactants, not similar ones."
+        }
+      }
     },
     {
       "n": 27,
@@ -272,7 +285,15 @@
         "Adding antibiotics could reduce the population of nitrogen-fixing bacteria in the soil, lowering nitrogen levels.",
         "Healthier cattle may produce excess greenhouse gases, such as methane, and prevent nitrogen from entering the soil."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using the passage and nitrogen cycle model to argue that antibiotics harm soil bacteria, which lowers the usable nitrogen available to plants.",
+        "wrong": {
+          "A": "Reversed the effect. The passage says antibiotics negatively affect the bacteria's ability to produce usable nitrogen.",
+          "B": "Focused on cattle health and population, which the passage never mentions. Missed that the disruption comes from antibiotics affecting the bacteria.",
+          "D": "Brought in methane and greenhouse gases from outside knowledge. Nothing in the passage or model connects the antibiotics to methane."
+        }
+      }
     },
     {
       "n": 28,
@@ -290,7 +311,15 @@
         "The tree roots form nodules around the bacteria, preventing the bacteria from cycling nitrogen within the soil.",
         "The alder tree provides food for the bacteria, while the bacteria helps produce usable nitrogen that is necessary for plant growth."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Identifying the alder tree and nitrogen-fixing bacteria as a mutualism, using the passage (bacteria benefit from living on roots) and the model (fixation produces nitrogen plants use).",
+        "wrong": {
+          "A": "Treats the relationship as parasitism. The passage says the bacteria produce nitrogen that plants use, so the tree benefits too.",
+          "B": "Invents competition and soil poisoning that the passage does not describe. Missed that the nitrogen produced supports plant growth.",
+          "C": "Misreads the nodules as a trap. The passage says the bacteria benefit from the location, and the model shows nitrogen fixation continuing on plants."
+        }
+      }
     }
   ]
 }

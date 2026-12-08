@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 1-5",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 1-5",
   "pes": [
     "MS-LS2-1",
     "MS-LS2-2",
@@ -97,7 +98,15 @@
         "Cowbirds benefit and bison are unaffected.",
         "Cowbirds are actively hunted by bison."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using the passage to classify the cowbird and bison interaction as commensalism: cowbirds gain food from insects the bison stir up or carry, and bison are not affected.",
+        "wrong": {
+          "A": "Assumes animals that live together compete. The passage shows they eat different things (bison graze, cowbirds eat insects), so they do not compete for food.",
+          "B": "Treats the interaction as parasitism. Nothing in the passage says cowbirds harm bison; they eat insects stirred up by or found on the bison.",
+          "D": "Not supported by the passage or the food web; bison are grazers. Likely a careless or guessing pick."
+        }
+      }
     },
     {
       "n": 2,
@@ -114,7 +123,15 @@
         "prairie snake and ground squirrel",
         "coyote and wood thrush"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Reading the arrows in the Food Web to find a predator and prey pair (an arrow from ground squirrel to prairie snake).",
+        "wrong": {
+          "A": "There is no arrow between grasshopper and bison. Both eat meadow grass, so they compete; the student may be confusing a shared food source with predation.",
+          "B": "The food web has no arrow from meadow grass to cowbird, and grass is a producer, not prey. May have read the arrow from grass to grasshopper as going to cowbird.",
+          "D": "There is no arrow from wood thrush to coyote; wood thrush is eaten by the prairie snake. Likely misfollowed the crowded arrows near the top of the web."
+        }
+      }
     },
     {
       "n": 3,
@@ -174,6 +191,10 @@
         "z1": "sun",
         "z2": "o2",
         "z3": "co2"
+      },
+      "teacher": {
+        "checks": "Completing the cycling model: sunlight enters only the meadow grass, oxygen is exchanged with the grass and taken in by the animals, and carbon dioxide is given off by the animals and taken in by the grass.",
+        "miss": "The most common slip is swapping oxygen and carbon dioxide, which suggests the student reverses which gas animals take in and give off. Placing sunlight in a box with arrows to the animals means the student thinks consumers get energy directly from the Sun."
       }
     },
     {
@@ -191,7 +212,11 @@
         "States that the energy available to the coyote population increased.",
         "Uses the Food Web model to link the two: coyotes eat cowbirds."
       ],
-      "exemplar": "The cowbird population increased from 1973 to 2013. Coyotes eat cowbirds in the food web, so more cowbirds means more energy is available for the coyote population."
+      "exemplar": "The cowbird population increased from 1973 to 2013. Coyotes eat cowbirds in the food web, so more cowbirds means more energy is available for the coyote population.",
+      "teacher": {
+        "checks": "Using the population graph (cowbirds increased from 1973 to 2013) and the Food Web (coyotes eat cowbirds) to explain that more energy became available to coyotes.",
+        "miss": "Full credit states the cowbird population increased, states energy available to coyotes increased, and uses the food web link that coyotes eat cowbirds. Common gaps are reading the wood thrush line instead, or describing the trend without connecting it to coyotes."
+      }
     },
     {
       "n": 5,
@@ -208,7 +233,15 @@
         "A smaller number of hooded warblers survive from hatching to leaving the nest in non-parasitized nests compared to parasitized nests.",
         "A larger number of hooded warblers survive from hatching to leaving the nest in non-parasitized nests compared to parasitized nests."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Using the Hooded Warbler Nest Success graph to show harm to the host: fewer warblers survive to leave parasitized nests than non-parasitized nests.",
+        "wrong": {
+          "A": "Compares warbler eggs to cowbird eggs, but the graph shows only warbler eggs and young. Did not read what the two lines represent.",
+          "B": "Also compares to cowbird eggs, which the graph does not show. The evidence for parasitism is the gap between parasitized and non-parasitized warbler nests.",
+          "C": "Reversed the key. The dashed non-parasitized line is higher (about 1.3 versus 0.5 leaving the nest), so parasitized nests do worse."
+        }
+      }
     }
   ]
 }

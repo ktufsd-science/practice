@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 23-27",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 23-27",
   "pes": [
     "MS-LS4-3",
     "MS-LS4-2",
@@ -192,7 +193,15 @@
         "Eyes are present during all stages of embryonic development for all four organisms.",
         "All four organisms have limbs at some point during their embryonic development."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Comparing structures across the embryo charts to find the supported statement: all four embryos, even the snake, show limbs at some stage.",
+        "wrong": {
+          "A": "The chicken and mouse embryos are also labeled with tails. Likely looked at only some rows of the charts.",
+          "B": "The late embryos show different coverings (feathers on the chicken, scales on the crocodile). May be using prior knowledge instead of the images.",
+          "C": "Eyes are labeled only in the later stages, so the charts do not clearly show eyes at every stage. Likely overgeneralized from the later images."
+        }
+      }
     },
     {
       "n": 24,
@@ -318,7 +327,11 @@
       "rubric": [
         "Allow 1 credit for <i>four</i> checkmarks: Chicken, Gill Pouches: Found in Embryo Stage Only; Mouse, Four Limbs: Found in Both Embryo and Adult Stages; Crocodile, Eyes: Found in Both Embryo and Adult Stages; Snake, Colored Scales in a Pattern: Found in Adult Stage Only.",
         "<b>Note</b>: Allow credit if a symbol other than a checkmark is used."
-      ]
+      ],
+      "teacher": {
+        "checks": "Comparing the embryo charts with the adult photographs to classify structures as embryo only, adult only, or both.",
+        "miss": "All four rows must be right: chicken gill pouches embryo only, mouse limbs both, crocodile eyes both, snake patterned scales adult only. Common slips are marking gill pouches as both, or snake scales as both even though the snake embryos show no scale pattern."
+      }
     },
     {
       "n": 25,
@@ -341,7 +354,11 @@
         "Allow 1 credit for <i>two</i> correct pieces of evidence. Acceptable responses include, but are not limited to:",
         "&mdash; The skulls of the chicken and Baby Yingliang are similar in shape.<br>&mdash; The limbs are similar in the two organisms.<br>&mdash; The shape of the eye sockets are similar in shape.<br>&mdash; Both the chicken and the Baby Yingliang have beaks.<br>&mdash; The chicken and Baby Yingliang both have a tail."
       ],
-      "exemplar": "The skulls of the chicken and Baby Yingliang are similar in shape.<br><i>AND</i><br>The limbs are similar in the two organisms."
+      "exemplar": "The skulls of the chicken and Baby Yingliang are similar in shape.<br><i>AND</i><br>The limbs are similar in the two organisms.",
+      "teacher": {
+        "checks": "Comparing the Baby Yingliang fossil skeleton and illustration with the chicken embryo images to cite shared anatomy as evidence of relatedness.",
+        "miss": "Full credit needs two specific shared features, such as similar skull shape, similar limbs, similar eye sockets, beaks, or tails. Common gaps are giving only one piece of evidence, a vague they look alike, or a feature that is not compared between the two."
+      }
     },
     {
       "n": 26,
@@ -368,7 +385,11 @@
         "Behavior: laying eggs in a ring. Explanation: offers warmth and parental protection from predators.",
         "Behavior: producing more eggs. Explanation: more young will reach adulthood for more successful reproduction."
       ],
-      "exemplar": "Behavior: laying on eggs<br>Explanation: Keeps eggs warm and protected."
+      "exemplar": "Behavior: laying on eggs<br>Explanation: Keeps eggs warm and protected.",
+      "teacher": {
+        "checks": "Using the nesting behavior table to explain how a parental behavior raises the chance that eggs and young survive.",
+        "miss": "Full credit needs a behavior (nesting in colonies, lying on eggs, laying eggs in a ring, laying many eggs) and how it helps offspring survive (warmth, protection, more young). Common gap: naming the behavior with no link to reproductive success."
+      }
     },
     {
       "n": 27,
@@ -385,7 +406,15 @@
         "Members of Oviraptorosauria are all extinct while members of Aves are still in existence.",
         "All the descendants of Maniraptora have survived to the present day."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Reading the branching model and its time bars to see that every Maniraptora group ends at the end of the Cretaceous except Aves (birds), which reaches the present.",
+        "wrong": {
+          "A": "The model shows new groups branching from Maniraptora over time, so life forms did change. May not read branches as new groups.",
+          "B": "Six groups branch from Maniraptora at points A through D, which shows diversity. Likely misread the branching pattern.",
+          "D": "Only the Aves line reaches Present Day; the other lines stop at the end of the Cretaceous. Did not follow each bar to its end."
+        }
+      }
     }
   ]
 }

@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 10-13",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 10-13",
   "pes": [
     "MS-LS2-2",
     "MS-LS2-4",
@@ -128,7 +129,15 @@
       ],
       "key": "B",
       "pe": "MS-LS2-2",
-      "points": 1
+      "points": 1,
+      "teacher": {
+        "checks": "Using the Lake Erie food web to find two organisms that compete for the same food (white perch and emerald shiner both eat zooplankton).",
+        "wrong": {
+          "A": "No arrow connects these two. The bass eats zooplankton eaters, so the link is indirect, not competition.",
+          "C": "The arrow goes from mussels to round goby, so this is a predator and prey pair. Likely picked any two connected organisms.",
+          "D": "Zooplankton eat phytoplankton, so this is a feeding relationship. May not know competition means sharing the same food source."
+        }
+      }
     },
     {
       "n": 11,
@@ -146,7 +155,15 @@
       ],
       "key": "A",
       "pe": "MS-LS2-4",
-      "points": 1
+      "points": 1,
+      "teacher": {
+        "checks": "Arguing from the passage that an algal mat blocking sunlight would keep underwater photosynthetic organisms from making food.",
+        "wrong": {
+          "B": "The food web shows mussels eating only phytoplankton, with no arrow from zooplankton. Did not check the model.",
+          "C": "The passage says the toxins harm animals, and no reasoning links toxins to more emerald shiners. Likely did not follow the chain.",
+          "D": "The food web shows round goby eating mussels, not phytoplankton. A made up behavior change not supported by the model."
+        }
+      }
     },
     {
       "n": 12,
@@ -163,7 +180,15 @@
       ],
       "key": "B",
       "pe": "MS-ESS3-2",
-      "points": 1
+      "points": 1,
+      "teacher": {
+        "checks": "Reading the three year pattern in Graph 1 to see that the total phosphorus entering the lake is highest by August every year.",
+        "wrong": {
+          "A": "Misread the graph. Most lines reach about 80 to 100 metric tons by early April, so the rise from 0 happens in March.",
+          "C": "Missed the step pattern. The lines rise in jumps and flatten (2020 is nearly flat from June on), so the rate is not constant.",
+          "D": "Extended the data beyond what it shows. No year goes above about 325 metric tons, and the totals do not rise from year to year."
+        }
+      }
     },
     {
       "n": 13,
@@ -180,7 +205,15 @@
       ],
       "key": "D",
       "pe": "MS-ESS3-4",
-      "points": 1
+      "points": 1,
+      "teacher": {
+        "checks": "Totaling water withdrawals in the table (about 405 Mgal/day in 2012 to about 425 in 2015) and linking more use to lower lake levels.",
+        "wrong": {
+          "A": "Focused on the one sector that dropped (irrigation) and missed that total use went up. Less withdrawal would not flood the shore.",
+          "B": "Misread the table as a decrease in total use. Public supply and industry both rose and outweigh the irrigation drop.",
+          "C": "Industrial use did rise, but the table says nothing about pollutants. More industrial use would not likely mean less pollution."
+        }
+      }
     }
   ]
 }

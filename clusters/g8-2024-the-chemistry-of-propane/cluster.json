@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 49-53",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 49-53",
   "pes": [
     "MS-PS1-1",
     "MS-PS1-2",
@@ -128,7 +129,15 @@
         "3",
         "11"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Reading the formula C3H8 to count the kinds of atoms (carbon and hydrogen) in one propane molecule.",
+        "wrong": {
+          "A": "Counted the hydrogen atoms (the subscript 8) instead of the types of atoms. Confuses number of atoms with kinds of atoms.",
+          "C": "Counted the carbon atoms (the subscript 3), or counted all three elements in the Key, which includes oxygen from the combustion reaction.",
+          "D": "Added all the atoms (3 + 8). Knows how to read subscripts but answered how many atoms, not how many types."
+        }
+      }
     },
     {
       "n": 50,
@@ -143,7 +152,11 @@
         "Allow 1 credit. Acceptable responses include, but are not limited to:",
         "&mdash; New substances were formed.<br>&mdash; The reactants are different than the products.<br>&mdash; A new gas is formed with different properties than the other substances.<br>&mdash; The atoms of the reactants were rearranged to form the new molecules/products.<br>&mdash; When new molecules were formed heat/light energy was released."
       ],
-      "exemplar": "New substances were formed."
+      "exemplar": "New substances were formed.",
+      "teacher": {
+        "checks": "Using the propane combustion equation as evidence that a chemical reaction occurred.",
+        "miss": "Full credit gives evidence such as new substances formed, products differ from reactants, atoms rearranged into new molecules, or heat and light released. Common gaps are restating the claim (\"it burned\") or describing only liquid propane turning to gas."
+      }
     },
     {
       "n": 51,
@@ -160,7 +173,15 @@
         "the mass of the water and carbon dioxide equals the mass of the propane and oxygen",
         "the volume of the water and carbon dioxide equals the volume of the propane and oxygen"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Explaining conservation of matter in the propane combustion equation: the total mass of the products equals the total mass of the reactants.",
+        "wrong": {
+          "A": "Picked a true fact about the reaction that does not address conservation. Does not connect conservation of matter to equal mass before and after.",
+          "B": "Confuses energy release with conservation of matter. Energy is produced, but that says nothing about whether mass is conserved.",
+          "D": "Thinks volume is conserved. Gases take up far more space than liquids, and the products include liquid water, so volume is not what stays constant."
+        }
+      }
     },
     {
       "n": 52,
@@ -364,7 +385,11 @@
       "rubric": [
         "Allow 1 credit for a correct model of two hydrogen atom symbols bonded to a central oxygen atom symbol anywhere in the grid, as shown in the examples of a 1-credit response."
       ],
-      "exemplarImage": "exemplary-52.png"
+      "exemplarImage": "exemplary-52.png",
+      "teacher": {
+        "checks": "Building a ball and stick model of one water molecule: two hydrogen atoms each bonded to one central oxygen atom.",
+        "miss": "Credit needs two H atoms each bonded to one central O, as in the guide's bent examples. Common slips are bonds that do not connect, H in the center, extra or missing atoms, or a straight H, O, H line."
+      }
     },
     {
       "n": 53,
@@ -379,7 +404,11 @@
         "Allow 1 credit. Acceptable responses include, but are not limited to:",
         "&mdash; The particles should have been arranged randomly so that they are not touching each other.<br>&mdash; The particles should be drawn so that they are spaced throughout the container and not touching."
       ],
-      "exemplar": "The particles should have been arranged randomly so that they are not touching each other."
+      "exemplar": "The particles should have been arranged randomly so that they are not touching each other.",
+      "teacher": {
+        "checks": "Using the container model to explain that water vapor particles should be spread throughout the container and not touching.",
+        "miss": "Full credit says the particles should be spread out (randomly) through the container and not touching each other. Common gaps are only saying \"move faster\" or \"spread out\" without the not touching idea, or saying particles get bigger when heated."
+      }
     }
   ]
 }

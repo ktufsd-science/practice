@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2026",
-  "source": "released", "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 20-24",
+  "source": "released",
+  "citation": "NYSED 2026 Grade 8 ILS Released Items, Questions 20-24",
   "pes": [
     "MS-LS1-5",
     "MS-LS1-4",
@@ -145,7 +146,15 @@
         "The trembling of the leaves of the quaking aspen in light breezes creates a cool environment.",
         "The availability of water during a drought would decrease the height of a quaking aspen."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Separating a genetic factor (an inherited trait, thin bark that lets photosynthesis continue all year) from environmental factors like sunlight and water that affect growth.",
+        "wrong": {
+          "B": "Names an environmental factor (limited winter sunlight), and it contradicts the passage, which says photosynthesis continues through the bark in winter.",
+          "C": "Picks a real trait (trembling leaves) but attaches an effect the passage never states. It does not connect the trait to growth.",
+          "D": "Names an environmental factor (water during a drought). Did not distinguish environmental influences from genetic ones."
+        }
+      }
     },
     {
       "n": 21,
@@ -162,7 +171,15 @@
         "the number of seeds a quaking aspen needs to produce during reproduction",
         "the need for animals to distribute the seeds that are produced by quaking aspen"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Explaining that root outgrowths (asexual reproduction) raise reproductive success by letting one tree produce more offspring.",
+        "wrong": {
+          "A": "Turns the advantage into a cost. Needing more resources per tree would not make reproduction more successful.",
+          "C": "Root outgrowths do not involve seeds at all. Confuses asexual reproduction from roots with seed production.",
+          "D": "Root sprouts grow without animal help. Mixed up seed dispersal with reproduction from roots."
+        }
+      }
     },
     {
       "n": 22,
@@ -247,7 +264,11 @@
       ],
       "exemplar": "Unlike asexual reproduction, chromosomes of both parent trees are inherited in sexual reproduction, resulting in genetic variation.<br><i>OR</i><br>During sexual reproduction, traits from both parents are inherited.<br><i>OR</i><br>When seeds are produced by pollination, each parent contributes half the genes acquired by the offspring.<br><i>OR</i><br>Different traits from each parent can be inherited.<br><i>OR other valid response</i>",
       "adapted": "No wording change. On paper, students write the numbers in the dashed circles and write the explanation on lines. On screen, they place the number choices in the circles and type the explanation. The models and the explanation are two parts of one 1-credit question, and both must be correct for credit.",
-      "exemplarImage": "q22-exemplary.png"
+      "exemplarImage": "q22-exemplary.png",
+      "teacher": {
+        "checks": "Modeling chromosome numbers for sexual reproduction (19 from each parent to make 38) and asexual reproduction (38 to 38), then explaining why sexual reproduction gives more variation.",
+        "miss": "Both parts must be right. Placing 38 in each parent circle or 76 for the root parent misses that sex cells carry half. The explanation must say genetic material comes from two parents; vague answers without genes, DNA, traits, or chromosomes miss credit."
+      }
     },
     {
       "n": 23,
@@ -269,7 +290,11 @@
       "key": [
         "C",
         "E"
-      ]
+      ],
+      "teacher": {
+        "checks": "Using the girdling photo and description (bark and transport tissue removed around the trunk) to see that water cannot reach the leaves and sugars cannot reach all cells.",
+        "miss": "Common slips are choosing minerals entering roots, sunlight reaching leaves, or carbon dioxide entering leaves. Girdling cuts the trunk, so roots and leaves still work; what fails is transport between them."
+      }
     },
     {
       "n": 24,
@@ -286,7 +311,15 @@
         "introduction of invasive insect",
         "relocation of grazing animals"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Evaluating the control techniques in the table for the one that targets only quaking aspen (herbicide applied to its roots), which protects other species.",
+        "wrong": {
+          "A": "A control burn clears all plants in the area. Likely focused on removing aspen quickly without weighing harm to other species.",
+          "C": "The table says the insect limits a variety of trees and shrubs, and it is itself invasive. Did not read the impact on other species.",
+          "D": "Grazing animals eat grasses, seeds, and new growth of all trees, not just aspen. Missed that this harms other plants too."
+        }
+      }
     }
   ]
 }

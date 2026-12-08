@@ -4,31 +4,79 @@
   "grade": 8,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 52-56",
-  "pes": ["MS-PS3-1", "MS-PS3-5", "MS-PS3-2"],
+  "source": "released",
+  "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 52-56",
+  "pes": [
+    "MS-PS3-1",
+    "MS-PS3-5",
+    "MS-PS3-2"
+  ],
   "directions": "Base your answers to questions 52 through 56 on the information below and on your knowledge of science.",
   "showKeyAfterSubmit": true,
   "stimuli": {
     "intro": [
-      {"type": "title", "text": "Energies of Dropped Marbles"},
-      {"type": "p", "html": "Students investigated the relationship between speed and kinetic energy by dropping a glass marble (mass = 18.5 g) into a cup of flour. The depth of the marble in the flour is a measure of the kinetic energy of the marble upon impact. Four different drop heights (12.5 cm, 25 cm, 50 cm, and 100 cm) were investigated. The speed of the marble at impact was calculated for each of these heights. The data table below shows some data collected during this experiment."},
-      {"type": "table", "caption": "Data on a Dropped Marble", "rows": [
-        ["Height of Drop (cm)", "Speed (m/s)", "Depth of Marble in Flour (cm)", "Kinetic Energy (g&bull;m<sup>2</sup>/s<sup>2</sup>)"],
-        ["12.5", "1.6", "0.6", "23.7"],
-        ["25", "2.2", "1.3", "44.8"],
-        ["50", "3.1", "2.4", "88.9"],
-        ["100", "4.4", "4.1", ""]
-      ]}
+      {
+        "type": "title",
+        "text": "Energies of Dropped Marbles"
+      },
+      {
+        "type": "p",
+        "html": "Students investigated the relationship between speed and kinetic energy by dropping a glass marble (mass = 18.5 g) into a cup of flour. The depth of the marble in the flour is a measure of the kinetic energy of the marble upon impact. Four different drop heights (12.5 cm, 25 cm, 50 cm, and 100 cm) were investigated. The speed of the marble at impact was calculated for each of these heights. The data table below shows some data collected during this experiment."
+      },
+      {
+        "type": "table",
+        "caption": "Data on a Dropped Marble",
+        "rows": [
+          [
+            "Height of Drop (cm)",
+            "Speed (m/s)",
+            "Depth of Marble in Flour (cm)",
+            "Kinetic Energy (g&bull;m<sup>2</sup>/s<sup>2</sup>)"
+          ],
+          [
+            "12.5",
+            "1.6",
+            "0.6",
+            "23.7"
+          ],
+          [
+            "25",
+            "2.2",
+            "1.3",
+            "44.8"
+          ],
+          [
+            "50",
+            "3.1",
+            "2.4",
+            "88.9"
+          ],
+          [
+            "100",
+            "4.4",
+            "4.1",
+            ""
+          ]
+        ]
+      }
     ],
     "formula": [
-      {"type": "p", "html": "The formula for determining kinetic energy (KE) is:"},
-      {"type": "html", "html": "<p style=\"text-align:center\">KE = 0.5 &times; (mass of marble) &times; (speed on impact)<sup>2</sup></p>"}
+      {
+        "type": "p",
+        "html": "The formula for determining kinetic energy (KE) is:"
+      },
+      {
+        "type": "html",
+        "html": "<p style=\"text-align:center\">KE = 0.5 &times; (mass of marble) &times; (speed on impact)<sup>2</sup></p>"
+      }
     ]
   },
   "items": [
     {
       "n": 52,
-      "stimulus": ["intro"],
+      "stimulus": [
+        "intro"
+      ],
       "type": "mc",
       "pe": "MS-PS3-1",
       "points": 1,
@@ -39,27 +87,64 @@
         "depth of marble in flour",
         "height of drop"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Identifying the dependent variable (depth of the marble in the flour) in the investigation described in the passage.",
+        "wrong": {
+          "A": "Picked something that never changed. Every trial used the same glass marble, so material is a constant, not a variable that was measured.",
+          "B": "Picked a controlled variable. The mass stayed at 18.5 g in every trial, so it cannot depend on anything.",
+          "D": "Swapped the variables. Drop height is what the students changed (independent); the depth in the flour is what they measured."
+        }
+      }
     },
     {
       "n": 53,
-      "stimulus": ["intro", "formula"],
+      "stimulus": [
+        "intro",
+        "formula"
+      ],
       "type": "mc",
       "pe": "MS-PS3-1",
       "points": 1,
       "stem": "Which graph correctly shows the speed (m/s) and the resulting kinetic energy (g&bull;m<sup>2</sup>/s<sup>2</sup>) for each of the four different drop heights?",
       "optionsLayout": "grid",
       "options": [
-        {"img": "graph-a.png", "alt": "Graph titled Effect of Speed on Kinetic Energy, speed in meters per second on the horizontal axis and kinetic energy on the vertical axis. A smooth curve through four plotted points rises from about 0.7 meters per second and 25 on the kinetic energy axis to about 4.2 meters per second and 177, curving steeper toward the upper right.", "width": 180},
-        {"img": "graph-b.png", "alt": "Graph titled Effect of Speed on Kinetic Energy, speed in meters per second on the horizontal axis and kinetic energy on the vertical axis. Straight line segments connect four plotted points that rise from about 1.7 meters per second and 23 on the kinetic energy axis to about 4.4 meters per second and 179. The segments are steeper toward the upper right.", "width": 180},
-        {"img": "graph-c.png", "alt": "Graph titled Effect of Speed on Kinetic Energy, speed in meters per second on the horizontal axis and kinetic energy on the vertical axis. Straight line segments connect four plotted points that rise from about 1.5 meters per second and 14 on the kinetic energy axis to about 4.4 meters per second and 100, with the last point at 100 on the kinetic energy axis.", "width": 180},
-        {"img": "graph-d.png", "alt": "Graph titled Effect of Speed on Kinetic Energy, speed in meters per second on the horizontal axis and kinetic energy on the vertical axis. A single straight line passes through four plotted points rising from about 1.6 meters per second and 23 on the kinetic energy axis to about 4.3 meters per second and 133.", "width": 180}
+        {
+          "img": "graph-a.png",
+          "alt": "Graph titled Effect of Speed on Kinetic Energy, speed in meters per second on the horizontal axis and kinetic energy on the vertical axis. A smooth curve through four plotted points rises from about 0.7 meters per second and 25 on the kinetic energy axis to about 4.2 meters per second and 177, curving steeper toward the upper right.",
+          "width": 180
+        },
+        {
+          "img": "graph-b.png",
+          "alt": "Graph titled Effect of Speed on Kinetic Energy, speed in meters per second on the horizontal axis and kinetic energy on the vertical axis. Straight line segments connect four plotted points that rise from about 1.7 meters per second and 23 on the kinetic energy axis to about 4.4 meters per second and 179. The segments are steeper toward the upper right.",
+          "width": 180
+        },
+        {
+          "img": "graph-c.png",
+          "alt": "Graph titled Effect of Speed on Kinetic Energy, speed in meters per second on the horizontal axis and kinetic energy on the vertical axis. Straight line segments connect four plotted points that rise from about 1.5 meters per second and 14 on the kinetic energy axis to about 4.4 meters per second and 100, with the last point at 100 on the kinetic energy axis.",
+          "width": 180
+        },
+        {
+          "img": "graph-d.png",
+          "alt": "Graph titled Effect of Speed on Kinetic Energy, speed in meters per second on the horizontal axis and kinetic energy on the vertical axis. A single straight line passes through four plotted points rising from about 1.6 meters per second and 23 on the kinetic energy axis to about 4.3 meters per second and 133.",
+          "width": 180
+        }
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Matching the speed and kinetic energy values in the data table, including the missing fourth kinetic energy calculated with the formula (about 179), to the correct graph.",
+        "wrong": {
+          "A": "The x values match the depth column (0.6, 1.3, 2.4, 4.1), not speed. Likely plotted the wrong column from the table.",
+          "C": "The kinetic energy values track the drop heights (12.5, 25, 50, 100). Likely used the height column instead of kinetic energy and did not calculate the last value.",
+          "D": "The first three points are right, but the last point (about 133) continues a straight line. Did not use the formula for the fourth value and assumed a linear relationship."
+        }
+      }
     },
     {
       "n": 54,
-      "stimulus": ["intro"],
+      "stimulus": [
+        "intro"
+      ],
       "type": "cr",
       "pe": "MS-PS3-5",
       "points": 1,
@@ -70,11 +155,18 @@
         "As drop height increases, the speed of the marble increases.",
         "The higher the drop height, the higher the energy of the marble."
       ],
-      "exemplar": "As the height of the dropped marble increases, the depth of the marble in the flour increases."
+      "exemplar": "As the height of the dropped marble increases, the depth of the marble in the flour increases.",
+      "teacher": {
+        "checks": "Citing a pattern in the data table as evidence that energy transferred to the marble changes its energy.",
+        "miss": "Full credit states a trend from the table, such as greater drop height giving greater depth in the flour, greater speed, or greater energy. Common gaps are restating the claim without data, or quoting one number without a comparison."
+      }
     },
     {
       "n": 55,
-      "stimulus": ["intro", "formula"],
+      "stimulus": [
+        "intro",
+        "formula"
+      ],
       "type": "cr",
       "pe": "MS-PS3-1",
       "points": 1,
@@ -85,11 +177,17 @@
         "If the mass increases, the kinetic energy on impact increases.",
         "The kinetic energy would increase for the marble with a greater mass."
       ],
-      "exemplar": "If the mass of the marble is double, the kinetic energy is double."
+      "exemplar": "If the mass of the marble is double, the kinetic energy is double.",
+      "teacher": {
+        "checks": "Using the kinetic energy formula to compare two marbles with the same speed (3.1 m/s) but different masses (18.5 g and 37.0 g).",
+        "miss": "Full credit says the heavier marble has more kinetic energy (double, since the mass doubled). Common errors are saying the energy is the same because the speed is the same, or making an arithmetic slip that reverses the comparison."
+      }
     },
     {
       "n": 56,
-      "stimulus": ["intro"],
+      "stimulus": [
+        "intro"
+      ],
       "type": "mc",
       "pe": "MS-PS3-2",
       "points": 1,
@@ -100,7 +198,15 @@
         "100 cm because the amount of potential energy increases as the drop height increases",
         "100 cm because the amount of potential energy increases as the drop height decreases"
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Relating drop height to gravitational potential energy: the marble held highest (100 cm) had the most potential energy.",
+        "wrong": {
+          "A": "The reason is correct but contradicts the height chosen. Likely a careless pick, or the student confused which drop height is the greatest.",
+          "B": "Thinks lower position means more stored energy. Does not connect height above the flour to potential energy.",
+          "D": "Right height, but the reason is reversed and contradicts the choice. Likely did not read the full statement."
+        }
+      }
     }
   ]
 }

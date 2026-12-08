@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 14-18",
+  "source": "released",
+  "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 14-18",
   "pes": [
     "MS-ESS1-3",
     "MS-PS2-4",
@@ -185,7 +186,15 @@
           "width": 420
         }
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using Data Tables 1 and 2 to scale the Europa to Jupiter distance (6.71 × 10⁵ km) against the Earth to Moon distance (3.83 × 10⁵ km), about 1.75 times as long.",
+        "wrong": {
+          "A": "Chose a line shorter than the Earth and Moon model, though Europa is farther from Jupiter than the Moon is from Earth. May have compared masses or diameters instead of distances.",
+          "B": "This line is about 1.1 times the Earth and Moon line, which matches Io's distance (4.22 × 10⁵ km). Likely read the Io row of Data Table 1 instead of Europa.",
+          "D": "Knows Europa is farther away but overshot: this line is more than twice the Earth and Moon line. Likely estimated instead of dividing 6.71 by 3.83."
+        }
+      }
     },
     {
       "n": 15,
@@ -254,7 +263,11 @@
         "Acceptable responses include, but are not limited to: The moons’ equatorial diameters and masses would be the same from largest to smallest.",
         "Acceptable responses include, but are not limited to: As diameter increased, the mass increased."
       ],
-      "exemplar": "Order: Ganymede, Callisto, Io, Earth’s Moon, Europa. Comparison: The order of the equatorial diameters is the same as the order of the masses.<br><i>OR</i><br>The moons’ equatorial diameters and masses would be the same from largest to smallest.<br><i>OR</i><br>As diameter increased, the mass increased.<br><i>OR other valid response</i>"
+      "exemplar": "Order: Ganymede, Callisto, Io, Earth’s Moon, Europa. Comparison: The order of the equatorial diameters is the same as the order of the masses.<br><i>OR</i><br>The moons’ equatorial diameters and masses would be the same from largest to smallest.<br><i>OR</i><br>As diameter increased, the mass increased.<br><i>OR other valid response</i>",
+      "teacher": {
+        "checks": "Ordering the five moons by mass using scientific notation in Data Tables 1 and 2, then noticing that equatorial diameter follows the same order.",
+        "miss": "Credit needs the order Ganymede, Callisto, Io, Earth's Moon, Europa plus a correct comparison. Common slips are ranking by the number in front and ignoring the exponent (putting Io first), leaving Earth's Moon out of order, or comparing masses without mentioning diameter."
+      }
     },
     {
       "n": 16,
@@ -271,7 +284,15 @@
         "The speed of Enceladus results in a kinetic energy that decreases the strength of the gravitational force exerted by Saturn.",
         "The masses of the planet and its moon affect the strength of the gravitational force exerted on the moon by the planet."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Using Data Table 3 to argue that mass, not only distance, affects gravitational force, so Enceladus is pulled more weakly even though it is closer to its planet.",
+        "wrong": {
+          "A": "Confuses magnetic and gravitational forces. Nothing in Data Table 3 involves magnetic fields.",
+          "B": "Picked a true statement (the forces between a planet and its moon are equal) that does not explain why Io and Enceladus feel different forces.",
+          "C": "Thinks motion or kinetic energy weakens gravity. Gravitational force depends on the masses and the distance, not the moon's speed."
+        }
+      }
     },
     {
       "n": 17,
@@ -325,7 +346,11 @@
         "Acceptable responses include, but are not limited to: The Sun and Io both have mass and interact at a distance, indicating a gravitational force between them.",
         "Acceptable responses include, but are not limited to: Io is part of the solar system and everything in the solar system revolves around the Sun because of the gravitational force between the Sun and all solar system objects."
       ],
-      "exemplar": "Refute. Io travels around the Sun as well as Jupiter, proving that the Sun exerts a gravitational force on Io.<br><i>OR</i><br>The Sun and Io both have mass and interact at a distance, indicating a gravitational force between them.<br><i>OR</i><br>Io is part of the solar system and everything in the solar system revolves around the Sun because of the gravitational force between the Sun and all solar system objects.<br><i>OR other valid response</i>"
+      "exemplar": "Refute. Io travels around the Sun as well as Jupiter, proving that the Sun exerts a gravitational force on Io.<br><i>OR</i><br>The Sun and Io both have mass and interact at a distance, indicating a gravitational force between them.<br><i>OR</i><br>Io is part of the solar system and everything in the solar system revolves around the Sun because of the gravitational force between the Sun and all solar system objects.<br><i>OR other valid response</i>",
+      "teacher": {
+        "checks": "Using the Orbits of Io and Jupiter model to refute the claim: Io travels around the Sun along with Jupiter, so the Sun also exerts a gravitational force on Io.",
+        "miss": "Credit needs Refute and a justification, such as Io orbiting the Sun with Jupiter or any two objects with mass attracting each other. Choosing Support suggests the student thinks a moon feels only its planet's gravity. A common gap is refuting with no evidence or reasoning."
+      }
     },
     {
       "n": 18,
@@ -342,7 +367,15 @@
         "constraint of collecting all necessary data by 2031",
         "constraint of the effect of the tilt of Jupiter’s axis of rotation on data collection"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Distinguishing criteria from constraints for the JUICE mission and recognizing that the list of objectives requires a spacecraft that can perform multiple tasks.",
+        "wrong": {
+          "A": "Misread the objective. The mission is to determine if there is water beneath the surface, not to collect it.",
+          "C": "Mixed up the timeline. The passage says data collection begins in 2031 and lasts eight years, so all data cannot be collected by 2031.",
+          "D": "The tilt of Jupiter's axis is not mentioned in the passage or objectives. Likely chose the answer that sounded most technical."
+        }
+      }
     }
   ]
 }

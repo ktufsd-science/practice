@@ -4,7 +4,8 @@
   "grade": 8,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 28-32",
+  "source": "released",
+  "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 28-32",
   "pes": [
     "MS-PS2-4",
     "MS-PS2-5",
@@ -160,7 +161,15 @@
         "3 and 4",
         "1 and 3"
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Choosing the pair of simulations in the data table where both the masses and the distance change, as evidence that both affect gravitational force.",
+        "wrong": {
+          "A": "Simulations 1 and 2 change only the mass of S (distance stays 3 m). The student did not check that the claim needs distance to change too.",
+          "C": "Simulations 3 and 4 change only the mass of S (distance stays 6 m). Likely compared rows without checking which variables actually differ.",
+          "D": "Simulations 1 and 3 change only the distance (masses stay 10 kg). The student found one variable but missed that the claim also involves mass."
+        }
+      }
     },
     {
       "n": 29,
@@ -177,7 +186,15 @@
         "An increase in only the distance between the objects decreases the strength of the gravitational force.",
         "An increase in only the mass of one object decreases the strength of the gravitational force."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using the data table to argue that increasing only the distance between objects decreases gravitational force.",
+        "wrong": {
+          "A": "Missed that force drops from 7.43 to 1.85 (x 10^-10 N) when distance goes from 3 m to 6 m. May have been thrown by the scientific notation.",
+          "B": "Missed that doubling the mass of S doubles the force (7.43 to 14.8 x 10^-10 N in Simulations 1 and 2).",
+          "D": "Reversed the mass relationship. The table shows a larger mass gives a larger force, not a smaller one."
+        }
+      }
     },
     {
       "n": 30,
@@ -300,7 +317,11 @@
         "<b>Note</b>: Credit should be allowed for arrows that show attraction of GOES-14 toward Earth and Earth toward GOES-14."
       ],
       "adapted": "The printed direction already says \"placing\" an arrow, so no wording changed. Students drag one arrow into one box around each object. The guide gives one example (the right arrow in the box to the right of GOES-14 and the left arrow in the box to the left of Earth) and says credit should be allowed for other arrows that show attraction, so this item is self-scored against the rubric instead of being auto-scored on that one placement.",
-      "scoring": "self"
+      "scoring": "self",
+      "teacher": {
+        "checks": "Modeling gravity as a mutual attraction: Earth pulls GOES-14 toward Earth and GOES-14 pulls Earth toward GOES-14, using the arrow boxes in the model.",
+        "miss": "Arrows that point away from the other object, both arrows pointing the same direction, or an arrow only on one object. These suggest the student sees gravity as one way (only Earth pulls) or does not know it is an attractive force."
+      }
     },
     {
       "n": 31,
@@ -317,7 +338,15 @@
         "Hubble exerts a stronger force on the space debris than the force exerted by the space debris on Hubble.",
         "The mass of Hubble is very large and the strength of the force of impact is relatively small."
       ],
-      "key": "D"
+      "key": "D",
+      "teacher": {
+        "checks": "Explaining why a small debris impact barely changes Hubble's motion by comparing Hubble's large mass to the small force of impact.",
+        "wrong": {
+          "A": "Thinks the forces on Hubble are balanced. The impact is an extra, unbalanced force; it is just too small to change such a massive object much.",
+          "B": "Reversed the masses. The passage says Hubble is about the size and mass of a school bus and the debris is tiny particles or paint flecks.",
+          "C": "Believes the larger object pushes harder in a collision. Forces in an interaction are equal and opposite; the difference is in mass, not force."
+        }
+      }
     },
     {
       "n": 32,
@@ -332,7 +361,11 @@
         "Allow 1 credit. Acceptable responses include, but are not limited to:",
         "&mdash; The Sun exerts a gravitational force on Earth, keeping Earth in orbit around the Sun, while Earth exerts a gravitational force on Hubble keeping it in orbit around Earth.<br>&mdash; Earth is held in orbit around the Sun by a gravitational pull exerted by the Sun, and Hubble is held in orbit around Earth by a gravitational pull exerted by Earth."
       ],
-      "exemplar": "The Sun exerts a gravitational force on Earth, keeping Earth in orbit around the Sun, while Earth exerts a gravitational force on Hubble keeping it in orbit around Earth.<br><i>OR</i><br>Earth is held in orbit around the Sun by a gravitational pull exerted by the Sun, and Hubble is held in orbit around Earth by a gravitational pull exerted by Earth."
+      "exemplar": "The Sun exerts a gravitational force on Earth, keeping Earth in orbit around the Sun, while Earth exerts a gravitational force on Hubble keeping it in orbit around Earth.<br><i>OR</i><br>Earth is held in orbit around the Sun by a gravitational pull exerted by the Sun, and Hubble is held in orbit around Earth by a gravitational pull exerted by Earth.",
+      "teacher": {
+        "checks": "Explaining both orbits in the model with gravity: the Sun's pull keeps Earth in orbit and Earth's pull keeps Hubble in orbit.",
+        "miss": "Full credit names gravity (gravitational force or pull) for both pairs: the Sun on Earth and Earth on Hubble. Common gaps are explaining only one orbit, saying Hubble orbits the Sun's pull, or saying \"gravity\" without naming which object pulls which."
+      }
     }
   ]
 }

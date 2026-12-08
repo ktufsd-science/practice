@@ -4,14 +4,24 @@
   "grade": 8,
   "subject": "Science",
   "year": "2024",
-  "source": "released", "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 1-5",
-  "pes": ["MS-PS4-1", "MS-PS4-2"],
+  "source": "released",
+  "citation": "NYSED 2024 Grade 8 ILS Released Items, Questions 1-5",
+  "pes": [
+    "MS-PS4-1",
+    "MS-PS4-2"
+  ],
   "directions": "Base your answers to questions 1 through 5 on the information below and on your knowledge of science.",
   "showKeyAfterSubmit": true,
   "stimuli": {
     "intro": [
-      { "type": "title", "text": "Energy Transfer by Waves" },
-      { "type": "p", "html": "The electromagnetic spectrum comprises all frequencies of electromagnetic radiation that transmit energy and travel in the form of waves. This spectrum has different portions with different characteristics. The portion of the spectrum that humans can see is called visible light. People use the electromagnetic spectrum every day. Car radios, cell phones, and microwave ovens are just a few examples of devices that use the electromagnetic spectrum." },
+      {
+        "type": "title",
+        "text": "Energy Transfer by Waves"
+      },
+      {
+        "type": "p",
+        "html": "The electromagnetic spectrum comprises all frequencies of electromagnetic radiation that transmit energy and travel in the form of waves. This spectrum has different portions with different characteristics. The portion of the spectrum that humans can see is called visible light. People use the electromagnetic spectrum every day. Car radios, cell phones, and microwave ovens are just a few examples of devices that use the electromagnetic spectrum."
+      },
       {
         "type": "figure",
         "caption": "<b>Electromagnetic Spectrum</b>",
@@ -21,7 +31,10 @@
       }
     ],
     "blocks": [
-      { "type": "p", "html": "The models below represent the paths of visible light rays as the visible light rays interact with blocks made of different materials, labeled <i>A</i> and <i>B</i>." },
+      {
+        "type": "p",
+        "html": "The models below represent the paths of visible light rays as the visible light rays interact with blocks made of different materials, labeled <i>A</i> and <i>B</i>."
+      },
       {
         "type": "figure",
         "src": "light-blocks.png",
@@ -30,7 +43,10 @@
       }
     ],
     "metal": [
-      { "type": "p", "html": "The model below represents a visible light ray striking the surface of a block of shiny metal at point <i>X</i>." },
+      {
+        "type": "p",
+        "html": "The model below represents a visible light ray striking the surface of a block of shiny metal at point <i>X</i>."
+      },
       {
         "type": "figure",
         "src": "metal-given.png",
@@ -39,7 +55,10 @@
       }
     ],
     "phone": [
-      { "type": "p", "html": "The model below shows sound waves being emitted from a cell phone." },
+      {
+        "type": "p",
+        "html": "The model below shows sound waves being emitted from a cell phone."
+      },
       {
         "type": "figure",
         "src": "cellphone.png",
@@ -51,7 +70,9 @@
   "items": [
     {
       "n": 1,
-      "stimulus": ["intro"],
+      "stimulus": [
+        "intro"
+      ],
       "type": "mc",
       "pe": "MS-PS4-1",
       "points": 1,
@@ -62,11 +83,21 @@
         "Waves with a lower frequency have a shorter wavelength.",
         "There is no relationship between frequency and wavelength of waves."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Reading the arrows on the electromagnetic spectrum model to state that higher frequency waves have shorter wavelengths.",
+        "wrong": {
+          "B": "Reversed the relationship. The model's arrows point opposite ways: frequency increases to the left while wavelength increases to the right.",
+          "C": "Also reversed; lower frequency waves (toward radio waves) have longer wavelengths. Likely misread which way each arrow points.",
+          "D": "Missed the two arrows under the spectrum, which show frequency and wavelength changing in opposite directions."
+        }
+      }
     },
     {
       "n": 2,
-      "stimulus": ["intro"],
+      "stimulus": [
+        "intro"
+      ],
       "type": "mc",
       "pe": "MS-PS4-2",
       "points": 1,
@@ -77,11 +108,21 @@
         "Light can be transmitted through different forms of matter, but sound waves can only be transmitted through space.",
         "Light can be transmitted only through space, and sound waves can be transmitted through space and matter."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Distinguishing how light and sound travel: light moves through space and through matter, while sound needs matter to travel.",
+        "wrong": {
+          "A": "Thinks sound can cross space. Sound is a vibration passed through matter, so it cannot travel through empty space.",
+          "C": "Swapped the two waves. Sound is the one that needs matter; light is the one that crosses space.",
+          "D": "Reversed both. Light also travels through matter (air, water, glass), and sound cannot travel through space."
+        }
+      }
     },
     {
       "n": 3,
-      "stimulus": ["blocks"],
+      "stimulus": [
+        "blocks"
+      ],
       "type": "mc",
       "pe": "MS-PS4-2",
       "points": 1,
@@ -92,11 +133,21 @@
         "Material <i>B</i> is transparent because the light ray is transmitted.",
         "Material <i>B</i> is transparent because the light ray is absorbed."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Using the light ray models to classify a material: the ray passes through block B, so B is transparent; the ray stops at block A.",
+        "wrong": {
+          "A": "Misread the model. The ray stops at the surface of block A; nothing continues through it.",
+          "B": "Sees that block A absorbs the light but does not know that a material that absorbs light is opaque, not transparent.",
+          "D": "Knows block B is transparent but gives the wrong reason. The ray passes through B, which is transmission, not absorption."
+        }
+      }
     },
     {
       "n": 4,
-      "stimulus": ["metal"],
+      "stimulus": [
+        "metal"
+      ],
       "type": "dragdrop",
       "pe": "MS-PS4-2",
       "points": 1,
@@ -105,12 +156,42 @@
       "bankTitle": "Arrow Choices",
       "reuse": false,
       "choices": [
-        { "id": "right", "img": "arrow-right.png", "alt": "Arrow pointing right", "width": 44 },
-        { "id": "up", "img": "arrow-up.png", "alt": "Arrow pointing up", "width": 44 },
-        { "id": "down", "img": "arrow-down.png", "alt": "Arrow pointing down", "width": 44 },
-        { "id": "upright", "img": "arrow-upright.png", "alt": "Arrow pointing up and to the right", "width": 44 },
-        { "id": "downright", "img": "arrow-downright.png", "alt": "Arrow pointing down and to the right", "width": 44 },
-        { "id": "upleft", "img": "arrow-upleft.png", "alt": "Arrow pointing up and to the left", "width": 44 }
+        {
+          "id": "right",
+          "img": "arrow-right.png",
+          "alt": "Arrow pointing right",
+          "width": 44
+        },
+        {
+          "id": "up",
+          "img": "arrow-up.png",
+          "alt": "Arrow pointing up",
+          "width": 44
+        },
+        {
+          "id": "down",
+          "img": "arrow-down.png",
+          "alt": "Arrow pointing down",
+          "width": 44
+        },
+        {
+          "id": "upright",
+          "img": "arrow-upright.png",
+          "alt": "Arrow pointing up and to the right",
+          "width": 44
+        },
+        {
+          "id": "downright",
+          "img": "arrow-downright.png",
+          "alt": "Arrow pointing down and to the right",
+          "width": 44
+        },
+        {
+          "id": "upleft",
+          "img": "arrow-upleft.png",
+          "alt": "Arrow pointing up and to the left",
+          "width": 44
+        }
       ],
       "bankColumns": 3,
       "target": {
@@ -118,10 +199,34 @@
         "alt": "A gray rectangle labeled shiny metal block. Four dashed boxes in a square, two above the top surface and two below it, meet at the dot labeled X on the top surface.",
         "width": 420,
         "zones": [
-          { "id": "z1", "x": 50.7, "y": 3.9, "w": 11, "h": 33.7 },
-          { "id": "z2", "x": 61.7, "y": 3.9, "w": 11, "h": 33.7 },
-          { "id": "z3", "x": 50.7, "y": 37.6, "w": 11, "h": 33.7 },
-          { "id": "z4", "x": 61.7, "y": 37.6, "w": 11, "h": 33.7 }
+          {
+            "id": "z1",
+            "x": 50.7,
+            "y": 3.9,
+            "w": 11,
+            "h": 33.7
+          },
+          {
+            "id": "z2",
+            "x": 61.7,
+            "y": 3.9,
+            "w": 11,
+            "h": 33.7
+          },
+          {
+            "id": "z3",
+            "x": 50.7,
+            "y": 37.6,
+            "w": 11,
+            "h": 33.7
+          },
+          {
+            "id": "z4",
+            "x": 61.7,
+            "y": 37.6,
+            "w": 11,
+            "h": 33.7
+          }
         ],
         "zoneNames": {
           "z1": "Upper left box",
@@ -130,16 +235,24 @@
           "z4": "Lower right box"
         }
       },
-      "key": { "z2": "upright" },
+      "key": {
+        "z2": "upright"
+      },
       "rubric": [
         "Credit: drawing an arrow that has an angle of reflection approximately the same as the angle of incidence (the arrow pointing up and to the right, in the upper right box).",
         "Note: The student drawn ray must have an arrow on the end. If the original/given arrow is also drawn, it must be correct."
       ],
-      "exemplar": "An arrow pointing up and to the right in the upper right box."
+      "exemplar": "An arrow pointing up and to the right in the upper right box.",
+      "teacher": {
+        "checks": "Modeling reflection: the reflected ray leaves point X up and to the right, at about the same angle as the incoming ray.",
+        "miss": "Credit needs one up and right arrow in the upper right box. Common slips are a down and right arrow below the surface (ray continues into the metal as if transmitted), an up and left arrow (ray bounces straight back), or a straight up arrow."
+      }
     },
     {
       "n": 5,
-      "stimulus": ["phone"],
+      "stimulus": [
+        "phone"
+      ],
       "type": "cr",
       "pe": "MS-PS4-1",
       "points": 1,
@@ -148,7 +261,11 @@
         "Credit: Allow 1 credit. Acceptable responses include, but are not limited to: The sound becomes louder.",
         "Acceptable responses include, but are not limited to: The energy of the sound will increase."
       ],
-      "exemplar": "The sound becomes louder.<br><i>OR</i><br>The energy of the sound will increase."
+      "exemplar": "The sound becomes louder.<br><i>OR</i><br>The energy of the sound will increase.",
+      "teacher": {
+        "checks": "Relating wave amplitude to sound: larger amplitude means a louder sound that carries more energy.",
+        "miss": "Full credit: the sound gets louder or carries more energy. Common gaps are confusing amplitude with frequency (saying the pitch gets higher) or saying only that the waves get bigger without saying what happens to the sound."
+      }
     }
   ]
 }

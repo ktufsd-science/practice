@@ -4,62 +4,300 @@
   "grade": 8,
   "subject": "Science",
   "year": "2025",
-  "source": "released", "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 42-46",
-  "pes": ["MS-PS2-2", "MS-PS2-3", "MS-PS2-5", "MS-PS3-5"],
+  "source": "released",
+  "citation": "NYSED 2025 Grade 8 ILS Released Items, Questions 42-46",
+  "pes": [
+    "MS-PS2-2",
+    "MS-PS2-3",
+    "MS-PS2-5",
+    "MS-PS3-5"
+  ],
   "directions": "Base your answers to questions 42 through 46 on the information below and on your knowledge of science.",
   "showKeyAfterSubmit": true,
   "stimuli": {
     "intro": [
-      {"type": "title", "text": "Practical Applications of Magnetism"},
-      {"type": "p", "html": "A team of students investigated factors that affect the strength of magnets and electromagnets. In addition, this team studied how magnetic forces can be used in practical applications. The team used appropriate safety equipment and followed all safety procedures as they worked."},
-      {"type": "p", "html": "The team determined the number of steel washers that a neodymium magnet could pick up when the magnet was kept at five different temperatures."},
-      {"type": "figure", "caption": "Relationship Between Temperature and<br>Number of Washers Picked Up", "src": "graph.png", "alt": "Scatter graph of number of washers picked up, from 0 to 40, versus temperature in degrees Celsius, from negative 25 to 100. Five points are plotted.", "width": 440}
+      {
+        "type": "title",
+        "text": "Practical Applications of Magnetism"
+      },
+      {
+        "type": "p",
+        "html": "A team of students investigated factors that affect the strength of magnets and electromagnets. In addition, this team studied how magnetic forces can be used in practical applications. The team used appropriate safety equipment and followed all safety procedures as they worked."
+      },
+      {
+        "type": "p",
+        "html": "The team determined the number of steel washers that a neodymium magnet could pick up when the magnet was kept at five different temperatures."
+      },
+      {
+        "type": "figure",
+        "caption": "Relationship Between Temperature and<br>Number of Washers Picked Up",
+        "src": "graph.png",
+        "alt": "Scatter graph of number of washers picked up, from 0 to 40, versus temperature in degrees Celsius, from negative 25 to 100. Five points are plotted.",
+        "width": 440
+      }
     ],
     "electromagnet": [
-      {"type": "p", "html": "The team then investigated factors that affected the strength of the magnetic force exerted by an electromagnet. The model of the experimental setup and data taken are shown below. The current through the electromagnet was measured in amperes (A). The electromagnet was used to lift iron filings from a pile on a table. The mass of the iron filings lifted was measured in grams."},
-      {"type": "figure", "src": "setup.png", "alt": "Model of the experimental setup. A current source with a dial is connected by wires with clips to a coiled wire wrapped around a metal bar. A pile of iron filings sits on the table to the right of the bar. Labels: Metal bar, Coiled wire, Current source, Iron filings.", "width": 520},
-      {"type": "table", "caption": "Data Table 1", "rows": [
-        [{"html": "Current Through Electromagnet <span style=\"font-weight:normal\">(A)</span>", "th": true}, {"html": "Number of Turns of Coiled Wire", "th": true}, {"html": "Type of Metal Bar", "th": true}, {"html": "Mass of Iron Filings Lifted <span style=\"font-weight:normal\">(g)</span>", "th": true}],
-        [{"html": "2", "align": "center"}, {"html": "50", "align": "center"}, {"html": "Iron", "align": "center"}, {"html": "10.5", "align": "center"}],
-        [{"html": "3", "align": "center"}, {"html": "50", "align": "center"}, {"html": "Iron", "align": "center"}, {"html": "15.0", "align": "center"}],
-        [{"html": "4", "align": "center"}, {"html": "50", "align": "center"}, {"html": "Iron", "align": "center"}, {"html": "21.5", "align": "center"}],
-        [{"html": "5", "align": "center"}, {"html": "10", "align": "center"}, {"html": "Iron", "align": "center"}, {"html": "5.0", "align": "center"}],
-        [{"html": "5", "align": "center"}, {"html": "20", "align": "center"}, {"html": "Iron", "align": "center"}, {"html": "10.5", "align": "center"}],
-        [{"html": "5", "align": "center"}, {"html": "30", "align": "center"}, {"html": "Iron", "align": "center"}, {"html": "15.5", "align": "center"}],
-        [{"html": "5", "align": "center"}, {"html": "50", "align": "center"}, {"html": "Iron", "align": "center"}, {"html": "26.5", "align": "center"}],
-        [{"html": "5", "align": "center"}, {"html": "50", "align": "center"}, {"html": "Nickel", "align": "center"}, {"html": "25.0", "align": "center"}],
-        [{"html": "5", "align": "center"}, {"html": "50", "align": "center"}, {"html": "Copper", "align": "center"}, {"html": "24.5", "align": "center"}]
-      ]}
+      {
+        "type": "p",
+        "html": "The team then investigated factors that affected the strength of the magnetic force exerted by an electromagnet. The model of the experimental setup and data taken are shown below. The current through the electromagnet was measured in amperes (A). The electromagnet was used to lift iron filings from a pile on a table. The mass of the iron filings lifted was measured in grams."
+      },
+      {
+        "type": "figure",
+        "src": "setup.png",
+        "alt": "Model of the experimental setup. A current source with a dial is connected by wires with clips to a coiled wire wrapped around a metal bar. A pile of iron filings sits on the table to the right of the bar. Labels: Metal bar, Coiled wire, Current source, Iron filings.",
+        "width": 520
+      },
+      {
+        "type": "table",
+        "caption": "Data Table 1",
+        "rows": [
+          [
+            {
+              "html": "Current Through Electromagnet <span style=\"font-weight:normal\">(A)</span>",
+              "th": true
+            },
+            {
+              "html": "Number of Turns of Coiled Wire",
+              "th": true
+            },
+            {
+              "html": "Type of Metal Bar",
+              "th": true
+            },
+            {
+              "html": "Mass of Iron Filings Lifted <span style=\"font-weight:normal\">(g)</span>",
+              "th": true
+            }
+          ],
+          [
+            {
+              "html": "2",
+              "align": "center"
+            },
+            {
+              "html": "50",
+              "align": "center"
+            },
+            {
+              "html": "Iron",
+              "align": "center"
+            },
+            {
+              "html": "10.5",
+              "align": "center"
+            }
+          ],
+          [
+            {
+              "html": "3",
+              "align": "center"
+            },
+            {
+              "html": "50",
+              "align": "center"
+            },
+            {
+              "html": "Iron",
+              "align": "center"
+            },
+            {
+              "html": "15.0",
+              "align": "center"
+            }
+          ],
+          [
+            {
+              "html": "4",
+              "align": "center"
+            },
+            {
+              "html": "50",
+              "align": "center"
+            },
+            {
+              "html": "Iron",
+              "align": "center"
+            },
+            {
+              "html": "21.5",
+              "align": "center"
+            }
+          ],
+          [
+            {
+              "html": "5",
+              "align": "center"
+            },
+            {
+              "html": "10",
+              "align": "center"
+            },
+            {
+              "html": "Iron",
+              "align": "center"
+            },
+            {
+              "html": "5.0",
+              "align": "center"
+            }
+          ],
+          [
+            {
+              "html": "5",
+              "align": "center"
+            },
+            {
+              "html": "20",
+              "align": "center"
+            },
+            {
+              "html": "Iron",
+              "align": "center"
+            },
+            {
+              "html": "10.5",
+              "align": "center"
+            }
+          ],
+          [
+            {
+              "html": "5",
+              "align": "center"
+            },
+            {
+              "html": "30",
+              "align": "center"
+            },
+            {
+              "html": "Iron",
+              "align": "center"
+            },
+            {
+              "html": "15.5",
+              "align": "center"
+            }
+          ],
+          [
+            {
+              "html": "5",
+              "align": "center"
+            },
+            {
+              "html": "50",
+              "align": "center"
+            },
+            {
+              "html": "Iron",
+              "align": "center"
+            },
+            {
+              "html": "26.5",
+              "align": "center"
+            }
+          ],
+          [
+            {
+              "html": "5",
+              "align": "center"
+            },
+            {
+              "html": "50",
+              "align": "center"
+            },
+            {
+              "html": "Nickel",
+              "align": "center"
+            },
+            {
+              "html": "25.0",
+              "align": "center"
+            }
+          ],
+          [
+            {
+              "html": "5",
+              "align": "center"
+            },
+            {
+              "html": "50",
+              "align": "center"
+            },
+            {
+              "html": "Copper",
+              "align": "center"
+            },
+            {
+              "html": "24.5",
+              "align": "center"
+            }
+          ]
+        ]
+      }
     ],
     "separator": [
-      {"type": "p", "html": "Engineers design recycling plants that use magnetic forces to sort metals like steel and iron from plastics, paper, and glass. The team of students investigated the recycling process that the engineers designed and developed."},
-      {"type": "p", "html": "Their model below represents a built-in magnet separator used in recycling. The separator is composed of two conveyor belt mechanisms. Ferrous metal (containing iron), glass, plastics, and paper travel on a lower conveyor belt in the direction shown. Ferrous metal is attracted to a magnet located inside the upper conveyor belt mechanism and travels in the direction shown. The various objects eventually fall into separate containers below."},
-      {"type": "figure", "caption": "Recycling Separator with Built-In Magnet", "src": "separator.png", "alt": "Model of a recycling separator. Objects travel on a lower conveyor belt moving toward an upper conveyor belt that contains a magnet. Some objects travel along the upper conveyor belt and fall into a container labeled Ferrous metal. Other objects fall from the end of the lower conveyor belt into a container labeled Other objects. Arrows show belt directions.", "width": 460}
+      {
+        "type": "p",
+        "html": "Engineers design recycling plants that use magnetic forces to sort metals like steel and iron from plastics, paper, and glass. The team of students investigated the recycling process that the engineers designed and developed."
+      },
+      {
+        "type": "p",
+        "html": "Their model below represents a built-in magnet separator used in recycling. The separator is composed of two conveyor belt mechanisms. Ferrous metal (containing iron), glass, plastics, and paper travel on a lower conveyor belt in the direction shown. Ferrous metal is attracted to a magnet located inside the upper conveyor belt mechanism and travels in the direction shown. The various objects eventually fall into separate containers below."
+      },
+      {
+        "type": "figure",
+        "caption": "Recycling Separator with Built-In Magnet",
+        "src": "separator.png",
+        "alt": "Model of a recycling separator. Objects travel on a lower conveyor belt moving toward an upper conveyor belt that contains a magnet. Some objects travel along the upper conveyor belt and fall into a container labeled Ferrous metal. Other objects fall from the end of the lower conveyor belt into a container labeled Other objects. Arrows show belt directions.",
+        "width": 460
+      }
     ],
     "crane": [
-      {"type": "p", "html": "Electromagnets are used to lift and move magnetic metals in recycling facilities. These metals may be sharp and very heavy, but with the use of an electromagnetic crane, the metal can be moved safely and easily. The team of students investigated the types of objects that were able to be lifted by the electromagnetic crane."},
-      {"type": "figure", "caption": "Model of Electromagnetic Crane", "src": "crane.png", "alt": "Model of a crane with an electromagnet at the end of its arm holding a car above the ground. A bus sits on the ground to the right of the crane. Labels: Crane, Electromagnet, Car, Bus.", "width": 500}
+      {
+        "type": "p",
+        "html": "Electromagnets are used to lift and move magnetic metals in recycling facilities. These metals may be sharp and very heavy, but with the use of an electromagnetic crane, the metal can be moved safely and easily. The team of students investigated the types of objects that were able to be lifted by the electromagnetic crane."
+      },
+      {
+        "type": "figure",
+        "caption": "Model of Electromagnetic Crane",
+        "src": "crane.png",
+        "alt": "Model of a crane with an electromagnet at the end of its arm holding a car above the ground. A bus sits on the ground to the right of the crane. Labels: Crane, Electromagnet, Car, Bus.",
+        "width": 500
+      }
     ]
   },
   "items": [
     {
       "n": 42,
-      "stimulus": ["intro"],
+      "stimulus": [
+        "intro"
+      ],
       "type": "cr",
       "pe": "MS-PS2-3",
       "points": 1,
       "stem": "Write a question that this team could ask to determine if a variable represented in the graph affects the strength of this magnetic force. [1]",
-      "parts": [{"label": "Question:", "short": false, "exemplar": "How does the temperature of the magnet affect the strength of the magnetic force exerted by the magnet?"}],
+      "parts": [
+        {
+          "label": "Question:",
+          "short": false,
+          "exemplar": "How does the temperature of the magnet affect the strength of the magnetic force exerted by the magnet?"
+        }
+      ],
       "rubric": [
         "Credit: Allow 1 credit. Acceptable responses include, but are not limited to: How does the temperature of the magnet affect the strength of the magnetic force exerted by the magnet? What is the effect of the magnet temperature on the strength of the magnetic force? When the temperature of a magnet changes, how does the number of washers it can pick up change?",
         "Note: Questions must include a questioning word or a question mark."
       ],
       "exemplar": "How does the temperature of the magnet affect the strength of the magnetic force exerted by the magnet?",
-      "adapted": "\"Write\" is kept because students type the question on screen; the printed answer lines became a typing box labeled Question:."
+      "adapted": "\"Write\" is kept because students type the question on screen; the printed answer lines became a typing box labeled Question:.",
+      "teacher": {
+        "checks": "Writing a testable question about whether the magnet's temperature (the variable in the graph) affects the strength of its magnetic force (number of washers picked up).",
+        "miss": "Credit needs a question, with a question word or question mark, linking temperature to magnetic strength or washers picked up. Common gaps are writing a statement or the graph's trend instead of a question, or asking about a variable not in the graph."
+      }
     },
     {
       "n": 43,
-      "stimulus": ["electromagnet"],
+      "stimulus": [
+        "electromagnet"
+      ],
       "type": "ms",
       "pe": "MS-PS2-3",
       "points": 1,
@@ -72,11 +310,21 @@
         "the type of metal bar"
       ],
       "letters": false,
-      "key": ["A", "D", "E"]
+      "key": [
+        "A",
+        "D",
+        "E"
+      ],
+      "teacher": {
+        "checks": "Reading Data Table 1 to identify the three variables the team changed: current, number of turns of wire, and type of metal bar.",
+        "miss": "The most common slip is choosing the mass of iron filings lifted, which is what the team measured, not changed. Choosing the type of filings confuses the filings (always iron) with the metal bar, which did change."
+      }
     },
     {
       "n": 44,
-      "stimulus": ["separator"],
+      "stimulus": [
+        "separator"
+      ],
       "type": "mc",
       "pe": "MS-PS2-5",
       "points": 1,
@@ -87,11 +335,21 @@
         "All the objects eventually fall off the conveyor belts due to a force exerted by the magnet.",
         "The magnetic force creates friction that holds the objects in place as the objects move along both conveyor belts."
       ],
-      "key": "A"
+      "key": "A",
+      "teacher": {
+        "checks": "Recognizing evidence of a magnetic field in the separator model: ferrous metal is pulled up toward the magnet without touching it (a force acting at a distance).",
+        "wrong": {
+          "B": "Plastics and paper pass under the magnet too. They stay on the belt because they are not attracted to magnets, not because they are outside the field.",
+          "C": "Objects fall because of gravity, not a force from the magnet. Confuses gravitational and magnetic forces.",
+          "D": "The magnet does not create friction, and only ferrous metal is affected by it. Missed that a magnetic force acts at a distance."
+        }
+      }
     },
     {
       "n": 45,
-      "stimulus": ["crane"],
+      "stimulus": [
+        "crane"
+      ],
       "type": "mc",
       "pe": "MS-PS2-2",
       "points": 1,
@@ -102,11 +360,21 @@
         "The gravitational force on the bus is less than the gravitational force on the car but greater than the magnetic force exerted by the crane.",
         "The gravitational force on the bus is less than the gravitational force on the car and less than the magnetic force exerted by the crane."
       ],
-      "key": "B"
+      "key": "B",
+      "teacher": {
+        "checks": "Comparing forces: the crane's magnetic force is greater than the car's weight but not the bus's, so the more massive bus has a greater gravitational force than both.",
+        "wrong": {
+          "A": "Correct that the bus has more gravitational force than the car, but if the magnetic force were greater, the crane would have lifted the bus.",
+          "C": "Says the bus has less gravitational force than the car, though the stem says the bus is more massive. Missed the link between mass and gravitational force.",
+          "D": "Reversed both comparisons. This would predict that the crane lifts the bus easily."
+        }
+      }
     },
     {
       "n": 46,
-      "stimulus": ["crane"],
+      "stimulus": [
+        "crane"
+      ],
       "type": "mc",
       "pe": "MS-PS3-5",
       "points": 1,
@@ -117,7 +385,15 @@
         "The work done by the crane increased the potential energy of the Earth-car system.",
         "The work done by the crane changed the thermal energy of the Earth-car system."
       ],
-      "key": "C"
+      "key": "C",
+      "teacher": {
+        "checks": "Linking the work done lifting the car to an increase in the gravitational potential energy of the Earth car system.",
+        "wrong": {
+          "A": "Thinks doing work uses up the system's energy. Work done on the car by the crane adds energy to the Earth car system.",
+          "B": "Does not connect work to energy transfer. A force moving the car upward over a distance transfers energy into the system.",
+          "D": "The change shown is the car's height above Earth, which is potential energy. Likely picked thermal energy without linking it to the car's position."
+        }
+      }
     }
   ]
 }
