@@ -116,6 +116,11 @@
           "A": "North Atlantic did drop to zero, but it started near 5, while South Atlantic started at 10. May have noticed which region disappeared without comparing starting heights.",
           "B": "Mid-Atlantic dropped from about 5 to zero, about half the South Atlantic drop. Likely did not compare the 1955 bar heights.",
           "C": "Chesapeake Bay changed the least and is the only region still with factories in 2015. May have read the question as asking which region has factories left, or looked only at the last bars."
+        },
+        "tags": {
+          "A": "Noticed which region hit zero, ignored starting height",
+          "B": "Did not compare the starting bar heights",
+          "C": "Picked region with factories left, not biggest drop"
         }
       }
     },
@@ -146,7 +151,35 @@
       "exemplar": "Method: Limit the amount of menhaden that can be caught. Explanation: This will keep the population of menhaden stable, providing enough food for other fish in the ecosystem.",
       "teacher": {
         "checks": "Naming a protection method from the passage (limiting catches, managing menhaden as a keystone species) and explaining how it keeps the coastal ecosystem healthy.",
-        "miss": "Full credit needs both a method and why it helps the ecosystem: keeping enough menhaden means the fish, birds, and mammals that eat them have food. Common gaps: naming the method with no explanation, or saying it protects menhaden without linking it to other organisms."
+        "miss": "Full credit needs both a method and why it helps the ecosystem: keeping enough menhaden means the fish, birds, and mammals that eat them have food. Common gaps: naming the method with no explanation, or saying it protects menhaden without linking it to other organisms.",
+        "tag": "Method named without linking to food web",
+        "needs": "a method (limit catch, keystone species) and why other organisms keep their food",
+        "flag": {
+          "groups": [
+            [
+              "limit",
+              "catch",
+              "keystone",
+              "monitor",
+              "control",
+              "quota",
+              "regulat",
+              "restrict",
+              "ban",
+              "stop",
+              "reduc",
+              "fish",
+              "protect",
+              "law",
+              "cap",
+              "less",
+              "track",
+              "manage",
+              "maximum"
+            ]
+          ],
+          "say": "does not name a method"
+        }
       }
     },
     {
@@ -179,7 +212,9 @@
       "exemplar": "Fishery type: Industrial. Evidence: For that time period, industrial fisheries took from about 350,000 to about 145,000 metric tons, while bait fisheries took from about 15,000 to about 30,000 metric tons.",
       "teacher": {
         "checks": "Comparing amounts on the industrial and bait fishery graphs for 1986 to 2010 and backing the choice of industrial with numbers from both graphs.",
-        "miss": "Full credit picks Industrial and gives numbers showing it caught far more (hundreds of thousands of tons versus tens of thousands). Common gap: choosing Commercial Bait because its line goes up, without noticing the two graphs use very different scales."
+        "miss": "Full credit picks Industrial and gives numbers showing it caught far more (hundreds of thousands of tons versus tens of thousands). Common gap: choosing Commercial Bait because its line goes up, without noticing the two graphs use very different scales.",
+        "tag": "Chose bait fishery, ignored graph scales",
+        "needs": "Industrial plus tons caught from graphs (hundreds of thousands versus tens of thousands)"
       }
     },
     {
@@ -204,6 +239,11 @@
           "A": "The table pairs \"relatively flat\" with \"isolines close together,\" which do not match; close lines mean steep. Location A also sits near the line labeled 30, so the depth is misread.",
           "C": "C sits between the lines labeled 40 and 50, not 30 and 40. Likely read the depth from the wrong lines.",
           "D": "The table pairs \"steep slope\" with \"isolines far apart,\" which do not match; far apart lines mean a gentle slope. Does not yet connect line spacing to steepness."
+        },
+        "tags": {
+          "A": "Paired steep slope with wrong isoline spacing",
+          "C": "Read depth from the wrong isolines",
+          "D": "Mixed up isoline spacing and steepness"
         }
       }
     }

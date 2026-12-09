@@ -196,7 +196,8 @@
       "adapted": "On paper, students write the name of each organism in the empty boxes of the model. On screen, they place each organism name in a box. The stem wording is unchanged.",
       "teacher": {
         "checks": "Completing the Movement of Matter Model: the lupine takes in air and water, the caterpillar eats the lupine, the ladybug eats the caterpillar, and bacteria break all three down.",
-        "miss": "Common slips are swapping the caterpillar and ladybug (reversing who eats whom) or putting bacteria where the plant belongs. Check whether the student used the arrow from Air and water to place the producer and the arrow to Decomposed material to place the decomposer."
+        "miss": "Common slips are swapping the caterpillar and ladybug (reversing who eats whom) or putting bacteria where the plant belongs. Check whether the student used the arrow from Air and water to place the producer and the arrow to Decomposed material to place the decomposer.",
+        "tag": "Reversed who eats whom in the model"
       }
     },
     {
@@ -221,6 +222,11 @@
           "A": "Right source (Sun) but wrong explanation. Plants do not get motion energy from sunlight; they capture light and change it into food. May have stopped reading after Sun.",
           "B": "Thinks plants get energy from water and pass it to the ladybug. Water is matter, not the plant's energy source, and the passage says the ladybug eats only animals.",
           "C": "Common idea that plants get their food or energy from soil. Plants get their materials mainly from air and water and their energy from sunlight."
+        },
+        "tags": {
+          "A": "Thought plants get motion energy from sunlight",
+          "B": "Thought plants get energy from water",
+          "C": "Thought plants get energy from soil"
         }
       }
     },
@@ -246,6 +252,11 @@
           "A": "Saw that the stages match but missed that the timing differs. The Karner blue model shows the cycle twice in one year.",
           "B": "Thinks the stages are different. Both models show egg, caterpillar, pupa, and adult; the models start at different stages, which may make them look different.",
           "D": "Missed that the Karner blue completes two life cycles in one year, which the passage states and the model shows. Their growth rates are not the same."
+        },
+        "tags": {
+          "A": "Missed the two cycles per year",
+          "B": "Thought the life stages differ",
+          "D": "Missed the Karner blue's two cycles"
         }
       }
     },
@@ -304,7 +315,9 @@
       "adapted": "On paper, students mark one of the two boxes in the table and write the argument on the lines. On screen, they select a box in the table and type the argument. The stem wording is unchanged.",
       "teacher": {
         "checks": "Using the 2018 map to argue that the frosted elfin, observed in many places in New York, has a better chance of survival than the Karner blue, found only in one habitat near Albany.",
-        "miss": "Full credit picks frosted elfin and uses the map: it is observed in many areas of New York, while the Karner blue lives only in one habitat near Albany. Common gaps are picking Karner blue, or picking frosted elfin with a reason not taken from the map."
+        "miss": "Full credit picks frosted elfin and uses the map: it is observed in many areas of New York, while the Karner blue lives only in one habitat near Albany. Common gaps are picking Karner blue, or picking frosted elfin with a reason not taken from the map.",
+        "tag": "Picked Karner blue or used no map evidence",
+        "needs": "frosted elfin, seen in many NY areas while Karner blue is in one habitat"
       }
     },
     {
@@ -330,6 +343,11 @@
           "B": "Reversed the table. Controlled burns keep large trees from taking over and burn the leaves and twigs covering the soil.",
           "C": "Thinks fire destroys everything. The table says burns clear leaves and twigs so seeds can grow, and losing the lupine would starve the caterpillar, not help it.",
           "D": "Not supported. The passage never says burns enlarge the habitat or that the butterfly moves around New York. Likely a guess."
+        },
+        "tags": {
+          "B": "Reversed what controlled burns do",
+          "C": "Thought fire destroys everything",
+          "D": "Claimed burns enlarge habitat, unsupported"
         }
       }
     }

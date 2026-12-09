@@ -113,7 +113,22 @@
       "exemplar": "A color change occurred in the iron filings which indicates a new substance was formed.",
       "teacher": {
         "checks": "Identifying the evidence in the passage (iron filings changed color from black to dark red) that a new substance formed.",
-        "miss": "Credit needs the color change of the iron filings, black to red, as the evidence. Common misses: citing the 35 gram mass, the shaking, or simply saying the substances mixed, none of which shows a new substance formed."
+        "miss": "Credit needs the color change of the iron filings, black to red, as the evidence. Common misses: citing the 35 gram mass, the shaking, or simply saying the substances mixed, none of which shows a new substance formed.",
+        "tag": "Cited mass or mixing, not color change",
+        "needs": "the iron filings changing color from black to red",
+        "flag": {
+          "groups": [
+            [
+              "color",
+              "colour",
+              "red",
+              "black",
+              "rust",
+              "turn"
+            ]
+          ],
+          "say": "does not mention the iron's color change"
+        }
       }
     },
     {
@@ -138,6 +153,11 @@
           "B": "Picked a property (thermal conductivity) the students never measured. Likely did not add the starting masses and compare them to the 35 gram total.",
           "C": "Thinks combining substances always changes their state. The iron stayed solid and the water stayed liquid; nothing in the passage describes melting or boiling.",
           "D": "Knows something changed (the color) but chose heat, which the students never measured. The observations that answer this are the masses, which add up to the same 35 grams."
+        },
+        "tags": {
+          "B": "Chose a property never measured",
+          "C": "Thought combining always changes state",
+          "D": "Chose heat instead of mass"
         }
       }
     },
@@ -224,7 +244,19 @@
       "adapted": "On paper, students write the letter of the chosen model on the Letter line inside the Model After One Week box and write the process on the Process line. On screen, they place the lettered model in the box and type the process. The stem wording is unchanged.",
       "teacher": {
         "checks": "Using particle models to show that the water in an open container evaporates over a week, leaving only the iron filings (Model B), and naming the process.",
-        "miss": "Credit needs Model B and evaporation. Model A shows no change at all; Model C keeps some water and moves the iron up; Model D puts iron on top. Common process slips are rusting, condensation, or dissolving."
+        "miss": "Credit needs Model B and evaporation. Model A shows no change at all; Model C keeps some water and moves the iron up; Model D puts iron on top. Common process slips are rusting, condensation, or dissolving.",
+        "tag": "Wrong model or process not evaporation",
+        "needs": "Model B and evaporation as the process",
+        "flag": {
+          "groups": [
+            [
+              "evap",
+              "vapor",
+              "gas"
+            ]
+          ],
+          "say": "does not mention evaporation"
+        }
       }
     },
     {
@@ -249,6 +281,11 @@
           "A": "Measuring light does not separate anything. May have matched a table column heading to an answer without thinking about how to pull magnetite out.",
           "B": "Filtering with water works only when one substance dissolves. The table shows none of the minerals are soluble, so all of them would stay together.",
           "D": "Tweezers could remove some grains but not all the magnetite in 50 mL of sand. Missed that the magnetic column points to a faster, complete method."
+        },
+        "tags": {
+          "A": "Matched a column heading, not a method",
+          "B": "Used filtering with nothing soluble",
+          "D": "Chose slow hand removal over magnet"
         }
       }
     },
@@ -276,7 +313,8 @@
       ],
       "teacher": {
         "checks": "Reading the Westhampton pie graph (mostly garnet, little magnetite) and using the table's color and magnetic columns to predict how that sand compares to the other beaches.",
-        "miss": "Credit needs both More red particles (more garnet) and Fewer magnetic particles (less magnetite). More black particles reverses the magnetite reading. Less transparent misses that light passes through garnet. Students often read the pie graph but skip the table step."
+        "miss": "Credit needs both More red particles (more garnet) and Fewer magnetic particles (less magnetite). More black particles reverses the magnetite reading. Less transparent misses that light passes through garnet. Students often read the pie graph but skip the table step.",
+        "tag": "Read pie graph but skipped the table step"
       }
     }
   ]

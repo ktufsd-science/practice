@@ -242,7 +242,9 @@
       "adapted": "No wording change. Tiles are dragged (or tapped, then tapped on a space) from the choices into the grid; each tile can be used once. Self-scored: the exemplary response accepts two arrangements.",
       "teacher": {
         "checks": "Building a ball and stick model of one ammonia molecule (NH3): one nitrogen tile with three hydrogen tiles whose bonds line up with the nitrogen's bonds.",
-        "miss": "Common slips are using a carbon or oxygen tile, using fewer than three hydrogens, or placing hydrogens whose bond lines do not meet the nitrogen's bonds. These suggest the student is not reading NH3 as one N and three H, or ignoring bond direction."
+        "miss": "Common slips are using a carbon or oxygen tile, using fewer than three hydrogens, or placing hydrogens whose bond lines do not meet the nitrogen's bonds. These suggest the student is not reading NH3 as one N and three H, or ignoring bond direction.",
+        "tag": "Did not read NH3 as one N, three H",
+        "needs": "one nitrogen bonded to three hydrogens, bond lines meeting the nitrogen"
       }
     },
     {
@@ -267,6 +269,11 @@
           "A": "Confuses conservation of matter with energy. The question is about atoms, and kinetic energy is not shown in the equation.",
           "C": "Describes movement through the nitrogen cycle, not conservation in the reaction. The equation shows atoms rearranging, not ammonia leaving the soil.",
           "D": "Does not address conservation, and misdescribes a chemical reaction. A new substance has different properties from the reactants, not similar ones."
+        },
+        "tags": {
+          "A": "Confused matter with energy",
+          "C": "Described the cycle, not conservation",
+          "D": "Said new substance keeps old properties"
         }
       }
     },
@@ -292,6 +299,11 @@
           "A": "Reversed the effect. The passage says antibiotics negatively affect the bacteria's ability to produce usable nitrogen.",
           "B": "Focused on cattle health and population, which the passage never mentions. Missed that the disruption comes from antibiotics affecting the bacteria.",
           "D": "Brought in methane and greenhouse gases from outside knowledge. Nothing in the passage or model connects the antibiotics to methane."
+        },
+        "tags": {
+          "A": "Reversed the effect of antibiotics",
+          "B": "Focused on cattle, not bacteria",
+          "D": "Brought in outside methane ideas"
         }
       }
     },
@@ -318,6 +330,11 @@
           "A": "Treats the relationship as parasitism. The passage says the bacteria produce nitrogen that plants use, so the tree benefits too.",
           "B": "Invents competition and soil poisoning that the passage does not describe. Missed that the nitrogen produced supports plant growth.",
           "C": "Misreads the nodules as a trap. The passage says the bacteria benefit from the location, and the model shows nitrogen fixation continuing on plants."
+        },
+        "tags": {
+          "A": "Called the relationship parasitism",
+          "B": "Invented competition not in passage",
+          "C": "Misread nodules as a trap"
         }
       }
     }

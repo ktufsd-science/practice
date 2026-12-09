@@ -146,6 +146,11 @@
           "B": "Has the right idea (force without contact) but the wrong direction. Both the dome and the sphere are positive, and the On picture shows the sphere pushed away, not pulled closer.",
           "C": "Describes charges moving between objects, which would need contact or a spark. Evidence of a field is a force acting at a distance, which the picture shows.",
           "D": "Describes a transfer of charge, not a force at a distance. Also, the passage gives both objects a positive charge, so nothing suggests opposite charges were exchanged."
+        },
+        "tags": {
+          "B": "Wrong direction for the force on the sphere",
+          "C": "Described charge moving, not a distant force",
+          "D": "Described charge transfer, not a field"
         }
       }
     },
@@ -235,7 +240,9 @@
       "adapted": "No wording change. On paper, students write an X in a non-shaded box. On screen, they drag the X into one non-shaded box. The exemplary response shows two acceptable boxes, so this question is checked against the scoring guide instead of being scored automatically.",
       "teacher": {
         "checks": "Showing that electric potential energy decreases when two repelling (both positive) objects move farther apart, by placing the sphere in a box farther from the dome.",
-        "miss": "Credit is either the top row box second from the right or the third row box second from the left. An X in a box closer to the dome suggests the student treats the charges as attracting or reverses how distance affects stored energy."
+        "miss": "Credit is either the top row box second from the right or the third row box second from the left. An X in a box closer to the dome suggests the student treats the charges as attracting or reverses how distance affects stored energy.",
+        "tag": "Placed the X closer to the dome",
+        "needs": "an X in the unshaded box farther from the dome"
       }
     },
     {
@@ -304,7 +311,32 @@
       "adapted": "On paper, students mark one of the three boxes in the table and write the evidence on the lines. On screen, they select a box in the table and type the evidence. The stem wording is unchanged.",
       "teacher": {
         "checks": "Choosing that gravity is weaker than the electric force on the tins and citing evidence from the Generator On model that the tins changed motion (moved upward and apart).",
-        "miss": "Full credit picks weaker and gives evidence of a change in motion when the generator turned on, such as the tins moving up and away. Common gaps are describing the generator off, saying the tins just stayed in the air, or claiming gravity stopped acting."
+        "miss": "Full credit picks weaker and gives evidence of a change in motion when the generator turned on, such as the tins moving up and away. Common gaps are describing the generator off, saying the tins just stayed in the air, or claiming gravity stopped acting.",
+        "tag": "Said stronger or described generator off",
+        "needs": "gravity weaker, with tins moving when the generator turned on",
+        "flag": {
+          "groups": [
+            [
+              "mov",
+              "push",
+              "up",
+              "away",
+              "separat",
+              "fell",
+              "repel",
+              "motion",
+              "unbalanc",
+              "lift",
+              "rose",
+              "rise",
+              "float",
+              "fly",
+              "jump",
+              "accelerat"
+            ]
+          ],
+          "say": "does not describe the tins moving"
+        }
       }
     },
     {
@@ -329,6 +361,11 @@
           "A": "Reversed the variables. The power supply controlled current (independent variable) and the sensor measured the magnetic field (dependent variable).",
           "C": "Treats magnetic force as the variable changed. The student changed only the current; force on objects was not set or measured.",
           "D": "Changes two variables at once, which is not a fair test. The setup and graph show only current being changed."
+        },
+        "tags": {
+          "A": "Reversed independent and dependent variables",
+          "C": "Treated force as the changed variable",
+          "D": "Described two variables changed at once"
         }
       }
     },
@@ -371,6 +408,11 @@
           "A": "A flat line means field strength no longer depends on current, which contradicts the original results. Likely did not compare the shape of each line to the original graph.",
           "B": "Picked a line less steep than the original, showing a weaker field. Reversed the prediction that more coils increase field strength.",
           "C": "This line matches the original graph (about 0.33 mT at 2.0 A), so it shows no effect from adding coils. May not have compared it to the original values."
+        },
+        "tags": {
+          "A": "Predicted no link between current and field",
+          "B": "Predicted a weaker field with more coils",
+          "C": "Chose the original graph line"
         }
       }
     }

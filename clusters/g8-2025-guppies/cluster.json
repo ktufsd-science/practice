@@ -208,7 +208,8 @@
       "exemplar": "Sexual; 23, 23, 46",
       "teacher": {
         "checks": "Identifying guppy reproduction as sexual and modeling chromosome numbers: 23 in each sex cell and 46 in the offspring cell (the passage says 23 pairs).",
-        "miss": "Choosing asexual ignores the male and female mating in the passage. Placing 46, 46, 92 means the student read 23 pairs as 23 and doubled. Placing 23 in the bottom cell means the student does not see the offspring getting a set from each parent."
+        "miss": "Choosing asexual ignores the male and female mating in the passage. Placing 46, 46, 92 means the student read 23 pairs as 23 and doubled. Placing 23 in the bottom cell means the student does not see the offspring getting a set from each parent.",
+        "tag": "Chose asexual or miscounted chromosome sets"
       }
     },
     {
@@ -233,6 +234,11 @@
           "B": "Picked fossil evidence, which the passage never gives and is not anatomical comparison. Aquarium guppies are too recent to compare by fossils.",
           "C": "Describes conservation, not evidence of relatedness. Likely chose a statement that sounds true about protecting a species.",
           "D": "Embryology is not in the passage, and the claim contradicts the passage, which says both are the same species."
+        },
+        "tags": {
+          "B": "Used fossil evidence the passage lacks",
+          "C": "Chose conservation, not relatedness evidence",
+          "D": "Used embryology the passage never gives"
         }
       }
     },
@@ -306,7 +312,25 @@
       "exemplar": "The percent of males with large, colorful spots increased over time because females prefer mating with males with these traits, resulting in more male offspring exhibiting these traits and fewer males with small, non-colorful spots.<br><i>OR</i><br>Males with colorful spots are preferred by females for mating, so that trait increases over time in offspring, causing a decrease in the percent of guppies with small, non-colorful spots.",
       "teacher": {
         "checks": "Labeling the rising line as large, colorful spots and the falling line as small, non-colorful spots, then explaining the change with female mate preference.",
-        "miss": "Full credit labels both lines correctly and explains that females prefer males with large, colorful spots, so those males have more offspring and small spots become less common. Common gaps are explaining only one line, citing predators, or saying males chose to grow spots."
+        "miss": "Full credit labels both lines correctly and explains that females prefer males with large, colorful spots, so those males have more offspring and small spots become less common. Common gaps are explaining only one line, citing predators, or saying males chose to grow spots.",
+        "tag": "Labeled lines wrong or explained one line only",
+        "needs": "both lines labeled; females prefer large, colorful spots, so those males leave more offspring",
+        "flag": {
+          "groups": [
+            [
+              "female",
+              "prefer",
+              "mate",
+              "mating",
+              "attract",
+              "choos",
+              "chos",
+              "pick",
+              "select"
+            ]
+          ],
+          "say": "does not mention mate choice"
+        }
       }
     },
     {
@@ -326,7 +350,25 @@
       "exemplar": "The guppy populations will have less spots at month 25 than at month 20 because the graph shows a continuing decrease in number of spots.<br><i>OR</i><br>By month 25 there should be less than nine spots per fish because the number of spots begins decreasing at 6 months.",
       "teacher": {
         "checks": "Using the cichlid pond line in Graph 1 to predict fewer spots at month 25, supported with numbers from the graph.",
-        "miss": "Full credit predicts fewer spots than at month 20 (below about 9) and cites numbers showing the decline, such as about 12 at month 6 to about 9 at month 20. Common gaps are no numbers or reading the rivulus or control line."
+        "miss": "Full credit predicts fewer spots than at month 20 (below about 9) and cites numbers showing the decline, such as about 12 at month 6 to about 9 at month 20. Common gaps are no numbers or reading the rivulus or control line.",
+        "tag": "Gave no numbers or read the wrong line",
+        "needs": "fewer spots than month 20 (below about 9), using graph numbers",
+        "flag": {
+          "groups": [
+            [
+              "less",
+              "fewer",
+              "decreas",
+              "lower",
+              "drop",
+              "declin",
+              "below",
+              "reduc",
+              "dimin"
+            ]
+          ],
+          "say": "does not predict fewer spots"
+        }
       }
     },
     {
@@ -351,6 +393,11 @@
           "A": "Valued speed and reach over biodiversity. Airborne insecticide spread widely kills other insects too.",
           "B": "The choice itself describes chemicals moving to other organisms through the food web. Likely did not weigh the harm it states.",
           "C": "Missed that the choice says guppies also eat other native species. Avoiding chemicals does not make it the best for biodiversity."
+        },
+        "tags": {
+          "A": "Chose speed over biodiversity",
+          "B": "Ignored the harm to the food web",
+          "C": "Missed guppies also eat native species"
         }
       }
     }

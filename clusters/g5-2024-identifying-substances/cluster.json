@@ -295,7 +295,8 @@
       },
       "teacher": {
         "checks": "Matching the unknown's four observed properties (fine, white, reacts to vinegar, soluble, insulator) to one row of the Properties of Known Substances table.",
-        "miss": "Student matched only some properties. Chalk fits everything except solubility (it does not dissolve). Flour, salt, or sugar fail the vinegar test. Check whether the student compared every property in the row, not just one or two."
+        "miss": "Student matched only some properties. Chalk fits everything except solubility (it does not dissolve). Flour, salt, or sugar fail the vinegar test. Check whether the student compared every property in the row, not just one or two.",
+        "tag": "Matched only some properties of the unknown"
       }
     },
     {
@@ -337,6 +338,11 @@
           "A": "Shows the particles mixed evenly but has only 8 water particles instead of 9. Likely did not count; the mixing idea is right.",
           "B": "Has only 4 sugar particles and 8 water particles, with the sugar staying in the bottom row. May think some sugar disappears when it dissolves.",
           "C": "Has 7 water and 5 sugar particles, with sugar sitting on top. May think particles are lost when mixed, or did not count against the starting models."
+        },
+        "tags": {
+          "A": "Miscounted the water particles",
+          "B": "Thought some sugar disappears when dissolved",
+          "C": "Thought particles are lost when mixed"
         }
       }
     },
@@ -486,7 +492,8 @@
       "explanation": "Note: Allow credit if a student writes something other than yes or no that correctly identifies the mineral is magnetic or non-magnetic.",
       "teacher": {
         "checks": "Using the magnet photos to record which minerals are magnetic: only pyrite attracts the magnet.",
-        "miss": "Usually a misread of the photos or a mix up between rows. A student who marks mica magnetic may be matching it to pyrite, since both are yellow and reflect light. Check that the student used the Magnet attracted labels."
+        "miss": "Usually a misread of the photos or a mix up between rows. A student who marks mica magnetic may be matching it to pyrite, since both are yellow and reflect light. Check that the student used the Magnet attracted labels.",
+        "tag": "Mixed up mineral rows or misread photos"
       }
     },
     {
@@ -511,6 +518,11 @@
           "A": "The observations say the calcite was clear/white before and after, so the color did not change. Did not check the observations against the claim.",
           "B": "Noticed the mass went down (19.65 g to 18.75 g) but explained it as melting. Nothing melted; the mass dropped because gas from the bubbles escaped.",
           "D": "The texture changed only where the vinegar touched, not the entire sample. Read part of an observation and stretched it."
+        },
+        "tags": {
+          "A": "Did not check claim against observations",
+          "B": "Blamed melting for escaping gas",
+          "D": "Stretched a partial observation to the whole sample"
         }
       }
     },
@@ -532,7 +544,21 @@
       "exemplar": "Rock A bubbled when vinegar was added just like calcite.",
       "teacher": {
         "checks": "Using Student Data Table 2 and Student Data Table 1 to connect rock A's bubbles with vinegar to calcite, the only mineral that bubbles.",
-        "miss": "Full credit links rock A bubbling with vinegar to calcite also bubbling. Common gaps: only saying rock A bubbled without naming calcite's matching reaction, or using color or hardness, which the rock data does not show."
+        "miss": "Full credit links rock A bubbling with vinegar to calcite also bubbling. Common gaps: only saying rock A bubbled without naming calcite's matching reaction, or using color or hardness, which the rock data does not show.",
+        "tag": "Rock A bubbling not linked to calcite",
+        "needs": "Rock A bubbled with vinegar just like calcite does",
+        "flag": {
+          "groups": [
+            [
+              "bubbl",
+              "fizz",
+              "gas",
+              "react",
+              "calcite"
+            ]
+          ],
+          "say": "does not mention bubbles or calcite"
+        }
       }
     }
   ]

@@ -99,7 +99,8 @@
       ],
       "teacher": {
         "checks": "Choosing evidence from Diagrams 1 and 2 that supports the claim that the Indian subcontinent collided with the Eurasian Plate.",
-        "miss": "Common wrong picks: the south movement statement (the arrow in Diagram 1 points north), the rotation statement (shown, but rotation is not evidence of a collision), and the 71 million years statement (that is when India was at that position, not the plate's age)."
+        "miss": "Common wrong picks: the south movement statement (the arrow in Diagram 1 points north), the rotation statement (shown, but rotation is not evidence of a collision), and the 71 million years statement (that is when India was at that position, not the plate's age).",
+        "tag": "Picked movement or rotation, not collision evidence"
       }
     },
     {
@@ -124,6 +125,11 @@
           "B": "Did not check the map. Mount Everest is on land, and the structures sit on boundary lines, not in the middle of oceans.",
           "C": "Mixed up trenches with spreading ridges. Trenches are where ocean floor sinks, and the map gives no evidence of new floor forming there.",
           "D": "Overlooked Mount Everest, which is on land. May have generalized from the seamount and trenches."
+        },
+        "tags": {
+          "B": "Did not check the map",
+          "C": "Mixed up trenches with spreading ridges",
+          "D": "Overlooked Mount Everest on land"
         }
       }
     },
@@ -149,6 +155,11 @@
           "A": "Read the map as one direction across the ocean instead of outward from the boundary. The ages are mirrored on both sides, so they do not change steadily from one continent to the other.",
           "B": "Same one direction reading as A, reversed. Missed that the youngest bands (0 to 40 m.y.) sit at the center line.",
           "C": "Reversed the pattern. Likely matched the key backward or thinks the oldest rock forms at the boundary."
+        },
+        "tags": {
+          "A": "Read ages in one direction across ocean",
+          "B": "Missed youngest rock at the center",
+          "C": "Reversed the age pattern"
         }
       }
     },
@@ -170,7 +181,29 @@
       "exemplar": "The coastlines of South America and Africa fit together like puzzle pieces.",
       "teacher": {
         "checks": "Explaining how the matching shapes of continents on the Atlantic map are evidence that the continents were once joined and have moved apart.",
-        "miss": "Full credit names the fit: the coastlines of South America and Africa (or the continents) fit together like puzzle pieces. Common gaps are describing the ocean floor ages instead of the shapes, or saying the continents moved without describing the fit."
+        "miss": "Full credit names the fit: the coastlines of South America and Africa (or the continents) fit together like puzzle pieces. Common gaps are describing the ocean floor ages instead of the shapes, or saying the continents moved without describing the fit.",
+        "tag": "Described ocean floor ages, not shapes",
+        "needs": "the coastlines of South America and Africa fit together like puzzle pieces",
+        "flag": {
+          "groups": [
+            [
+              "fit",
+              "puzzle",
+              "match",
+              "together",
+              "shape",
+              "line up",
+              "coast",
+              "jigsaw",
+              "similar",
+              "connect",
+              "piece",
+              "align",
+              "edge"
+            ]
+          ],
+          "say": "does not mention the continents fitting together"
+        }
       }
     }
   ]

@@ -282,7 +282,8 @@
       },
       "teacher": {
         "checks": "Matching particle diagrams and motion descriptions to the states in the photo: steam is a gas (A, constantly change positions) and sap is a liquid (C, closely spaced but can change positions).",
-        "miss": "Common slips are using the packed solid diagram (B) or vibrate in position (F) for the sap, or swapping the two motion descriptions. Check whether the student links spread out particles to gas and close but loose particles to liquid."
+        "miss": "Common slips are using the packed solid diagram (B) or vibrate in position (F) for the sap, or swapping the two motion descriptions. Check whether the student links spread out particles to gas and close but loose particles to liquid.",
+        "tag": "Mismatched particle diagram and motion"
       }
     },
     {
@@ -307,6 +308,11 @@
           "B": "Read the flat line correctly but thinks added heat must raise kinetic energy. Does not know the energy goes into changing water to steam.",
           "C": "Misread the graph (X and Y are on the flat part) and separated temperature from kinetic energy.",
           "D": "Assumed heating always raises temperature and did not look at where X and Y sit on the flat section."
+        },
+        "tags": {
+          "B": "Thought heat always raises kinetic energy",
+          "C": "Misread graph, separated temperature and energy",
+          "D": "Assumed heating always raises temperature"
         }
       }
     },
@@ -332,6 +338,11 @@
           "A": "Reversed the density relationship. Syrup is denser, so the same volume of syrup has more mass.",
           "C": "Missed that both samples are 5 mL. Volume cannot tell them apart.",
           "D": "Read the graph backward. The graph shows density rising as sap becomes syrup, so sap is less dense."
+        },
+        "tags": {
+          "A": "Reversed the density relationship",
+          "C": "Missed that volumes are equal",
+          "D": "Read the density graph backward"
         }
       }
     },
@@ -357,6 +368,11 @@
           "A": "Compared the nutrition numbers instead of the ingredients. Calories are close (200 and 210), and Syrup 1 lists more nutrients.",
           "B": "Number of servings reflects container size, not whether the syrup was made through chemical processing.",
           "C": "Picked a storage instruction from the label. Not needing refrigeration is not by itself evidence that a material is synthetic."
+        },
+        "tags": {
+          "A": "Compared nutrition numbers, not ingredients",
+          "B": "Used servings, not chemical processing",
+          "C": "Used storage label as synthetic evidence"
         }
       }
     },
@@ -420,7 +436,25 @@
       "adapted": "On screen, a lettered step is dragged into the box and the explanation is typed.",
       "teacher": {
         "checks": "Choosing a pancake step with a chemical reaction (B or C) and citing an observation from the procedure table as evidence of a new substance.",
-        "miss": "Full credit names Step B or C and cites bubbles forming (a gas produced) or browning (a color change showing a new substance). Common gaps are choosing Step A (only mixing), citing the dry ingredients becoming liquid, or saying heat alone proves a reaction."
+        "miss": "Full credit names Step B or C and cites bubbles forming (a gas produced) or browning (a color change showing a new substance). Common gaps are choosing Step A (only mixing), citing the dry ingredients becoming liquid, or saying heat alone proves a reaction.",
+        "tag": "Wrong step or evidence not a reaction sign",
+        "needs": "Step B or C with bubbles (gas) or browning as evidence of a new substance",
+        "flag": {
+          "groups": [
+            [
+              "bubbl",
+              "gas",
+              "brown",
+              "color",
+              "colour",
+              "golden",
+              "yellow",
+              "dark",
+              "fizz"
+            ]
+          ],
+          "say": "does not mention bubbles or browning"
+        }
       }
     }
   ]

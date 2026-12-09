@@ -255,6 +255,11 @@
           "B": "Iron and rust are both solids, so this describes a property that stays the same, not one that is different.",
           "C": "Water is a reactant, not a product. The equation shows no water after the reaction, so the student may not have read the products side.",
           "D": "The only product is iron(III) hydroxide, a solid. Misread the products side as including a gas."
+        },
+        "tags": {
+          "B": "Named a property that stays the same",
+          "C": "Mistook a reactant for a product",
+          "D": "Misread products as including a gas"
         }
       }
     },
@@ -282,6 +287,11 @@
           "A": "The totals for iron and hydrogen do not match on each side. Does not expect atoms to be conserved, or guessed.",
           "B": "Iron and oxygen are right, but hydrogen is counted as 6. Used the coefficient on water and ignored the subscript 2.",
           "D": "Counting 1 iron in the reactants ignores the coefficient 4, and the unequal totals show the student did not check that atoms are conserved."
+        },
+        "tags": {
+          "A": "Did not expect atoms conserved",
+          "B": "Used coefficient, ignored subscript",
+          "D": "Ignored the coefficient on iron"
         }
       }
     },
@@ -321,7 +331,27 @@
       "exemplar": "Test tube number: 1. Explanation: Rust formed because the nail was exposed to both oxygen and water in the test tube.",
       "teacher": {
         "checks": "Using the rust reaction (iron, water, and oxygen) to explain the result in one test tube.",
-        "miss": "Full credit names the reactant present or missing: tube 1 had water and oxygen, tube 2 had no oxygen, tube 3 had no water vapor. Tubes 1 and 2 must say oxygen, not air. A common gap is restating the result with no reason."
+        "miss": "Full credit names the reactant present or missing: tube 1 had water and oxygen, tube 2 had no oxygen, tube 3 had no water vapor. Tubes 1 and 2 must say oxygen, not air. A common gap is restating the result with no reason.",
+        "tag": "Restated the result with no reason",
+        "needs": "the tube's reactant present or missing (oxygen, not air, for tubes 1 and 2)",
+        "flag": {
+          "groups": [
+            [
+              "oxygen",
+              "o2",
+              "o₂",
+              "water",
+              "h2o",
+              "h₂o",
+              "vapor",
+              "moist",
+              "humid",
+              "damp",
+              "wet"
+            ]
+          ],
+          "say": "does not mention oxygen or water"
+        }
       }
     },
     {
@@ -348,6 +378,11 @@
           "B": "Design 2 nails are moderately expensive and their coating thickness varies, affecting rust resistance, so they may not meet the no rust criterion.",
           "C": "Focused only on price. Design 3 uses untreated wood that rots quickly, and its nails rust if exposed to air.",
           "D": "Design 4 uses plastic composite boards, not pressure-treated lumber, and is the most expensive. Saw \"does not rust\" but missed the lumber criterion."
+        },
+        "tags": {
+          "B": "Missed that coating varies and costs",
+          "C": "Chose on price alone",
+          "D": "Missed the lumber criterion"
         }
       }
     }

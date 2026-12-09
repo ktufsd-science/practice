@@ -200,6 +200,11 @@
           "A": "The chicken and mouse embryos are also labeled with tails. Likely looked at only some rows of the charts.",
           "B": "The late embryos show different coverings (feathers on the chicken, scales on the crocodile). May be using prior knowledge instead of the images.",
           "C": "Eyes are labeled only in the later stages, so the charts do not clearly show eyes at every stage. Likely overgeneralized from the later images."
+        },
+        "tags": {
+          "A": "Checked only some rows of the chart",
+          "B": "Used prior knowledge, not the images",
+          "C": "Overgeneralized from later stages"
         }
       }
     },
@@ -330,7 +335,8 @@
       ],
       "teacher": {
         "checks": "Comparing the embryo charts with the adult photographs to classify structures as embryo only, adult only, or both.",
-        "miss": "All four rows must be right: chicken gill pouches embryo only, mouse limbs both, crocodile eyes both, snake patterned scales adult only. Common slips are marking gill pouches as both, or snake scales as both even though the snake embryos show no scale pattern."
+        "miss": "All four rows must be right: chicken gill pouches embryo only, mouse limbs both, crocodile eyes both, snake patterned scales adult only. Common slips are marking gill pouches as both, or snake scales as both even though the snake embryos show no scale pattern.",
+        "tag": "Mixed up embryo only and both stages"
       }
     },
     {
@@ -357,7 +363,43 @@
       "exemplar": "The skulls of the chicken and Baby Yingliang are similar in shape.<br><i>AND</i><br>The limbs are similar in the two organisms.",
       "teacher": {
         "checks": "Comparing the Baby Yingliang fossil skeleton and illustration with the chicken embryo images to cite shared anatomy as evidence of relatedness.",
-        "miss": "Full credit needs two specific shared features, such as similar skull shape, similar limbs, similar eye sockets, beaks, or tails. Common gaps are giving only one piece of evidence, a vague they look alike, or a feature that is not compared between the two."
+        "miss": "Full credit needs two specific shared features, such as similar skull shape, similar limbs, similar eye sockets, beaks, or tails. Common gaps are giving only one piece of evidence, a vague they look alike, or a feature that is not compared between the two.",
+        "tag": "Gave one piece of evidence or a vague one",
+        "needs": "two specific shared features of the skull, limbs, eyes, beak or tail",
+        "flag": {
+          "groups": [
+            [
+              "skull",
+              "limb",
+              "eye",
+              "beak",
+              "tail",
+              "leg",
+              "arm",
+              "bone",
+              "wing",
+              "feather",
+              "shape",
+              "claw",
+              "teeth",
+              "tooth",
+              "head",
+              "jaw",
+              "skeleton",
+              "foot",
+              "feet",
+              "toe",
+              "spine",
+              "neck",
+              "body",
+              "structure",
+              "similar",
+              "same",
+              "both"
+            ]
+          ],
+          "say": "does not name a shared feature"
+        }
       }
     },
     {
@@ -388,7 +430,29 @@
       "exemplar": "Behavior: laying on eggs<br>Explanation: Keeps eggs warm and protected.",
       "teacher": {
         "checks": "Using the nesting behavior table to explain how a parental behavior raises the chance that eggs and young survive.",
-        "miss": "Full credit needs a behavior (nesting in colonies, lying on eggs, laying eggs in a ring, laying many eggs) and how it helps offspring survive (warmth, protection, more young). Common gap: naming the behavior with no link to reproductive success."
+        "miss": "Full credit needs a behavior (nesting in colonies, lying on eggs, laying eggs in a ring, laying many eggs) and how it helps offspring survive (warmth, protection, more young). Common gap: naming the behavior with no link to reproductive success.",
+        "tag": "Named a behavior with no link to success",
+        "needs": "a nesting or egg behavior plus how it helps young survive",
+        "flag": {
+          "groups": [
+            [
+              "egg",
+              "nest",
+              "colon",
+              "lay",
+              "ring",
+              "warm",
+              "protect",
+              "incubat",
+              "brood",
+              "sit",
+              "young",
+              "offspring",
+              "parent"
+            ]
+          ],
+          "say": "does not mention a nesting or egg behavior"
+        }
       }
     },
     {
@@ -413,6 +477,11 @@
           "A": "The model shows new groups branching from Maniraptora over time, so life forms did change. May not read branches as new groups.",
           "B": "Six groups branch from Maniraptora at points A through D, which shows diversity. Likely misread the branching pattern.",
           "D": "Only the Aves line reaches Present Day; the other lines stop at the end of the Cretaceous. Did not follow each bar to its end."
+        },
+        "tags": {
+          "A": "Did not read branches as new groups",
+          "B": "Misread the branching pattern",
+          "D": "Did not follow each line to its end"
         }
       }
     }

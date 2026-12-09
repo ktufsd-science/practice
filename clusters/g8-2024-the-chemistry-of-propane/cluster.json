@@ -136,6 +136,11 @@
           "A": "Counted the hydrogen atoms (the subscript 8) instead of the types of atoms. Confuses number of atoms with kinds of atoms.",
           "C": "Counted the carbon atoms (the subscript 3), or counted all three elements in the Key, which includes oxygen from the combustion reaction.",
           "D": "Added all the atoms (3 + 8). Knows how to read subscripts but answered how many atoms, not how many types."
+        },
+        "tags": {
+          "A": "Counted hydrogen atoms, not atom types",
+          "C": "Counted carbon atoms or included oxygen",
+          "D": "Added atoms, answered how many atoms"
         }
       }
     },
@@ -155,7 +160,27 @@
       "exemplar": "New substances were formed.",
       "teacher": {
         "checks": "Using the propane combustion equation as evidence that a chemical reaction occurred.",
-        "miss": "Full credit gives evidence such as new substances formed, products differ from reactants, atoms rearranged into new molecules, or heat and light released. Common gaps are restating the claim (\"it burned\") or describing only liquid propane turning to gas."
+        "miss": "Full credit gives evidence such as new substances formed, products differ from reactants, atoms rearranged into new molecules, or heat and light released. Common gaps are restating the claim (\"it burned\") or describing only liquid propane turning to gas.",
+        "tag": "Restated claim or described only state change",
+        "needs": "new substances, different products, atoms rearranged, or heat and light released",
+        "flag": {
+          "groups": [
+            [
+              "new",
+              "differ",
+              "rearrang",
+              "heat",
+              "light",
+              "energy",
+              "product",
+              "change",
+              "gas",
+              "reactant",
+              "molecule"
+            ]
+          ],
+          "say": "does not name a sign of reaction"
+        }
       }
     },
     {
@@ -180,6 +205,11 @@
           "A": "Picked a true fact about the reaction that does not address conservation. Does not connect conservation of matter to equal mass before and after.",
           "B": "Confuses energy release with conservation of matter. Energy is produced, but that says nothing about whether mass is conserved.",
           "D": "Thinks volume is conserved. Gases take up far more space than liquids, and the products include liquid water, so volume is not what stays constant."
+        },
+        "tags": {
+          "A": "Chose a fact that skips conservation",
+          "B": "Confused energy release with conservation",
+          "D": "Thought volume stays constant"
         }
       }
     },
@@ -388,7 +418,9 @@
       "exemplarImage": "exemplary-52.png",
       "teacher": {
         "checks": "Building a ball and stick model of one water molecule: two hydrogen atoms each bonded to one central oxygen atom.",
-        "miss": "Credit needs two H atoms each bonded to one central O, as in the guide's bent examples. Common slips are bonds that do not connect, H in the center, extra or missing atoms, or a straight H, O, H line."
+        "miss": "Credit needs two H atoms each bonded to one central O, as in the guide's bent examples. Common slips are bonds that do not connect, H in the center, extra or missing atoms, or a straight H, O, H line.",
+        "tag": "Bonds disconnected or H and O misplaced",
+        "needs": "two H atoms each bonded to one central O"
       }
     },
     {
@@ -407,7 +439,28 @@
       "exemplar": "The particles should have been arranged randomly so that they are not touching each other.",
       "teacher": {
         "checks": "Using the container model to explain that water vapor particles should be spread throughout the container and not touching.",
-        "miss": "Full credit says the particles should be spread out (randomly) through the container and not touching each other. Common gaps are only saying \"move faster\" or \"spread out\" without the not touching idea, or saying particles get bigger when heated."
+        "miss": "Full credit says the particles should be spread out (randomly) through the container and not touching each other. Common gaps are only saying \"move faster\" or \"spread out\" without the not touching idea, or saying particles get bigger when heated.",
+        "tag": "Missed spread out and not touching",
+        "needs": "particles spread randomly through container, not touching",
+        "flag": {
+          "groups": [
+            [
+              "random",
+              "spread",
+              "apart",
+              "space",
+              "touch",
+              "far",
+              "scatter",
+              "throughout",
+              "distan",
+              "separat",
+              "gap",
+              "loose"
+            ]
+          ],
+          "say": "does not mention particle spacing"
+        }
       }
     }
   ]

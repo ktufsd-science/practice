@@ -325,7 +325,8 @@
       "adapted": "No wording change. On paper, students write the letter of a diagram on the line in each dashed box. On screen, they drag the diagram, labeled with its letter, into each box, as the exemplary response shows. A choice may be used in both boxes, as a letter may be written twice on paper. The printed \"Letter:\" prompt stays in the cropped figure as printed and is covered when a diagram is placed. The two parts are one 1-credit question, and both must be correct for credit.",
       "teacher": {
         "checks": "Modeling water particles as liquid (C) and then gas (B) during heating, and recognizing that temperature rises in Time Period 1 while the phase change happens in Time Period 2.",
-        "miss": "Both parts must be right. Placing A (tightly packed rows) for boiling liquid confuses liquid with solid. Choosing Time Period 2 for the temperature increase misses that water stays at its boiling point while it changes to vapor."
+        "miss": "Both parts must be right. Placing A (tightly packed rows) for boiling liquid confuses liquid with solid. Choosing Time Period 2 for the temperature increase misses that water stays at its boiling point while it changes to vapor.",
+        "tag": "Mixed up phase diagram or time period"
       }
     },
     {
@@ -347,7 +348,28 @@
       "exemplar": "The clear, thick liquid of the egg turned white.<br><i>OR</i><br>The soft, yellow yolk became a solid and will not go back to an uncooked egg.<br><i>OR other valid response</i>",
       "teacher": {
         "checks": "Using the observations table to cite evidence of a chemical change in the egg: the clear liquid turned to a white solid, or the liquid yolk became solid.",
-        "miss": "Full credit names a specific change from the table, such as clear liquid becoming white solid or the liquid yolk becoming solid. Common gaps are listing nearly every observation, citing the broken shell (a physical change), or claiming a new substance without table evidence."
+        "miss": "Full credit names a specific change from the table, such as clear liquid becoming white solid or the liquid yolk becoming solid. Common gaps are listing nearly every observation, citing the broken shell (a physical change), or claiming a new substance without table evidence.",
+        "tag": "Listed everything or cited shell breaking",
+        "needs": "a specific table change, such as clear liquid becoming white solid",
+        "flag": {
+          "groups": [
+            [
+              "clear",
+              "white",
+              "solid",
+              "color",
+              "colour",
+              "yolk",
+              "liquid",
+              "yellow",
+              "hard",
+              "firm",
+              "turned",
+              "gel"
+            ]
+          ],
+          "say": "does not name a change in the egg"
+        }
       }
     },
     {
@@ -372,6 +394,11 @@
           "B": "Reversed the graph trend. The line rises, so eggs with more mass take more time, not less.",
           "C": "Brought in phase, which the graph does not show. The graph compares only egg mass and cooking time.",
           "D": "Read the time trend correctly but reversed the energy reasoning. A more massive egg needs more energy transferred, which is why it takes longer."
+        },
+        "tags": {
+          "B": "Reversed the graph trend",
+          "C": "Used phase, which the graph lacks",
+          "D": "Reversed the energy reasoning"
         }
       }
     },
@@ -397,6 +424,11 @@
           "A": "The table gives only one mass for each part, measured after boiling, so it cannot show the egg white or shell changing. May have compared columns instead of adding them.",
           "B": "Has the right idea of conservation but invented a trade between yolk and white that the table does not show. Did not add the parts to compare with the whole egg.",
           "C": "Did not add the parts. The shell, white, and yolk together equal the uncooked mass exactly, so no water was gained."
+        },
+        "tags": {
+          "A": "Compared columns instead of adding parts",
+          "B": "Invented a trade between yolk and white",
+          "C": "Did not add the parts"
         }
       }
     },
@@ -423,6 +455,11 @@
           "A": "Got more time right but reversed the boiling point graph. Higher elevation (Caroga Lake, 450 m) means a lower boiling point, not a greater one.",
           "C": "Reversed the boiling point graph and the extra time graph, and chose decrease even though cooking raises the egg's temperature. Likely guessing or matched the terms as a set.",
           "D": "Read the boiling point correctly but missed that the extra time graph rises with elevation. Also chose decrease, though heating raises the egg's temperature."
+        },
+        "tags": {
+          "A": "Reversed the boiling point graph",
+          "C": "Reversed both graphs and chose decrease",
+          "D": "Missed the extra time graph rising"
         }
       }
     }

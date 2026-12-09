@@ -96,6 +96,11 @@
           "B": "Treats infiltration as something that raises lake levels (it moves water into the ground) and credits wind and the jet stream for river flow. Does not connect flow to gravity and the elevation drop in Model 1.",
           "C": "Names infiltration and runoff as the spring source and credits Earth's rotation for river direction. Likely did not use the elevation drop in Model 1 to explain flow.",
           "D": "Spring inputs are partly right (snow melt), but credits tides for river direction. Does not connect flow to gravity moving water from high to low elevation."
+        },
+        "tags": {
+          "B": "Gave infiltration and wind as the causes",
+          "C": "Credited Earth's rotation for river flow",
+          "D": "Credited tides for river direction"
         }
       }
     },
@@ -158,7 +163,8 @@
       "adapted": "On paper, students write the letter of each process on a Letter line in four boxes joined by arrows. On screen, they place each lettered process box in the four boxes in order. The stem wording is unchanged. Each lettered process box shows its letter beneath the text inside the box, where the booklet prints the letter below the box, and the four slots keep the printed 'Letter:' label until a box is placed.",
       "teacher": {
         "checks": "Sequencing the rock cycle processes that form a sedimentary rock: weathering, transport, deposition, compaction.",
-        "miss": "Steps are out of order. Common slips are putting deposition before transport or compaction before deposition. Check whether the student knows particles must be broken off, moved, settled, and then pressed into layers."
+        "miss": "Steps are out of order. Common slips are putting deposition before transport or compaction before deposition. Check whether the student knows particles must be broken off, moved, settled, and then pressed into layers.",
+        "tag": "Rock formation steps out of order"
       }
     },
     {
@@ -183,6 +189,11 @@
           "A": "Compared two layers that look about the same in Model 2. May be judging by layer thickness instead of how far each layer's face is cut back.",
           "B": "Did not compare the layer faces in Model 2; the thin clay dolomite layer is cut back about as far as the shale. May be guessing from rock names.",
           "D": "Reversed the evidence. The shale is cut back farther than the limestone, so the shale weathered more. May not know that a layer that sticks out is the one that resisted erosion."
+        },
+        "tags": {
+          "A": "Judged by layer thickness, not cut back",
+          "B": "Guessed from rock names, not Model 2",
+          "D": "Read the erosion evidence backwards"
         }
       }
     },
@@ -208,6 +219,11 @@
           "A": "Used one number from the model as a length of time and named weathering instead of deposition. Confuses how long ago a layer formed with how long it took.",
           "B": "Reversed superposition. The oldest layers (438 mya) are at the bottom and the youngest (423 mya) are at the top.",
           "C": "Ignored the time of formation arrow. Missed that the layers formed one on top of another over millions of years."
+        },
+        "tags": {
+          "A": "Confused age of a layer with its time to form",
+          "B": "Reversed the oldest and youngest layers",
+          "C": "Ignored the time of formation arrow"
         }
       }
     },
@@ -233,6 +249,11 @@
           "A": "Knows people changed the river but reversed the effect. Less water over the falls means slower erosion, not faster.",
           "C": "Thinks hydroelectric power adds water. The passage says flow dropped from 202,000 to 50,000 to 100,000 cubic feet per second.",
           "D": "Picked a chain the passage does not support (reservoirs, evaporation, weathering). May be choosing the answer with the most science words instead of using the flow data."
+        },
+        "tags": {
+          "A": "Reversed less water and erosion speed",
+          "C": "Thought hydroelectric power adds water",
+          "D": "Picked the answer with the most science words"
         }
       }
     }

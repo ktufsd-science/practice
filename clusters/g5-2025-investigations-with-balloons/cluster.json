@@ -154,7 +154,29 @@
       "adapted": "On paper, students mark one of the two boxes in the table and write the evidence on the lines. On screen, they select a box in the table and type the evidence. The stem wording is unchanged.",
       "teacher": {
         "checks": "Using Figure 1 (balloons hanging still) to identify the forces on a balloon at rest as balanced.",
-        "miss": "Full credit picks Balanced and gives evidence from Figure 1, such as the balloon is at rest or not moving. Common gaps are picking Unbalanced because gravity is pulling on the balloon, or using evidence from Figure 3 instead of Figure 1."
+        "miss": "Full credit picks Balanced and gives evidence from Figure 1, such as the balloon is at rest or not moving. Common gaps are picking Unbalanced because gravity is pulling on the balloon, or using evidence from Figure 3 instead of Figure 1.",
+        "tag": "Chose unbalanced because gravity acts",
+        "needs": "Balanced, with Figure 1 evidence (balloon at rest, not moving)",
+        "flag": {
+          "groups": [
+            [
+              "rest",
+              "mov",
+              "still",
+              "stationary",
+              "no change",
+              "motion",
+              "sitting",
+              "stay",
+              "hang",
+              "same place",
+              "same position",
+              "float",
+              "stop"
+            ]
+          ],
+          "say": "does not mention rest or no motion"
+        }
       }
     },
     {
@@ -179,6 +201,11 @@
           "B": "Confuses static electricity with magnetism. Rubbing a balloon with wool gives it an electric charge; it does not make it a magnet.",
           "C": "Knows charge is involved but thinks the cloth moved charge from one balloon to the other. Each balloon was rubbed with its own cloth, and both got the same kind of charge, so they pushed apart.",
           "D": "Confuses static electricity with magnetism. Also, opposite properties would make the balloons pull together, not move apart."
+        },
+        "tags": {
+          "B": "Confused static charge with magnetism",
+          "C": "Thought charge moved between the balloons",
+          "D": "Confused static charge with magnetism"
         }
       }
     },
@@ -212,7 +239,26 @@
       "exemplar": "Variable: distance. Question: What effect does distance have on the interaction between the balloon and the paper?",
       "teacher": {
         "checks": "Identifying the variable changed in the second investigation (the distance or height of the balloon above the paper, Figures 4 to 6) and writing a question about it.",
-        "miss": "Full credit names distance (or height, closeness) and writes a question that includes it, with a question word or question mark. Common gaps are naming rubbing or the paper as the variable, or writing a statement instead of a question."
+        "miss": "Full credit names distance (or height, closeness) and writes a question that includes it, with a question word or question mark. Common gaps are naming rubbing or the paper as the variable, or writing a statement instead of a question.",
+        "tag": "Named rubbing or paper, or wrote a statement",
+        "needs": "distance (or height) as the variable, plus a question that includes it",
+        "flag": {
+          "groups": [
+            [
+              "distance",
+              "height",
+              "length",
+              "range",
+              "close",
+              "near",
+              "far",
+              "apart",
+              "gap",
+              "space"
+            ]
+          ],
+          "say": "does not mention distance or height"
+        }
       }
     },
     {
@@ -237,6 +283,11 @@
           "A": "Thinks a zero net force can start motion. The paper went from resting to moving, so the forces on it were unbalanced.",
           "B": "Compares forces on two different objects, so it does not explain why the paper moved. The paper rose because the balloon's pull on it was greater than gravity.",
           "C": "Friction does not pull paper upward toward a balloon. Likely named a familiar force without checking that it fits Figure 6."
+        },
+        "tags": {
+          "A": "Thought zero net force starts motion",
+          "B": "Compared forces on two objects",
+          "C": "Named friction without checking fit"
         }
       }
     },
@@ -262,6 +313,11 @@
           "A": "The second balloon is the same material, size, and color, so those are not being tested. Missed that the stem keeps everything the same.",
           "C": "Reversed the purpose. Repeating trials gives more data to consider, not less.",
           "D": "There is no rule that investigations need exactly two trials. Likely a guess."
+        },
+        "tags": {
+          "A": "Missed what stays the same",
+          "C": "Reversed the purpose of repeat trials",
+          "D": "Guessed a rule about two trials"
         }
       }
     },
@@ -287,6 +343,11 @@
           "A": "Describes the setup, not a result. Holding the balloon near the can is not evidence that energy changed form.",
           "B": "Nothing in the passage or figure says the balloon lost air. May have picked from general ideas about balloons rather than the investigation.",
           "D": "Describes where the can was, not a change. A can sitting on a table is not evidence of energy changing form."
+        },
+        "tags": {
+          "A": "Described setup, not a result",
+          "B": "Used outside ideas about balloons",
+          "D": "Described position, not energy change"
         }
       }
     }

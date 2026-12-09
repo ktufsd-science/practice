@@ -94,6 +94,11 @@
           "A": "Picked something that never changed. Every trial used the same glass marble, so material is a constant, not a variable that was measured.",
           "B": "Picked a controlled variable. The mass stayed at 18.5 g in every trial, so it cannot depend on anything.",
           "D": "Swapped the variables. Drop height is what the students changed (independent); the depth in the flour is what they measured."
+        },
+        "tags": {
+          "A": "Chose a constant, not the measured variable",
+          "B": "Chose a controlled variable",
+          "D": "Swapped independent and dependent variables"
         }
       }
     },
@@ -137,6 +142,11 @@
           "A": "The x values match the depth column (0.6, 1.3, 2.4, 4.1), not speed. Likely plotted the wrong column from the table.",
           "C": "The kinetic energy values track the drop heights (12.5, 25, 50, 100). Likely used the height column instead of kinetic energy and did not calculate the last value.",
           "D": "The first three points are right, but the last point (about 133) continues a straight line. Did not use the formula for the fourth value and assumed a linear relationship."
+        },
+        "tags": {
+          "A": "Plotted the wrong table column",
+          "C": "Used drop height as kinetic energy",
+          "D": "Assumed a linear last point"
         }
       }
     },
@@ -158,7 +168,25 @@
       "exemplar": "As the height of the dropped marble increases, the depth of the marble in the flour increases.",
       "teacher": {
         "checks": "Citing a pattern in the data table as evidence that energy transferred to the marble changes its energy.",
-        "miss": "Full credit states a trend from the table, such as greater drop height giving greater depth in the flour, greater speed, or greater energy. Common gaps are restating the claim without data, or quoting one number without a comparison."
+        "miss": "Full credit states a trend from the table, such as greater drop height giving greater depth in the flour, greater speed, or greater energy. Common gaps are restating the claim without data, or quoting one number without a comparison.",
+        "tag": "Restated claim or quoted one number",
+        "needs": "a table trend, such as higher drop gives deeper dent, more speed or energy",
+        "flag": {
+          "groups": [
+            [
+              "height",
+              "higher",
+              "depth",
+              "deeper",
+              "speed",
+              "energy",
+              "increas",
+              "greater",
+              "drop"
+            ]
+          ],
+          "say": "does not describe a trend in the data"
+        }
       }
     },
     {
@@ -180,7 +208,27 @@
       "exemplar": "If the mass of the marble is double, the kinetic energy is double.",
       "teacher": {
         "checks": "Using the kinetic energy formula to compare two marbles with the same speed (3.1 m/s) but different masses (18.5 g and 37.0 g).",
-        "miss": "Full credit says the heavier marble has more kinetic energy (double, since the mass doubled). Common errors are saying the energy is the same because the speed is the same, or making an arithmetic slip that reverses the comparison."
+        "miss": "Full credit says the heavier marble has more kinetic energy (double, since the mass doubled). Common errors are saying the energy is the same because the speed is the same, or making an arithmetic slip that reverses the comparison.",
+        "tag": "Said energy same or reversed the comparison",
+        "needs": "heavier marble has more kinetic energy (double for double the mass)",
+        "flag": {
+          "groups": [
+            [
+              "more",
+              "greater",
+              "higher",
+              "increas",
+              "doubl",
+              "twice",
+              "larger",
+              "bigger",
+              "great",
+              "2x",
+              "heav"
+            ]
+          ],
+          "say": "does not say energy increases"
+        }
       }
     },
     {
@@ -205,6 +253,11 @@
           "A": "The reason is correct but contradicts the height chosen. Likely a careless pick, or the student confused which drop height is the greatest.",
           "B": "Thinks lower position means more stored energy. Does not connect height above the flour to potential energy.",
           "D": "Right height, but the reason is reversed and contradicts the choice. Likely did not read the full statement."
+        },
+        "tags": {
+          "A": "Careless pick or confused the heights",
+          "B": "Thought lower position stores more energy",
+          "D": "Right height but reversed reason"
         }
       }
     }

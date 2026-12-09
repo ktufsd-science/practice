@@ -123,6 +123,11 @@
           "B": "Crystal shape is right, but talc's white streak matches the clear/white streak of calcite and halite. Compared only part of the streak column.",
           "C": "Hardness is right, but all five minerals are non-metallic. Did not check whether the property actually differs in the table.",
           "D": "Neither property separates talc. Streak overlaps (white) and all three are non-metallic. Likely did not compare the rows in the table."
+        },
+        "tags": {
+          "B": "Overlooked talc's streak matches the others",
+          "C": "Did not check property actually differs",
+          "D": "Chose properties that do not separate talc"
         }
       }
     },
@@ -221,7 +226,8 @@
       "explanation": "OR a complete model with the same mineral names indicated in a different order within the same region of the model",
       "teacher": {
         "checks": "Classifying minerals by three properties from the data table and placing them in the matching overlap of the Venn diagram.",
-        "miss": "Talc and halite go in Hardness and Reflectivity; garnet and hematite go in Reflectivity and Color. A common slip is putting calcite with hardness less than 3 (its hardness is exactly 3), or using streak color instead of the Color column."
+        "miss": "Talc and halite go in Hardness and Reflectivity; garnet and hematite go in Reflectivity and Color. A common slip is putting calcite with hardness less than 3 (its hardness is exactly 3), or using streak color instead of the Color column.",
+        "tag": "Placed minerals in wrong overlap areas"
       }
     },
     {
@@ -262,6 +268,11 @@
           "A": "Thinks the halite's mass is gone because it can no longer be seen. Shows beaker 1 at 30 g, the vinegar alone, even though it holds 40 g like beaker 3.",
           "C": "Counted only one substance in each beaker (10 g in beaker 1, 30 g in beaker 4) instead of adding the vinegar and mineral together.",
           "D": "Neither bar is 40 g. May think dissolving or bubbling makes mass disappear. Did not add 30 g of vinegar and 10 g of mineral."
+        },
+        "tags": {
+          "A": "Thought dissolved mineral's mass disappears",
+          "C": "Counted one substance, not the total",
+          "D": "Thought dissolving or bubbling loses mass"
         }
       }
     },
@@ -297,7 +308,19 @@
       "exemplar": "Beaker number: 2 Evidence in model: Bubbles of gas were produced from the calcite pieces in vinegar. The gas is the new substance.",
       "teacher": {
         "checks": "Identifying evidence of a new substance in the beaker model: the bubbles (gas) that form when calcite is in vinegar (beaker 2).",
-        "miss": "Full credit names beaker 2 and the bubbles or gas as evidence of a new substance. Common gaps: calling the bubbles air, treating the bubbles as something that was mixed in, or listing everything in the beaker without pointing to the bubbles."
+        "miss": "Full credit names beaker 2 and the bubbles or gas as evidence of a new substance. Common gaps: calling the bubbles air, treating the bubbles as something that was mixed in, or listing everything in the beaker without pointing to the bubbles.",
+        "tag": "Called bubbles air or listed everything",
+        "needs": "beaker 2, bubbles of gas as evidence of a new substance",
+        "flag": {
+          "groups": [
+            [
+              "bubbl",
+              "gas",
+              "fizz"
+            ]
+          ],
+          "say": "does not mention bubbles or gas"
+        }
       }
     },
     {
@@ -322,6 +345,11 @@
           "B": "Pieces that settle to the bottom did not dissolve. May think anything that goes into the liquid shows solubility.",
           "C": "The model does not show any change in the hematite's shape, and a change in shape is not dissolving. Likely a guess.",
           "D": "Reflectivity is not shown changing in the model and is not related to dissolving. May have chosen a property word from the data table."
+        },
+        "tags": {
+          "B": "Thought settling shows solubility",
+          "C": "Confused shape change with dissolving",
+          "D": "Chose a property word from the table"
         }
       }
     }

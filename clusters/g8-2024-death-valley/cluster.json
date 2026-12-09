@@ -148,6 +148,11 @@
           "A": "Put erosion between sedimentary and metamorphic rock, where heat and pressure are needed, and melting where igneous rock becomes sediments. Likely does not link each process to the material it produces.",
           "C": "Got 3 right but swapped 1 and 2. Thinks sedimentary rock melts to become metamorphic rock and misses that melting is what produces magma (arrow 2 points to magma).",
           "D": "Got 1 right but swapped 2 and 3, so erosion produces magma and melting produces sediments. Likely did not check what each arrow in the model points to."
+        },
+        "tags": {
+          "A": "Processes not matched to what they produce",
+          "C": "Swapped the first two processes",
+          "D": "Swapped the last two processes"
         }
       }
     },
@@ -174,6 +179,11 @@
           "B": "Knows Earth's interior matters but adds the Moon, which plays no role in the rock cycle. Likely a guess built around the one familiar phrase.",
           "C": "Named water cycle processes instead of energy sources. Evaporation and condensation are driven by the Sun; they are not themselves a source of energy.",
           "D": "Has the Sun but swaps Earth's internal heat for magnetic fields. Does not connect melting and metamorphism in the model to heat from Earth's interior."
+        },
+        "tags": {
+          "B": "Added the Moon as an energy source",
+          "C": "Named water cycle steps as energy sources",
+          "D": "Swapped internal heat for magnetic fields"
         }
       }
     },
@@ -199,6 +209,11 @@
           "A": "Picked a fact from the passage that describes the valley but does not show land moving. Low elevation alone does not explain how the valley formed.",
           "B": "Noticed the layout of the ranges on the map, but their parallel shape does not by itself show that land moved or was uplifted.",
           "C": "Thick sediment shows material was deposited in the low valley, which does not by itself show plate motion. May treat any labeled feature in the model as tectonic evidence."
+        },
+        "tags": {
+          "A": "Elevation alone does not show plate motion",
+          "B": "Parallel ranges do not show land moved",
+          "C": "Thick sediment does not show plate motion"
         }
       }
     },
@@ -227,7 +242,19 @@
       "exemplar": "Process: evaporation<br>Explanation: Water is heated by energy from the Sun, making water molecules on the surface of the water move faster and escape into the air as water vapor.",
       "teacher": {
         "checks": "Identifying evaporation as the water cycle process that forms the salt flats and explaining how energy from the Sun drives it.",
-        "miss": "Full credit: evaporation, plus how the Sun's energy heats the water so molecules escape as vapor and leave the salt behind. Common gaps are naming runoff or precipitation (they carry salts in) or saying the Sun dries it up without explaining energy."
+        "miss": "Full credit: evaporation, plus how the Sun's energy heats the water so molecules escape as vapor and leave the salt behind. Common gaps are naming runoff or precipitation (they carry salts in) or saying the Sun dries it up without explaining energy.",
+        "tag": "Named runoff or no Sun energy explanation",
+        "needs": "evaporation, with Sun's energy making water escape as vapor",
+        "flag": {
+          "groups": [
+            [
+              "evap",
+              "vapor",
+              "gas"
+            ]
+          ],
+          "say": "does not mention evaporation"
+        }
       }
     },
     {
@@ -255,7 +282,21 @@
       "exemplar": "Season: winter<br>Explanation: The data shows the greatest precipitation occurring in December, January, February, and March, which are winter months.",
       "teacher": {
         "checks": "Using the precipitation bars on the climate graph to predict that floods are most likely in winter.",
-        "miss": "Full credit needs winter plus the data: the tallest precipitation bars fall in December through March, with February highest. Common gaps are choosing summer from the high temperature lines, or naming winter without citing the precipitation data."
+        "miss": "Full credit needs winter plus the data: the tallest precipitation bars fall in December through March, with February highest. Common gaps are choosing summer from the high temperature lines, or naming winter without citing the precipitation data.",
+        "tag": "Chose summer or gave no data",
+        "needs": "winter, citing the tallest precipitation bars from December to March",
+        "flag": {
+          "groups": [
+            [
+              "winter",
+              "dec",
+              "jan",
+              "feb",
+              "mar"
+            ]
+          ],
+          "say": "does not name winter or its months"
+        }
       }
     },
     {
@@ -280,6 +321,11 @@
           "A": "Rain barrels would catch a tiny fraction of a flood and do nothing to keep visitors out of flooded areas. Connects to rainfall but not to protecting people.",
           "C": "Closing the whole park for any rain is an overreaction that ignores the seasonal pattern in the data. Does not weigh whether a solution is practical.",
           "D": "Barriers along every road are costly and not targeted to the places or seasons that flood. Does not use the data to decide where or when to act."
+        },
+        "tags": {
+          "A": "Chose a solution too small to help",
+          "C": "Closed the park without using the data",
+          "D": "Chose a costly solution not tied to data"
         }
       }
     }

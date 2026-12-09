@@ -119,6 +119,11 @@
           "B": "Thinks offspring get identical information. If that were true the puppies would look alike, but the photo shows different hair patterns.",
           "C": "Thinks traits come only from the mother, possibly because she gives birth. Offspring get information from both parents.",
           "D": "Wrong on both parts. Identical information would make the puppies look alike, and offspring get information from both parents, not only the father."
+        },
+        "tags": {
+          "B": "Thought offspring get identical information",
+          "C": "Thought traits come only from mother",
+          "D": "Thought information is identical and paternal"
         }
       }
     },
@@ -140,7 +145,9 @@
       "exemplar": "The offspring dogs have the same body shape as their parents.",
       "teacher": {
         "checks": "Observing the photograph to name a trait, other than hair color pattern, that the parents and puppies share.",
-        "miss": "Credit needs one visible trait shared by parents and puppies, such as body shape, face shape, or number of eyes or ears. Common misses: naming hair color again, naming a behavior, or naming a trait that cannot be seen in the photo."
+        "miss": "Credit needs one visible trait shared by parents and puppies, such as body shape, face shape, or number of eyes or ears. Common misses: naming hair color again, naming a behavior, or naming a trait that cannot be seen in the photo.",
+        "tag": "Repeated hair color or named a behavior",
+        "needs": "one visible shared trait (body shape, face shape, number of ears or eyes)"
       }
     },
     {
@@ -165,6 +172,11 @@
           "A": "Used only the breed information and missed the seasonal causes (daylight and temperature) in the passage.",
           "B": "Used only the seasonal causes and missed that breed, an inherited trait, also affects shedding.",
           "D": "Did not use the passage, which names both breed and environmental factors. Likely a guessing pick."
+        },
+        "tags": {
+          "A": "Used breed only, missed season",
+          "B": "Used season only, missed breed",
+          "D": "Ignored the passage, guessed"
         }
       }
     },
@@ -191,6 +203,11 @@
           "A": "Puts growth before the puppy exists and birth at the end. Likely named stages without following the arrows in order.",
           "C": "Thinks a puppy becomes an adult through reproduction. Confuses reproduction (making offspring) with growing up.",
           "D": "May see arrow 1 as parents making a puppy, but labels puppy to adult as birth. Confuses birth with growth."
+        },
+        "tags": {
+          "A": "Stages out of order",
+          "C": "Confused reproduction with growing up",
+          "D": "Confused birth with growth"
         }
       }
     },
@@ -212,7 +229,21 @@
       "exemplar": "As the number of adult members of the pack increases, the fraction of pups that survive also increases.",
       "teacher": {
         "checks": "Using the table to support the claim that packs with more adults have more pups survive (4 adults, 4 out of 10; 17 adults, 9 out of 10).",
-        "miss": "Credit needs the pattern from the table: as the number of adults increases, the fraction of pups that survive increases. Common gaps: copying one row without comparing, reversing the trend, or giving a reason (adults protect pups) with no table evidence."
+        "miss": "Credit needs the pattern from the table: as the number of adults increases, the fraction of pups that survive increases. Common gaps: copying one row without comparing, reversing the trend, or giving a reason (adults protect pups) with no table evidence.",
+        "tag": "Copied one row or reversed the trend",
+        "needs": "as adults increase, the fraction of pups surviving increases, using the table",
+        "flag": {
+          "groups": [
+            [
+              "surviv",
+              "pup",
+              "live",
+              "fraction",
+              "out of"
+            ]
+          ],
+          "say": "does not mention pup survival"
+        }
       }
     }
   ]

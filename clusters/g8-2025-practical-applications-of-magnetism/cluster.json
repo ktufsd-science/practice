@@ -290,7 +290,24 @@
       "adapted": "\"Write\" is kept because students type the question on screen; the printed answer lines became a typing box labeled Question:.",
       "teacher": {
         "checks": "Writing a testable question about whether the magnet's temperature (the variable in the graph) affects the strength of its magnetic force (number of washers picked up).",
-        "miss": "Credit needs a question, with a question word or question mark, linking temperature to magnetic strength or washers picked up. Common gaps are writing a statement or the graph's trend instead of a question, or asking about a variable not in the graph."
+        "miss": "Credit needs a question, with a question word or question mark, linking temperature to magnetic strength or washers picked up. Common gaps are writing a statement or the graph's trend instead of a question, or asking about a variable not in the graph.",
+        "tag": "Wrote a statement or used a variable not graphed",
+        "needs": "a question linking magnet temperature to strength or washers lifted",
+        "flag": {
+          "groups": [
+            [
+              "temp",
+              "heat",
+              "hot",
+              "cold",
+              "warm",
+              "cool",
+              "degree",
+              "celsius"
+            ]
+          ],
+          "say": "does not mention temperature"
+        }
       }
     },
     {
@@ -317,7 +334,8 @@
       ],
       "teacher": {
         "checks": "Reading Data Table 1 to identify the three variables the team changed: current, number of turns of wire, and type of metal bar.",
-        "miss": "The most common slip is choosing the mass of iron filings lifted, which is what the team measured, not changed. Choosing the type of filings confuses the filings (always iron) with the metal bar, which did change."
+        "miss": "The most common slip is choosing the mass of iron filings lifted, which is what the team measured, not changed. Choosing the type of filings confuses the filings (always iron) with the metal bar, which did change.",
+        "tag": "Chose what was measured, not changed"
       }
     },
     {
@@ -342,6 +360,11 @@
           "B": "Plastics and paper pass under the magnet too. They stay on the belt because they are not attracted to magnets, not because they are outside the field.",
           "C": "Objects fall because of gravity, not a force from the magnet. Confuses gravitational and magnetic forces.",
           "D": "The magnet does not create friction, and only ferrous metal is affected by it. Missed that a magnetic force acts at a distance."
+        },
+        "tags": {
+          "B": "Thought other items sit outside the field",
+          "C": "Mixed up gravity and magnetic force",
+          "D": "Thought the magnet creates friction"
         }
       }
     },
@@ -367,6 +390,11 @@
           "A": "Correct that the bus has more gravitational force than the car, but if the magnetic force were greater, the crane would have lifted the bus.",
           "C": "Says the bus has less gravitational force than the car, though the stem says the bus is more massive. Missed the link between mass and gravitational force.",
           "D": "Reversed both comparisons. This would predict that the crane lifts the bus easily."
+        },
+        "tags": {
+          "A": "Thought magnetic force was greater on the bus",
+          "C": "Ignored that more mass means more gravity",
+          "D": "Reversed both force comparisons"
         }
       }
     },
@@ -392,6 +420,11 @@
           "A": "Thinks doing work uses up the system's energy. Work done on the car by the crane adds energy to the Earth car system.",
           "B": "Does not connect work to energy transfer. A force moving the car upward over a distance transfers energy into the system.",
           "D": "The change shown is the car's height above Earth, which is potential energy. Likely picked thermal energy without linking it to the car's position."
+        },
+        "tags": {
+          "A": "Thought work uses up system energy",
+          "B": "Did not link work to energy transfer",
+          "D": "Chose thermal energy over position energy"
         }
       }
     }

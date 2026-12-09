@@ -189,7 +189,9 @@
       "exemplar": "Method 1: Drum Signals<br>Evidence: Sound patterns made by a drum communicate information.<br>Method 2: Morse Code<br>Evidence: Patterns of long and short flashing lights or dots and dashes to symbolize letters and numbers.",
       "teacher": {
         "checks": "Using the table to name two communication methods that rely on a pattern and describing each method's pattern.",
-        "miss": "Credit needs two methods from the table, each with evidence that describes its pattern (drum beat combinations, long and short signals, repeated hand signs, 0s and 1s). Common misses: copying the table word for word, supporting only one method, or describing back and forth conversation."
+        "miss": "Credit needs two methods from the table, each with evidence that describes its pattern (drum beat combinations, long and short signals, repeated hand signs, 0s and 1s). Common misses: copying the table word for word, supporting only one method, or describing back and forth conversation.",
+        "tag": "Copied table or described only one method",
+        "needs": "two table methods, each with evidence describing its pattern"
       }
     },
     {
@@ -214,6 +216,11 @@
           "B": "Thinks the string carries electricity like a phone wire. Nothing in a string-and-can telephone uses electricity.",
           "C": "Same electricity idea. Does not see that the voice's vibrations travel along the string as sound.",
           "D": "Confuses heat with sound. The voice makes the can vibrate; no heat energy is involved."
+        },
+        "tags": {
+          "B": "Thought the string carries electricity",
+          "C": "Thought sound travels as electricity",
+          "D": "Confused heat with sound energy"
         }
       }
     },
@@ -239,6 +246,11 @@
           "A": "Reversed the direction of transfer. The moving mallet starts with the energy and gives it away.",
           "B": "Thinks the air supplies the energy. The mallet's motion is the source, and the air receives energy as sound.",
           "C": "Got the first transfer right but stopped at the drum. Missed that the drum's vibrations move the air, which is how the sound reaches a listener."
+        },
+        "tags": {
+          "A": "Reversed the direction of energy transfer",
+          "B": "Thought the air supplies the energy",
+          "C": "Stopped the transfer at the drum"
         }
       }
     },
@@ -275,7 +287,24 @@
       "exemplar": "Method: Morse code with flashlight<br>Explanation: It can be seen by friends at all times, but the drum can only be used before 7:00 p.m.",
       "teacher": {
         "checks": "Comparing two proposed solutions against the criteria and constraints and explaining why Morse code with a flashlight fits best.",
-        "miss": "Credit needs Method 1 (Morse code with flashlight) plus a specific criterion or constraint it meets or the drum fails, such as being quiet after 7:00 p.m. Choosing the drum earns no credit. Common gap: saying it is better or easier with no a criterion or constraint."
+        "miss": "Credit needs Method 1 (Morse code with flashlight) plus a specific criterion or constraint it meets or the drum fails, such as being quiet after 7:00 p.m. Choosing the drum earns no credit. Common gap: saying it is better or easier with no a criterion or constraint.",
+        "tag": "Chose drum or gave no constraint",
+        "needs": "Morse code with flashlight, plus a criterion it meets or drum fails",
+        "flag": {
+          "groups": [
+            [
+              "morse",
+              "flash",
+              "method 1",
+              "method one",
+              "light",
+              "code",
+              "1",
+              "one"
+            ]
+          ],
+          "say": "does not choose Morse code with flashlight"
+        }
       }
     },
     {
@@ -309,7 +338,9 @@
       "exemplar": "Amplitude: Amplitude of Wave A is greater/more than the amplitude of Wave B.<br>Wavelength: Wavelength of Wave A is the same as the wavelength of Wave B.",
       "teacher": {
         "checks": "Comparing the amplitude and wavelength of Wave A (normal voice) and Wave B (whisper) in the sound wave model.",
-        "miss": "Credit needs both: Wave A has a greater amplitude than Wave B, and the two wavelengths are the same. Common misses: saying the wavelengths differ, writing altitude for amplitude, using vague words like more intense, or describing only one wave."
+        "miss": "Credit needs both: Wave A has a greater amplitude than Wave B, and the two wavelengths are the same. Common misses: saying the wavelengths differ, writing altitude for amplitude, using vague words like more intense, or describing only one wave.",
+        "tag": "Wavelengths differ, or wrong term used",
+        "needs": "Wave A greater amplitude than Wave B; wavelengths the same"
       }
     }
   ]

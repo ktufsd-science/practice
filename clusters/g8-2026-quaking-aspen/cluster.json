@@ -153,6 +153,11 @@
           "B": "Names an environmental factor (limited winter sunlight), and it contradicts the passage, which says photosynthesis continues through the bark in winter.",
           "C": "Picks a real trait (trembling leaves) but attaches an effect the passage never states. It does not connect the trait to growth.",
           "D": "Names an environmental factor (water during a drought). Did not distinguish environmental influences from genetic ones."
+        },
+        "tags": {
+          "B": "Gave an environmental factor, contradicting passage",
+          "C": "Gave a trait with unstated effect",
+          "D": "Confused environmental with genetic factor"
         }
       }
     },
@@ -178,6 +183,11 @@
           "A": "Turns the advantage into a cost. Needing more resources per tree would not make reproduction more successful.",
           "C": "Root outgrowths do not involve seeds at all. Confuses asexual reproduction from roots with seed production.",
           "D": "Root sprouts grow without animal help. Mixed up seed dispersal with reproduction from roots."
+        },
+        "tags": {
+          "A": "Turned the advantage into a cost",
+          "C": "Confused root sprouts with seed production",
+          "D": "Mixed up seed dispersal and root sprouting"
         }
       }
     },
@@ -267,7 +277,40 @@
       "exemplarImage": "q22-exemplary.png",
       "teacher": {
         "checks": "Modeling chromosome numbers for sexual reproduction (19 from each parent to make 38) and asexual reproduction (38 to 38), then explaining why sexual reproduction gives more variation.",
-        "miss": "Both parts must be right. Placing 38 in each parent circle or 76 for the root parent misses that sex cells carry half. The explanation must say genetic material comes from two parents; vague answers without genes, DNA, traits, or chromosomes miss credit."
+        "miss": "Both parts must be right. Placing 38 in each parent circle or 76 for the root parent misses that sex cells carry half. The explanation must say genetic material comes from two parents; vague answers without genes, DNA, traits, or chromosomes miss credit.",
+        "tag": "Wrong chromosome numbers or no two parents",
+        "needs": "genes or traits from two parents combine, giving more variation",
+        "flag": {
+          "groups": [
+            [
+              "parent",
+              "both",
+              "two",
+              "each",
+              "male",
+              "female",
+              "mother",
+              "father",
+              "pollen",
+              "pollinat",
+              "mix",
+              "combin",
+              "sperm"
+            ],
+            [
+              "gen",
+              "dna",
+              "trait",
+              "chromosom",
+              "inherit",
+              "variat",
+              "variet",
+              "different",
+              "diffrent"
+            ]
+          ],
+          "say": "does not mention both parents or genes"
+        }
       }
     },
     {
@@ -293,7 +336,8 @@
       ],
       "teacher": {
         "checks": "Using the girdling photo and description (bark and transport tissue removed around the trunk) to see that water cannot reach the leaves and sugars cannot reach all cells.",
-        "miss": "Common slips are choosing minerals entering roots, sunlight reaching leaves, or carbon dioxide entering leaves. Girdling cuts the trunk, so roots and leaves still work; what fails is transport between them."
+        "miss": "Common slips are choosing minerals entering roots, sunlight reaching leaves, or carbon dioxide entering leaves. Girdling cuts the trunk, so roots and leaves still work; what fails is transport between them.",
+        "tag": "Chose steps that girdling does not stop"
       }
     },
     {
@@ -318,6 +362,11 @@
           "A": "A control burn clears all plants in the area. Likely focused on removing aspen quickly without weighing harm to other species.",
           "C": "The table says the insect limits a variety of trees and shrubs, and it is itself invasive. Did not read the impact on other species.",
           "D": "Grazing animals eat grasses, seeds, and new growth of all trees, not just aspen. Missed that this harms other plants too."
+        },
+        "tags": {
+          "A": "Ignored harm to other species",
+          "C": "Missed that the insect limits other trees",
+          "D": "Missed that grazing harms other plants too"
         }
       }
     }

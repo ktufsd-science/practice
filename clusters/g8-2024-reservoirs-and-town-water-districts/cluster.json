@@ -169,7 +169,29 @@
       "exemplar": "A higher population should mean more water is being used, but the usage is almost the same because water lost was cut from 12% in 2014 to 9% in 2018.<br><i>OR</i><br>A lower percentage of water was lost in 2018 than in 2014, even though a similar amount of water was used.<br><i>OR</i><br>Even though population has increased from 2014 to 2018, the water usage has hardly increased at all because the water lost has decreased.",
       "teacher": {
         "checks": "Using the town water data table to compare 2014 and 2018 and explain how monitoring lowered the percentage of water lost.",
-        "miss": "Full credit compares the two years: water lost fell from 12% to 9% while total water used stayed about the same even as population grew. Common gaps are restating one year only, or saying total water use went down (it went up slightly)."
+        "miss": "Full credit compares the two years: water lost fell from 12% to 9% while total water used stayed about the same even as population grew. Common gaps are restating one year only, or saying total water use went down (it went up slightly).",
+        "tag": "Described one year or said use dropped",
+        "needs": "water lost fell 12% to 9% while total use stayed about equal",
+        "flag": {
+          "groups": [
+            [
+              "2014",
+              "2018",
+              "12",
+              "9%",
+              "lost",
+              "loss",
+              "decreas",
+              "less",
+              "lower",
+              "same",
+              "similar",
+              "population",
+              "increas"
+            ]
+          ],
+          "say": "does not compare the two years"
+        }
       }
     },
     {
@@ -195,6 +217,11 @@
           "A": "Picked a process (land uplift) that the map does not show. Likely matched \"geologic\" to uplift without looking at the streams entering the reservoir.",
           "C": "Thinks rivers and reservoirs form new each year from snowmelt. Confuses a seasonal water input with the past geologic processes that shaped the land.",
           "D": "Thinks water is spread evenly across the county. The map shows water collected in one reservoir fed by streams, not an even distribution."
+        },
+        "tags": {
+          "A": "Picked uplift the map never shows",
+          "C": "Confused seasonal snowmelt with geologic processes",
+          "D": "Thought water is spread evenly across the county"
         }
       }
     },
@@ -221,6 +248,11 @@
           "B": "Reasons that because organisms need some salt, extra salt is harmless. Does not connect large amounts of runoff salt to drinking water quality.",
           "C": "Thinks fewer plants means more usable water. Treats a harmful effect as a benefit and ignores that the salt itself enters the water.",
           "D": "Thinks salt only matters if it chemically reacts with water. Misses that salt dissolves and travels with runoff into the reservoir."
+        },
+        "tags": {
+          "B": "Thought extra salt is harmless",
+          "C": "Treated fewer plants as more usable water",
+          "D": "Missed that salt dissolves and runs off"
         }
       }
     },
@@ -257,7 +289,43 @@
       "adapted": "The printed blank for the amount of water lost ends with the unit ft; on screen it is a short typed box with the answer expected in feet, and the Action lines become one typed box.",
       "teacher": {
         "checks": "Reading the Lake Mead elevation graph to find the drop from January 2000 to June 2022, and proposing one action to conserve water.",
-        "miss": "Full credit needs a value from 164 to 180 ft and one realistic conservation action (shorter showers, native plants, no watered lawn, rain barrels). A common slip is reporting the June 2022 elevation (about 1045 ft) instead of the change."
+        "miss": "Full credit needs a value from 164 to 180 ft and one realistic conservation action (shorter showers, native plants, no watered lawn, rain barrels). A common slip is reporting the June 2022 elevation (about 1045 ft) instead of the change.",
+        "tag": "Gave 2022 elevation, not the change",
+        "needs": "a loss from 164 to 180 ft and one realistic conservation action",
+        "flag": {
+          "groups": [
+            [
+              "shower",
+              "lawn",
+              "plant",
+              "rain",
+              "barrel",
+              "tooth",
+              "dishwasher",
+              "conserv",
+              "save",
+              "turn off",
+              "shorter",
+              "laundry",
+              "wash",
+              "leak",
+              "sprinkler",
+              "irrigat",
+              "less",
+              "limit",
+              "reduce",
+              "fewer",
+              "stop",
+              "reuse",
+              "garden",
+              "flush",
+              "toilet",
+              "pool",
+              "fix"
+            ]
+          ],
+          "say": "does not name a conservation action"
+        }
       }
     },
     {
@@ -284,6 +352,11 @@
           "A": "Took the \"mineral deposits\" label in the satellite images as the main problem. The deposits are exposed old lakeshore, evidence of water loss, not a purification issue.",
           "B": "Reversed the trend. The graph and satellite images show water decreasing, not increasing toward flooding.",
           "C": "Focused on the small rises and falls in the graph and missed the overall decline from about 1210 ft to about 1045 ft."
+        },
+        "tags": {
+          "A": "Read mineral deposits as a purification problem",
+          "B": "Reversed the water level trend",
+          "C": "Missed the overall decline in the graph"
         }
       }
     },
@@ -314,7 +387,43 @@
       "exemplar": "Water usage: More water will be used.<br>Impact to Colorado River Basin: Water levels will drop in the lakes and rivers found in the basin.",
       "teacher": {
         "checks": "Using the supply and demand graph to argue that a growing population will increase water use and lower water levels in the Colorado River Basin.",
-        "miss": "Full credit states that water use will increase and gives one impact on the basin (lower lake and river levels, more exposed mineral deposits, less water for other organisms). Common gaps are describing only usage, or saying supply will rise to meet demand."
+        "miss": "Full credit states that water use will increase and gives one impact on the basin (lower lake and river levels, more exposed mineral deposits, less water for other organisms). Common gaps are describing only usage, or saying supply will rise to meet demand.",
+        "tag": "Described usage only or said supply will rise",
+        "needs": "water use will increase, plus one impact such as lower lake levels",
+        "flag": {
+          "groups": [
+            [
+              "level",
+              "drop",
+              "decreas",
+              "lower",
+              "less",
+              "mineral",
+              "shrink",
+              "dry",
+              "deplet",
+              "low",
+              "shape",
+              "channel",
+              "surface",
+              "organism",
+              "animal",
+              "ecosystem",
+              "scarc",
+              "shortage",
+              "run out",
+              "loss",
+              "hurt",
+              "harm",
+              "damage",
+              "affect",
+              "effect",
+              "impact",
+              "negative"
+            ]
+          ],
+          "say": "does not describe an impact on the basin"
+        }
       }
     }
   ]

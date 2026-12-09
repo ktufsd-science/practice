@@ -79,6 +79,11 @@
           "A": "Shows particles vibrating parallel to the waves, which is the right idea for sound, but ignores the speaker positions. The speakers are above and below, so the waves travel vertically, not sideways.",
           "B": "Wrong on both counts. Waves from top and bottom speakers travel vertically, and the vibration shown is perpendicular to the waves, which treats sound as a transverse wave.",
           "C": "Wave directions are right, but the particles vibrate sideways, across the wave. Treats sound as a transverse wave instead of a longitudinal one."
+        },
+        "tags": {
+          "A": "Ignored where the speakers are placed",
+          "B": "Treated sound as a transverse wave",
+          "C": "Treated sound as a transverse wave"
         }
       }
     },
@@ -165,7 +170,8 @@
       "adapted": "On paper, students write the letter of the correct choice on each Letter line in the flowchart. On screen, they place the lettered choice in each dashed box. The stem wording is unchanged. The two lists of choices, printed side by side under their own headings, appear in one choice bank headed by both labels.",
       "teacher": {
         "checks": "Predicting that higher amplification keeps the wavelength the same but increases the amplitude (taller crests, deeper troughs, choice B), which makes the sound louder.",
-        "miss": "Common slips are picking a wave with a different wavelength (A or C) or choosing a frequency change (D or E). Either suggests mixing up amplitude and frequency. Picking C or Quieter means the student did not connect more energy with a bigger wave."
+        "miss": "Common slips are picking a wave with a different wavelength (A or C) or choosing a frequency change (D or E). Either suggests mixing up amplitude and frequency. Picking C or Quieter means the student did not connect more energy with a bigger wave.",
+        "tag": "Mixed up amplitude and frequency"
       }
     },
     {
@@ -191,6 +197,11 @@
           "A": "Reversed the graph, picking the least dense substance and least mass, and chose frequency. The graph's horizontal axis is voltage, which the passage compares to energy, not frequency.",
           "C": "Has the right reasoning about mass and energy but picked the least dense substance. May have read the lowest point on the graph or the first label instead of the highest density value.",
           "D": "Found the densest substance but did not see that equal volume plus greater density means greater mass. Also chose frequency, though the graph shows voltage, a measure of energy."
+        },
+        "tags": {
+          "A": "Reversed the graph and chose frequency",
+          "C": "Chose the least dense substance",
+          "D": "Missed that greater density means more mass"
         }
       }
     },
@@ -212,7 +223,27 @@
       "exemplar": "Sound needs a medium to travel, and space is a vacuum.",
       "teacher": {
         "checks": "Explaining that sound is a mechanical wave that needs a medium, so a speaker based levitator cannot work in the vacuum of space.",
-        "miss": "Full credit says sound needs a medium (air, gas, or matter) to travel and space has none. Common gaps are naming only oxygen as the medium, blaming the lack of gravity, or implying sound exists in space but is weaker."
+        "miss": "Full credit says sound needs a medium (air, gas, or matter) to travel and space has none. Common gaps are naming only oxygen as the medium, blaming the lack of gravity, or implying sound exists in space but is weaker.",
+        "tag": "Said oxygen only or blamed lack of gravity",
+        "needs": "sound needs a medium to travel and space has none",
+        "flag": {
+          "groups": [
+            [
+              "medium",
+              "vacuum",
+              "matter",
+              "air",
+              "particle",
+              "gas",
+              "mechanical",
+              "empty",
+              "nothing",
+              "molecule",
+              "atom"
+            ]
+          ],
+          "say": "does not mention a medium or empty space"
+        }
       }
     }
   ]

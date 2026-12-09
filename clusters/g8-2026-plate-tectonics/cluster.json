@@ -80,6 +80,11 @@
           "A": "Knows the ridge is a plate boundary but chose the wrong type. Youngest rock at the ridge and older rock moving outward shows new seafloor forming and spreading, not colliding.",
           "C": "Did not notice the age lines match on both sides (10, 40, 68, 83, 118). The mirror pattern points to both sides moving away at similar rates.",
           "D": "Pictured sliding past each other. The ages increase east and west away from the ridge, not north and south, so the motion is apart."
+        },
+        "tags": {
+          "A": "Chose the wrong boundary type",
+          "C": "Missed the mirrored age pattern",
+          "D": "Pictured plates sliding past each other"
         }
       }
     },
@@ -102,7 +107,38 @@
       "exemplar": "The ocean floor gets older the farther you move away from the ridge, so new ocean floor must be created at the ridge and then move away from the ridge.<br><i>OR</i><br>The pattern of youngest-aged rocks at the ridge to older-aged rocks farther from the ridge is evidence the ocean floor moves.<br><i>OR</i><br>The ocean crust must be moving since the age of the ocean floor increases as you move farther out from the ridge.<br><i>OR other valid response</i>",
       "teacher": {
         "checks": "Describing the age pattern in the ridge model (youngest at the ridge, older farther away, matching on both sides) and linking it to plates moving apart.",
-        "miss": "Full credit names the age pattern and links it to plate motion (new seafloor forms at the ridge and moves away). Common gaps are saying the plates moved without the age pattern, giving the pattern with no link to motion, or mentioning lines without ages."
+        "miss": "Full credit names the age pattern and links it to plate motion (new seafloor forms at the ridge and moves away). Common gaps are saying the plates moved without the age pattern, giving the pattern with no link to motion, or mentioning lines without ages.",
+        "tag": "Gave motion or ages, not both linked",
+        "needs": "the age pattern (older away from ridge) tied to past plate motion",
+        "flag": {
+          "groups": [
+            [
+              "old",
+              "young",
+              "age",
+              "million",
+              "m.y",
+              "mya"
+            ],
+            [
+              "mov",
+              "away",
+              "spread",
+              "diverg",
+              "new",
+              "form",
+              "creat",
+              "apart",
+              "motion",
+              "drift",
+              "separat",
+              "push",
+              "pull",
+              "shift"
+            ]
+          ],
+          "say": "does not mention the age pattern and motion"
+        }
       }
     },
     {
@@ -127,6 +163,11 @@
           "A": "Missed that Glossopteris was a land plant. Its fossils show the area was land, not ocean.",
           "B": "Described Antarctica's present position near the South Pole. A shrub-like plant growing there suggests a warmer climate in the past, not the cold one today.",
           "D": "Assumed continents stay in place. Matching fossils on separated land masses are evidence that Antarctica moved."
+        },
+        "tags": {
+          "A": "Missed that it was a land plant",
+          "B": "Described present position, not past climate",
+          "D": "Assumed continents stay in place"
         }
       }
     },
@@ -152,6 +193,11 @@
           "A": "The fossils match, but Africa shows rocks of similar age (speckled), not rocks with similar structure (black). Likely mixed up the two rock symbols in the key.",
           "B": "Glossopteris and the black similar-structure rocks appear on both, but the Lystrosaurus symbol sits north of Australia, off the mainland, so the animal fossil evidence does not match. Likely counted the nearby symbol as Australia.",
           "C": "Neither India nor Australia shows the speckled similar-age rocks, and Lystrosaurus is not on the Australian mainland. Likely guessed from the two land masses looking close together."
+        },
+        "tags": {
+          "A": "Mixed up the two rock symbols",
+          "B": "Counted a nearby symbol as Australia",
+          "C": "Guessed from nearby land masses"
         }
       }
     },
@@ -175,7 +221,45 @@
       "exemplar": "Rising magma below Earth’s surface occurs at mid-ocean ridges, creating new igneous ocean floor.<br><i>OR</i><br>Heat causes molten rock below Earth’s surface to rise and cool/harden.<br><i>OR</i><br>Convection currents cause molten rock to rise and solidify.<br><i>OR other valid response</i>",
       "teacher": {
         "checks": "Using the energy flow model to describe molten rock rising at the ridge (driven by heat) and cooling to form new igneous ocean floor.",
-        "miss": "Full credit describes molten rock rising and cooling or hardening into new rock at the ridge. Common gaps are naming molten rock without describing a process, saying it rises without saying it forms new rock, or restating the model title and question."
+        "miss": "Full credit describes molten rock rising and cooling or hardening into new rock at the ridge. Common gaps are naming molten rock without describing a process, saying it rises without saying it forms new rock, or restating the model title and question.",
+        "tag": "Named molten rock, no process described",
+        "needs": "molten rock rising, then cooling or hardening into new rock",
+        "flag": {
+          "groups": [
+            [
+              "magma",
+              "molten",
+              "lava",
+              "melt",
+              "rock",
+              "volcan",
+              "mantle",
+              "hot",
+              "heat",
+              "erupt",
+              "convection"
+            ],
+            [
+              "ris",
+              "cool",
+              "hard",
+              "solidif",
+              "form",
+              "creat",
+              "new",
+              "push",
+              "erupt",
+              "spread",
+              "flow",
+              "upwell",
+              "freez",
+              "crystal",
+              "comes up",
+              "move up"
+            ]
+          ],
+          "say": "does not describe rising and cooling rock"
+        }
       }
     }
   ]

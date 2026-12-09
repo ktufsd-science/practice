@@ -695,68 +695,79 @@
       g.items.push(x);
     });
 
-    // ----- the text the student pastes into Canvas -----
-    const buildSummary = () => {
-      const flat = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+    // ----- what the student pastes into Canvas: a scorecard for SpeedGrader -----
+    // Teachers read 20 or more of these at a time, so it is built for a glance:
+    // score, one chip per question (color plus a check or cross, so it still reads
+    // if Canvas drops the color), then one row per miss with a short reason from
+    // the item's teacher.tags / teacher.tag. Written answers show the student's
+    // words, what full credit needs, and a "Likely 0" flag when the answer is
+    // missing every keyword of a required group (teacher.flag). The flag never
+    // awards credit. Two versions are copied: formatted HTML and plain text.
+    const tN = it => it.teacher || {};
+    const writtenText = (it, r) => {
+      if (!r) return '';
+      if (it.type === 'multi') return it.parts.map((p, i) => writtenText(p, r.parts && r.parts[i])).filter(Boolean).join(' ');
+      return it.type === 'cr' ? String(r.text || '').trim() : '';
+    };
+    const likelyZero = x => {
+      const f = tN(x.it).flag, txt = writtenText(x.it, x.r).toLowerCase();
+      if (!f || !f.groups) return null;
+      return f.groups.some(g => !g.some(w => txt.includes(w))) ? f.say : null;
+    };
+    const reasonFor = x => {
+      const n = tN(x.it);
+      if (x.s === 'blank') return 'Left blank';
+      if (x.it.type === 'mc') return (n.tags && n.tags[x.r]) || `Chose ${x.r}, correct is ${x.it.key}`;
+      return n.tag || 'Incorrect';
+    };
+    const setLabel = cl.source === 'ktufsd'
+      ? `${cl.title} (Grade ${cl.grade}, KTUFSD practice questions)`
+      : `${cl.title} (${cl.year}, Grade ${cl.grade})`;
+    const autoMax = totalPts - teacherPts;
+    const enterLine = teacherItems.length
+      ? `Enter in Canvas: ${gotPts}, plus up to ${teacherPts} for ${teacherItems.map(x => 'Q' + x.it.n).join(', ')}`
+      : `Enter in Canvas: ${gotPts}`;
+    const missRows = res.filter(x => x.s === 'incorrect' || (x.s === 'blank' && earned(x) === 0));
+    const okNums = res.filter(x => x.s === 'correct').map(x => 'Q' + x.it.n);
+
+    const buildPlain = () => {
       const L = [];
-      L.push('NYS SCIENCE PRACTICE RESULTS');
-      L.push(cl.source === 'ktufsd'
-        ? `Question set: ${cl.title} (Grade ${cl.grade}, KTUFSD practice questions, not an official NYS test)`
-        : `Question set: ${cl.title} (Grade ${cl.grade}, ${cl.year} test, ${qRange})`);
-      L.push(`Completed: ${new Date(st.submittedAt || Date.now()).toLocaleString()}`);
-      L.push(teacherItems.length
-        ? `Score: ${gotPts} of ${totalPts - teacherPts} computer-scored points. Teacher to score: ${teacherItems.map(x => 'Q' + x.it.n).join(', ')} (${teacherPts} point${teacherPts === 1 ? '' : 's'}). Possible total ${totalPts}.`
-        : `Score: ${gotPts} of ${totalPts} points.`);
-
-      // Teacher read-out: what went wrong and what it likely means.
-      L.push('', 'FOR THE TEACHER');
-      const missed = res.filter(x => x.s === 'incorrect' || (x.s === 'blank' && earned(x) === 0));
-      const right = res.filter(x => x.s === 'correct');
-      if (!missed.length && !teacherItems.length) L.push('Every question correct.');
-      missed.forEach(x => {
-        const n = x.it.teacher || {};
-        if (x.s === 'blank') { L.push(`- Q${x.it.n} (${x.it.pe}) left blank.${n.checks ? ' It checks: ' + flat(n.checks) : ''}`); return; }
-        // Drag-and-drop answers read as the letters in box order (C, A, D, B) so the line stays short.
-        const dd = x.it.type === 'dragdrop' && x.it.key && !Object.values(x.it.key).some(Array.isArray);
-        const chose = dd ? Object.keys(x.it.key).map(z => x.r[z] || '_').join(', ') : flat(ITEMS.describe(x.it, x.r));
-        const k = dd ? Object.values(x.it.key).join(', ') : ITEMS.describeKey(x.it);
-        const why = x.it.type === 'mc' && n.wrong && n.wrong[x.r] ? n.wrong[x.r] : n.miss;
-        L.push(`- Q${x.it.n} (${x.it.pe}) missed. Chose ${chose}${k ? `; correct is ${flat(plain(k))}` : ''}.`);
-        if (n.checks) L.push(`  It checks: ${flat(n.checks)}`);
-        if (why) L.push(`  What this suggests: ${flat(why)}`);
-      });
+      L.push(`SCORE ${gotPts}/${autoMax}${teacherItems.length ? ` + ${teacherPts} to grade` : ''}  ${setLabel}`);
+      L.push(enterLine);
+      missRows.forEach(x => L.push(`${x.s === 'blank' ? '-' : 'X'}  Q${x.it.n}${x.it.type === 'mc' && x.s !== 'blank' ? ` (${x.r})` : ''}  ${reasonFor(x)}`));
       teacherItems.forEach(x => {
-        const n = x.it.teacher || {};
-        L.push(`- Q${x.it.n} (${x.it.pe}) written answer, ${itemPts(x.it)} point${itemPts(x.it) === 1 ? '' : 's'}, needs your score (answer and scoring guide below).`);
-        if (n.miss) L.push(`  Look for: ${flat(n.miss)}`);
+        L.push(`?  Q${x.it.n}  "${writtenText(x.it, x.r) || ITEMS.describe(x.it, x.r)}"`);
+        if (tN(x.it).needs) L.push(`        Full credit needs: ${tN(x.it).needs}`);
+        const z = likelyZero(x); if (z) L.push(`        Likely 0: ${z}`);
       });
-      if (right.length) L.push(`Correct: ${right.map(x => 'Q' + x.it.n).join(', ')}.`);
-
-      L.push('', 'SKILL AREAS');
-      groups.forEach(g => {
-        const pts = g.items.map(earned);
-        const got = pts.reduce((a, p) => a + (p || 0), 0), max = g.items.reduce((a, x) => a + itemPts(x.it), 0);
-        const wait = pts.some(p => p == null);
-        L.push(`${got} of ${max}${wait ? ' so far' : ''}: ${g.ev ? g.ev.text : 'Other skills'} [${g.pes.join(', ')}]`);
-      });
-
-      L.push('', 'ANSWERS');
-      res.forEach(x => {
-        const e = earned(x);
-        const outcome = x.s === 'blank' && e === 0 ? 'not answered, 0 points'
-          : e == null ? 'written answer, teacher to score'
-          : `${e} of ${itemPts(x.it)} point${itemPts(x.it) === 1 ? '' : 's'}`;
-        L.push(`Q${x.it.n} (${x.it.pe}): ${outcome}`);
-        const a = flat(ITEMS.describe(x.it, x.r));
-        if (a && x.s !== 'blank') L.push(`   Answer: ${a}`);
-        if (forTeacher(x)) {
-          const rub = x.it.rubric || (x.it.parts || []).flatMap(p => p.rubric || []);
-          if (rub.length) L.push(`   Scoring guide: ${rub.map(plain).join(' | ')}`);
-          const ex = x.it.exemplar || (x.it.parts || []).map(p => p.exemplar).filter(Boolean).join(' ');
-          if (ex) L.push(`   Example answer: ${plain(ex)}`);
-        }
-      });
+      if (okNums.length) L.push(`OK ${okNums.join(', ')}`);
       return L.join('\n');
+    };
+
+    const CHIP = {
+      correct: ['#1f7a3a', '#e6f4ea', '#9fd1ae', '✓'],
+      incorrect: ['#b3261e', '#fdecea', '#f0a9a3', '✗'],
+      self: ['#8a5a00', '#fff4d6', '#e9c97a', '?'],
+      blank: ['#5f6b73', '#eef1f3', '#c9d0d4', '–']
+    };
+    const buildHTML = () => {
+      const chips = res.map(x => {
+        const [fg, bg, bd, mark] = CHIP[x.s] || CHIP.blank;
+        return `<span style="display:inline-block;font-weight:bold;font-size:12px;padding:1px 7px;margin:0 3px 3px 0;border-radius:10px;border:1px solid ${bd};background:${bg};color:${fg}">${x.it.n} ${mark}</span>`;
+      }).join('');
+      const td = 'padding:4px 8px;border-top:1px solid #e3e6e8;vertical-align:top';
+      const rows = missRows.map(x => `<tr><td style="${td};white-space:nowrap;width:1%"><b>Q${x.it.n}</b>${x.it.type === 'mc' && x.s !== 'blank' ? ` <span style="color:#6b7780">(${esc(x.r)})</span>` : ''}</td><td style="${td}">${esc(reasonFor(x))}</td></tr>`)
+        .concat(teacherItems.map(x => {
+          const z = likelyZero(x), n = tN(x.it);
+          return `<tr><td style="${td};white-space:nowrap;width:1%"><b>Q${x.it.n}</b> <span style="color:#8a5a00">to grade</span></td><td style="${td}"><i>"${esc(writtenText(x.it, x.r) || ITEMS.describe(x.it, x.r))}"</i>`
+            + (n.needs ? `<br><span style="color:#5f6b73">Full credit needs: ${esc(n.needs)}</span>` : '')
+            + (z ? `<br><b style="color:#b3261e">Likely 0: ${esc(z)}</b>` : '') + '</td></tr>';
+        })).join('');
+      return `<div style="border:1px solid #cfd6db;padding:8px 10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;max-width:640px">`
+        + `<div><span style="display:inline-block;background:#394b58;color:#ffffff;font-weight:bold;font-size:20px;padding:2px 10px;border-radius:4px;margin:0 8px 4px 0">${gotPts}/${autoMax}${teacherItems.length ? ` <span style="font-size:12px">+${teacherPts} to grade</span>` : ''}</span>${chips}</div>`
+        + `<div style="font-size:12px;color:#5f6b73;margin:2px 0 4px">${esc(setLabel)} &middot; ${esc(enterLine)}</div>`
+        + (rows ? `<table style="border-collapse:collapse;width:100%">${rows}</table>` : `<div style="color:#1f7a3a;font-weight:bold">All correct</div>`)
+        + `</div>`;
     };
 
     app.innerHTML = '';
@@ -786,21 +797,31 @@
         </ol>
         <details class="turnin-text">
           <summary>See what you are turning in</summary>
-          <textarea class="send-text" readonly rows="10" aria-label="Your results"></textarea>
+          <div class="send-preview" aria-label="Your results"></div>
         </details>
       </div>`;
     wrap.append(card);
-    const ta = card.querySelector('textarea'), msg = card.querySelector('#r-copy-msg'), det = card.querySelector('details');
-    ta.value = buildSummary();
+    const prev = card.querySelector('.send-preview'), msg = card.querySelector('#r-copy-msg'), det = card.querySelector('details');
+    prev.innerHTML = buildHTML();
+    const COPIED = 'Copied! Now go back to your Canvas quiz and paste.';
     card.querySelector('#r-copy').addEventListener('click', async () => {
-      ta.value = buildSummary();
+      const html = buildHTML(), plain = buildPlain();
+      prev.innerHTML = html;
       try {
-        await navigator.clipboard.writeText(ta.value);
-        msg.textContent = 'Copied! Now go back to your Canvas quiz and paste.';
+        // Formatted and plain together: Canvas keeps the scorecard, and anything
+        // that strips formatting still gets the readable plain version.
+        await navigator.clipboard.write([new ClipboardItem({
+          'text/html': new Blob([html], { type: 'text/html' }),
+          'text/plain': new Blob([plain], { type: 'text/plain' })
+        })]);
+        msg.textContent = COPIED;
       } catch (e) {
-        det.open = true; ta.focus(); ta.select();
+        try { await navigator.clipboard.writeText(plain); msg.textContent = COPIED; return; } catch (e2) { }
+        det.open = true;
+        const range = document.createRange(); range.selectNodeContents(prev);
+        const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
         const ok = document.execCommand && document.execCommand('copy');
-        msg.textContent = ok ? 'Copied! Now go back to your Canvas quiz and paste.' : 'The text below is selected. Press Ctrl + C to copy it.';
+        msg.textContent = ok ? COPIED : 'Your results below are selected. Press Ctrl + C to copy them.';
       }
     });
 

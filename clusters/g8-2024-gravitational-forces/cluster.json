@@ -168,6 +168,11 @@
           "A": "Simulations 1 and 2 change only the mass of S (distance stays 3 m). The student did not check that the claim needs distance to change too.",
           "C": "Simulations 3 and 4 change only the mass of S (distance stays 6 m). Likely compared rows without checking which variables actually differ.",
           "D": "Simulations 1 and 3 change only the distance (masses stay 10 kg). The student found one variable but missed that the claim also involves mass."
+        },
+        "tags": {
+          "A": "Missed that distance must also change",
+          "C": "Missed that distance must also change",
+          "D": "Missed that mass must also change"
         }
       }
     },
@@ -193,6 +198,11 @@
           "A": "Missed that force drops from 7.43 to 1.85 (x 10^-10 N) when distance goes from 3 m to 6 m. May have been thrown by the scientific notation.",
           "B": "Missed that doubling the mass of S doubles the force (7.43 to 14.8 x 10^-10 N in Simulations 1 and 2).",
           "D": "Reversed the mass relationship. The table shows a larger mass gives a larger force, not a smaller one."
+        },
+        "tags": {
+          "A": "Missed distance effect, scientific notation",
+          "B": "Missed doubling mass doubles force",
+          "D": "Reversed the mass and force relationship"
         }
       }
     },
@@ -320,7 +330,9 @@
       "scoring": "self",
       "teacher": {
         "checks": "Modeling gravity as a mutual attraction: Earth pulls GOES-14 toward Earth and GOES-14 pulls Earth toward GOES-14, using the arrow boxes in the model.",
-        "miss": "Arrows that point away from the other object, both arrows pointing the same direction, or an arrow only on one object. These suggest the student sees gravity as one way (only Earth pulls) or does not know it is an attractive force."
+        "miss": "Arrows that point away from the other object, both arrows pointing the same direction, or an arrow only on one object. These suggest the student sees gravity as one way (only Earth pulls) or does not know it is an attractive force.",
+        "tag": "Arrows point away or only one object",
+        "needs": "each arrow pointing toward the other object (GOES-14 right, Earth left)"
       }
     },
     {
@@ -345,6 +357,11 @@
           "A": "Thinks the forces on Hubble are balanced. The impact is an extra, unbalanced force; it is just too small to change such a massive object much.",
           "B": "Reversed the masses. The passage says Hubble is about the size and mass of a school bus and the debris is tiny particles or paint flecks.",
           "C": "Believes the larger object pushes harder in a collision. Forces in an interaction are equal and opposite; the difference is in mass, not force."
+        },
+        "tags": {
+          "A": "Thought the forces on Hubble balance",
+          "B": "Reversed which object has more mass",
+          "C": "Thought larger object pushes harder"
         }
       }
     },
@@ -364,7 +381,22 @@
       "exemplar": "The Sun exerts a gravitational force on Earth, keeping Earth in orbit around the Sun, while Earth exerts a gravitational force on Hubble keeping it in orbit around Earth.<br><i>OR</i><br>Earth is held in orbit around the Sun by a gravitational pull exerted by the Sun, and Hubble is held in orbit around Earth by a gravitational pull exerted by Earth.",
       "teacher": {
         "checks": "Explaining both orbits in the model with gravity: the Sun's pull keeps Earth in orbit and Earth's pull keeps Hubble in orbit.",
-        "miss": "Full credit names gravity (gravitational force or pull) for both pairs: the Sun on Earth and Earth on Hubble. Common gaps are explaining only one orbit, saying Hubble orbits the Sun's pull, or saying \"gravity\" without naming which object pulls which."
+        "miss": "Full credit names gravity (gravitational force or pull) for both pairs: the Sun on Earth and Earth on Hubble. Common gaps are explaining only one orbit, saying Hubble orbits the Sun's pull, or saying \"gravity\" without naming which object pulls which.",
+        "tag": "Explained one orbit or skipped who pulls",
+        "needs": "Sun's gravity on Earth and Earth's gravity on Hubble",
+        "flag": {
+          "groups": [
+            [
+              "gravit",
+              "pull",
+              "attract"
+            ],
+            [
+              "sun"
+            ]
+          ],
+          "say": "does not mention gravity or the Sun"
+        }
       }
     }
   ]

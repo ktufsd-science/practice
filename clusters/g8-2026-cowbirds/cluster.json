@@ -105,6 +105,11 @@
           "A": "Assumes animals that live together compete. The passage shows they eat different things (bison graze, cowbirds eat insects), so they do not compete for food.",
           "B": "Treats the interaction as parasitism. Nothing in the passage says cowbirds harm bison; they eat insects stirred up by or found on the bison.",
           "D": "Not supported by the passage or the food web; bison are grazers. Likely a careless or guessing pick."
+        },
+        "tags": {
+          "A": "Assumed living together means competing",
+          "B": "Treated interaction as parasitism",
+          "D": "Guessed, bison are grazers"
         }
       }
     },
@@ -130,6 +135,11 @@
           "A": "There is no arrow between grasshopper and bison. Both eat meadow grass, so they compete; the student may be confusing a shared food source with predation.",
           "B": "The food web has no arrow from meadow grass to cowbird, and grass is a producer, not prey. May have read the arrow from grass to grasshopper as going to cowbird.",
           "D": "There is no arrow from wood thrush to coyote; wood thrush is eaten by the prairie snake. Likely misfollowed the crowded arrows near the top of the web."
+        },
+        "tags": {
+          "A": "Confused shared food with predation",
+          "B": "Misread arrow from meadow grass",
+          "D": "Misfollowed crowded arrows in food web"
         }
       }
     },
@@ -194,7 +204,8 @@
       },
       "teacher": {
         "checks": "Completing the cycling model: sunlight enters only the meadow grass, oxygen is exchanged with the grass and taken in by the animals, and carbon dioxide is given off by the animals and taken in by the grass.",
-        "miss": "The most common slip is swapping oxygen and carbon dioxide, which suggests the student reverses which gas animals take in and give off. Placing sunlight in a box with arrows to the animals means the student thinks consumers get energy directly from the Sun."
+        "miss": "The most common slip is swapping oxygen and carbon dioxide, which suggests the student reverses which gas animals take in and give off. Placing sunlight in a box with arrows to the animals means the student thinks consumers get energy directly from the Sun.",
+        "tag": "Swapped oxygen and carbon dioxide"
       }
     },
     {
@@ -215,7 +226,27 @@
       "exemplar": "The cowbird population increased from 1973 to 2013. Coyotes eat cowbirds in the food web, so more cowbirds means more energy is available for the coyote population.",
       "teacher": {
         "checks": "Using the population graph (cowbirds increased from 1973 to 2013) and the Food Web (coyotes eat cowbirds) to explain that more energy became available to coyotes.",
-        "miss": "Full credit states the cowbird population increased, states energy available to coyotes increased, and uses the food web link that coyotes eat cowbirds. Common gaps are reading the wood thrush line instead, or describing the trend without connecting it to coyotes."
+        "miss": "Full credit states the cowbird population increased, states energy available to coyotes increased, and uses the food web link that coyotes eat cowbirds. Common gaps are reading the wood thrush line instead, or describing the trend without connecting it to coyotes.",
+        "tag": "Read wrong line or skipped coyote link",
+        "needs": "cowbirds increased, so more energy for coyotes, since coyotes eat cowbirds",
+        "flag": {
+          "groups": [
+            [
+              "coyote"
+            ],
+            [
+              "increas",
+              "more",
+              "grow",
+              "rise",
+              "higher",
+              "went up",
+              "greater",
+              "bigger"
+            ]
+          ],
+          "say": "does not mention coyotes or an increase"
+        }
       }
     },
     {
@@ -240,6 +271,11 @@
           "A": "Compares warbler eggs to cowbird eggs, but the graph shows only warbler eggs and young. Did not read what the two lines represent.",
           "B": "Also compares to cowbird eggs, which the graph does not show. The evidence for parasitism is the gap between parasitized and non-parasitized warbler nests.",
           "C": "Reversed the key. The dashed non-parasitized line is higher (about 1.3 versus 0.5 leaving the nest), so parasitized nests do worse."
+        },
+        "tags": {
+          "A": "Compared warbler and cowbird eggs, not shown",
+          "B": "Compared to cowbird eggs, not on graph",
+          "C": "Reversed the graph key"
         }
       }
     }

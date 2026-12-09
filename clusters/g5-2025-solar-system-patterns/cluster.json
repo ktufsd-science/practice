@@ -133,7 +133,22 @@
       "exemplar": "The Sun appears bigger and brighter because it is 1 AU away from Earth, which is less than 13,000 and 8,600,000 AU for the other stars.",
       "teacher": {
         "checks": "Using the distances in the table (Sun 1 AU, other stars 13,000 and 8,600,000 AU) to argue the Sun looks bigger and brighter because it is closer, not because it is larger.",
-        "miss": "Credit needs numerical evidence tied to distance, such as the Sun at 1 AU compared to 13,000 or 8,600,000 AU. Common misses: saying the Sun is closer with no numbers, or claiming the Sun is the biggest star, which the passage contradicts."
+        "miss": "Credit needs numerical evidence tied to distance, such as the Sun at 1 AU compared to 13,000 or 8,600,000 AU. Common misses: saying the Sun is closer with no numbers, or claiming the Sun is the biggest star, which the passage contradicts.",
+        "tag": "Said Sun is closer without numbers",
+        "needs": "Sun is much closer (1 AU versus thousands of AU), so it looks brighter",
+        "flag": {
+          "groups": [
+            [
+              "au",
+              "close",
+              "far",
+              "distan",
+              "away",
+              "near"
+            ]
+          ],
+          "say": "does not mention distance or AU"
+        }
       }
     },
     {
@@ -159,6 +174,11 @@
           "A": "Uses the right four constellations but swaps summer with fall and winter with spring. Likely did not line up each season's Earth position with the constellation directly beyond it.",
           "B": "For summer and fall, picked the constellation on the far side of the Sun (Gemini, Virgo), which would be in the daytime sky. Does not yet see that we view stars on the side facing away from the Sun.",
           "C": "For winter and spring, picked constellations on the far side of the Sun (Sagittarius, Pisces), which would be hidden by daylight. Summer and fall are also shifted one season."
+        },
+        "tags": {
+          "A": "Swapped seasons for the constellations",
+          "B": "Picked constellations on the Sun's side",
+          "C": "Picked daytime constellations for two seasons"
         }
       }
     },
@@ -179,7 +199,20 @@
       "exemplar": "Earth orbits the Sun, so different constellations are visible at different times of the year.",
       "teacher": {
         "checks": "Explaining that the yearly constellation pattern is caused by Earth orbiting the Sun, so the night side faces different stars through the year.",
-        "miss": "Credit needs Earth's orbit (revolution) around the Sun as the cause. The most common miss is naming Earth's rotation, which explains day and night, not a yearly pattern. Some students say the constellations themselves move around Earth."
+        "miss": "Credit needs Earth's orbit (revolution) around the Sun as the cause. The most common miss is naming Earth's rotation, which explains day and night, not a yearly pattern. Some students say the constellations themselves move around Earth.",
+        "tag": "Blamed rotation or moving constellations",
+        "needs": "Earth's orbit (revolution) around the Sun changes which constellations are visible",
+        "flag": {
+          "groups": [
+            [
+              "orbit",
+              "revol",
+              "around the sun",
+              "around sun"
+            ]
+          ],
+          "say": "does not mention Earth orbiting the Sun"
+        }
       }
     },
     {
@@ -204,6 +237,11 @@
           "B": "Right comparison, wrong cause. Rotation makes day and night every day of the year; it does not explain why daylight changes between June and December.",
           "C": "Reversed the comparison. In the model the North Pole is on the shaded side on December 21 and the lit side on June 21.",
           "D": "Reversed the comparison and named rotation as the cause. Rotation explains day and night, not seasonal changes in daylight."
+        },
+        "tags": {
+          "B": "Right comparison, rotation as cause",
+          "C": "Reversed the June and December comparison",
+          "D": "Reversed comparison and blamed rotation"
         }
       }
     },
@@ -247,6 +285,11 @@
           "A": "Saw the Moon full at the end of June and assumed it grew all month. Missed that it was also full on June 1 and 2.",
           "B": "Followed only the first half of the month (full to dark) and missed that the Moon grows back to full after June 14.",
           "C": "Has a curved pattern but flipped. Shows the most Moon in mid month, when the calendar shows almost none on June 13 and 14."
+        },
+        "tags": {
+          "A": "Thought the Moon grew all month",
+          "B": "Missed the Moon growing back to full",
+          "C": "Flipped the curve of Moon phases"
         }
       }
     }

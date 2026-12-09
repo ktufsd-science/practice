@@ -136,6 +136,11 @@
           "A": "No arrow connects these two. The bass eats zooplankton eaters, so the link is indirect, not competition.",
           "C": "The arrow goes from mussels to round goby, so this is a predator and prey pair. Likely picked any two connected organisms.",
           "D": "Zooplankton eat phytoplankton, so this is a feeding relationship. May not know competition means sharing the same food source."
+        },
+        "tags": {
+          "A": "Took an indirect link for competition",
+          "C": "Took predator and prey for competition",
+          "D": "Took a feeding link for competition"
         }
       }
     },
@@ -162,6 +167,11 @@
           "B": "The food web shows mussels eating only phytoplankton, with no arrow from zooplankton. Did not check the model.",
           "C": "The passage says the toxins harm animals, and no reasoning links toxins to more emerald shiners. Likely did not follow the chain.",
           "D": "The food web shows round goby eating mussels, not phytoplankton. A made up behavior change not supported by the model."
+        },
+        "tags": {
+          "B": "Did not check the food web",
+          "C": "Did not follow the chain of effects",
+          "D": "Invented a behavior the model lacks"
         }
       }
     },
@@ -187,6 +197,11 @@
           "A": "Misread the graph. Most lines reach about 80 to 100 metric tons by early April, so the rise from 0 happens in March.",
           "C": "Missed the step pattern. The lines rise in jumps and flatten (2020 is nearly flat from June on), so the rate is not constant.",
           "D": "Extended the data beyond what it shows. No year goes above about 325 metric tons, and the totals do not rise from year to year."
+        },
+        "tags": {
+          "A": "Misread when the rise happens",
+          "C": "Missed the step pattern",
+          "D": "Extended data beyond the graph"
         }
       }
     },
@@ -212,6 +227,11 @@
           "A": "Focused on the one sector that dropped (irrigation) and missed that total use went up. Less withdrawal would not flood the shore.",
           "B": "Misread the table as a decrease in total use. Public supply and industry both rose and outweigh the irrigation drop.",
           "C": "Industrial use did rise, but the table says nothing about pollutants. More industrial use would not likely mean less pollution."
+        },
+        "tags": {
+          "A": "Focused on irrigation, missed total rise",
+          "B": "Misread total use as decreasing",
+          "C": "Claimed an effect the table lacks"
         }
       }
     }

@@ -134,6 +134,11 @@
           "A": "Read the cricket to bluebird arrow backward. The arrow shows energy moving into the bluebird, so the bluebird eats the cricket.",
           "C": "Reversed the arrow between the bluebird and the hawk. It points to the hawk, so the hawk is the predator.",
           "D": "There is no arrow between the bluebird and the mouse in the model. May have assumed a bird eats a small animal without checking the arrows."
+        },
+        "tags": {
+          "A": "Read the arrow backward",
+          "C": "Reversed the arrow with the hawk",
+          "D": "Assumed a link with no arrow"
         }
       }
     },
@@ -163,7 +168,30 @@
       "exemplar": "<b>Revised explanation:</b> Crickets are the direct source of food for the bluebird.<br><b>Evidence from model:</b> The arrow points from the cricket to the bluebird, which indicates that bluebirds eat insects for energy.",
       "teacher": {
         "checks": "Revising a claim with the food web model: the cricket, not the corn, is the bluebird's direct food source, shown by the arrow from cricket to bluebird.",
-        "miss": "Full credit needs both a revision naming the cricket (or insects) as the direct food source and evidence from the model, such as the arrow pointing from the cricket to the bluebird. Common gaps are a correct revision with no arrow evidence, or reading arrows backward."
+        "miss": "Full credit needs both a revision naming the cricket (or insects) as the direct food source and evidence from the model, such as the arrow pointing from the cricket to the bluebird. Common gaps are a correct revision with no arrow evidence, or reading arrows backward.",
+        "tag": "Revised without arrow evidence or read arrows backward",
+        "needs": "crickets (insects) as the bluebird's direct food, with the arrow as evidence",
+        "flag": {
+          "groups": [
+            [
+              "cricket",
+              "insect",
+              "bug"
+            ],
+            [
+              "arrow",
+              "energy",
+              "point",
+              "between",
+              "flow",
+              "goes",
+              "connect",
+              "line",
+              "link"
+            ]
+          ],
+          "say": "does not mention crickets or the arrow"
+        }
       }
     },
     {
@@ -194,7 +222,30 @@
       "exemplar": "<b>Pattern of Interaction:</b> competition<br><b>Factor 1:</b> Both birds have a common need for living space and both use nests.<br><b>Factor 2:</b> House sparrows and bluebirds need food and both eat insects.",
       "teacher": {
         "checks": "Using the house sparrow passage to identify competition with the bluebird and the shared resources that create it.",
-        "miss": "Full credit needs competition plus two shared needs, such as nesting space and food (both eat insects). Common gaps are choosing parasitism because sparrows destroy eggs, giving only one factor, or describing sparrow behavior instead of a resource both birds need."
+        "miss": "Full credit needs competition plus two shared needs, such as nesting space and food (both eat insects). Common gaps are choosing parasitism because sparrows destroy eggs, giving only one factor, or describing sparrow behavior instead of a resource both birds need.",
+        "tag": "Chose parasitism or gave one factor",
+        "needs": "competition plus two shared needs (nesting space, food)",
+        "flag": {
+          "groups": [
+            [
+              "compet"
+            ],
+            [
+              "nest",
+              "space",
+              "food",
+              "insect",
+              "habitat",
+              "shelter",
+              "home",
+              "territor",
+              "resource",
+              "house",
+              "cavit"
+            ]
+          ],
+          "say": "does not mention competition or a shared need"
+        }
       }
     },
     {
@@ -219,6 +270,11 @@
           "A": "San Antonio sits in a black (range lost) area on the 2°C map, so the range does not grow there. Likely misread the shades in the key.",
           "B": "Some range is lost near Minneapolis, but the word only makes this wrong; black areas run down the western edge to San Antonio. Looked at part of the map instead of the whole.",
           "D": "Neither map shows a shift toward Miami or Cheyenne. The range shrinks on its western edge and grows to the north, so the student likely did not compare the shaded areas."
+        },
+        "tags": {
+          "A": "Misread the map key shades",
+          "B": "Looked at part of the map only",
+          "D": "Did not compare the shaded areas"
         }
       }
     },
@@ -244,6 +300,11 @@
           "B": "Confuses insect control with pollination. Pesticides kill insects; they do not pollinate, and the passage never mentions pollination.",
           "C": "Cost is not what the question asks, and the passage gives no cost information. This choice does not explain any effect on the environment.",
           "D": "The passage says the bluebirds themselves eat the insects. Nothing supports attracting other birds, so this is likely a misread or a guess."
+        },
+        "tags": {
+          "B": "Confused insect control with pollination",
+          "C": "Answered about cost, not environment",
+          "D": "Guessed, ignored what the passage says"
         }
       }
     }

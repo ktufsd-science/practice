@@ -135,6 +135,11 @@
           "A": "Fact 1 is right, but Fact 2 is about closing ears to keep out sand, which is not a threat from another organism. May have matched any fact that mentions a sense organ.",
           "B": "Neither fact is about threats. Fact 2 is about sand and Fact 3 is about finding prey. Likely did not focus on the word threats in the question.",
           "C": "Fact 4 is right, but Fact 3 is about using smell to find food, not to detect danger. Mixed up finding prey with avoiding predators."
+        },
+        "tags": {
+          "A": "Matched any fact naming a sense organ",
+          "B": "Missed that facts must be about threats",
+          "C": "Mixed up finding food with detecting danger"
         }
       }
     },
@@ -218,7 +223,8 @@
       },
       "teacher": {
         "checks": "Building a food chain model that shows matter moving from grasses to insects to meerkats to eagles, using the passage's list of what meerkats eat and what preys on them.",
-        "miss": "Usually the order is reversed (eagles first), so the student reads the arrows as \"eats\" instead of \"is eaten by.\" Other slips put meerkats before insects or do not start with the plant. Check that the student knows matter moves from food to eater."
+        "miss": "Usually the order is reversed (eagles first), so the student reads the arrows as \"eats\" instead of \"is eaten by.\" Other slips put meerkats before insects or do not start with the plant. Check that the student knows matter moves from food to eater.",
+        "tag": "Read arrows as eats, reversed the order"
       }
     },
     {
@@ -239,7 +245,32 @@
       "exemplar": "The greater the mass of a meerkat, the more prey they find per hour.",
       "teacher": {
         "checks": "Reading the meerkat mass graph to show that heavier meerkats find more prey per hour, an advantage for survival.",
-        "miss": "Full credit states the relationship: meerkats with greater mass find more prey per hour. Common gaps: describing the line (it goes up) without naming both variables, or saying bigger meerkats survive without using the prey data."
+        "miss": "Full credit states the relationship: meerkats with greater mass find more prey per hour. Common gaps: describing the line (it goes up) without naming both variables, or saying bigger meerkats survive without using the prey data.",
+        "tag": "Described the line without both variables",
+        "needs": "heavier meerkats find more prey per hour (mass and prey both named)",
+        "flag": {
+          "groups": [
+            [
+              "mass",
+              "weight",
+              "heav",
+              "large",
+              "big",
+              "size",
+              "fat"
+            ],
+            [
+              "prey",
+              "food",
+              "eat",
+              "hunt",
+              "catch",
+              "insect",
+              "find"
+            ]
+          ],
+          "say": "does not link mass to prey found"
+        }
       }
     },
     {
@@ -261,7 +292,30 @@
       "exemplar": "Pups with more helpers get more food and get heavier, which means they will be more likely to survive.",
       "teacher": {
         "checks": "Combining both helper graphs to argue that pups with more adult helpers eat more food and gain more weight, so group living helps them survive.",
-        "miss": "Full credit uses both graphs: more helpers means more food eaten and more weight gained, which helps pups survive. Common gaps: using only one graph, or saying the mob protects pups from predators, which the graphs do not show."
+        "miss": "Full credit uses both graphs: more helpers means more food eaten and more weight gained, which helps pups survive. Common gaps: using only one graph, or saying the mob protects pups from predators, which the graphs do not show.",
+        "tag": "Used one graph or only predator protection",
+        "needs": "both graphs: more helpers, more food and more weight, so pups survive",
+        "flag": {
+          "groups": [
+            [
+              "food",
+              "eat",
+              "feed",
+              "fed",
+              "prey",
+              "insect"
+            ],
+            [
+              "weight",
+              "mass",
+              "heav",
+              "gain",
+              "grow",
+              "big"
+            ]
+          ],
+          "say": "does not mention food and weight gain"
+        }
       }
     },
     {
@@ -282,7 +336,29 @@
       "exemplar": "Meerkat pups are not able to gain as much weight as temperatures in the desert get hotter.",
       "teacher": {
         "checks": "Using Graph A and Graph B together to show that as desert temperatures rose, the mass of meerkat pups went down, so the environment affects a trait.",
-        "miss": "Full credit links the two graphs: as temperatures went up, pup mass went down. Common gaps: describing only one graph, or reading Graph B as increasing. The changes are small, so some students say nothing changed."
+        "miss": "Full credit links the two graphs: as temperatures went up, pup mass went down. Common gaps: describing only one graph, or reading Graph B as increasing. The changes are small, so some students say nothing changed.",
+        "tag": "Read one graph or missed the trend",
+        "needs": "hotter temperatures and lighter pups, using both graphs",
+        "flag": {
+          "groups": [
+            [
+              "temp",
+              "hot",
+              "warm",
+              "heat",
+              "degree"
+            ],
+            [
+              "mass",
+              "weight",
+              "light",
+              "gain",
+              "small",
+              "size"
+            ]
+          ],
+          "say": "does not link temperature to pup mass"
+        }
       }
     },
     {
@@ -307,6 +383,11 @@
           "A": "Row 1 depends on giving meerkats water, but the passage says meerkats never drink water and get it from food. Did not use the passage.",
           "B": "Row 2 adds jackals, eagles, and snakes, which the passage names as predators, not food. Did not read the list closely.",
           "C": "Row 3 claims meerkats will adapt by needing less water, as if animals can change because they need to, and offers drinking water they do not use."
+        },
+        "tags": {
+          "A": "Offered water meerkats do not drink",
+          "B": "Mistook predators for food",
+          "C": "Thought animals adapt because they need to"
         }
       }
     }

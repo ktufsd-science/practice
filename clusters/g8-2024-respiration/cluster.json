@@ -91,7 +91,23 @@
       "exemplar": "carbon dioxide <i>OR</i> CO<sub>2</sub> <i>OR</i> ATP",
       "teacher": {
         "checks": "Reading the reaction model to identify a carbon-based product formed when sugar is rearranged in cellular respiration.",
-        "miss": "Credit is carbon dioxide (CO2) or ATP. Common wrong answers are glucose or sugar (a reactant, not a product), oxygen, or water (no carbon). These suggest the student is not reading which side of the arrow is the product or which formulas contain C."
+        "miss": "Credit is carbon dioxide (CO2) or ATP. Common wrong answers are glucose or sugar (a reactant, not a product), oxygen, or water (no carbon). These suggest the student is not reading which side of the arrow is the product or which formulas contain C.",
+        "tag": "Named a reactant, oxygen or water",
+        "needs": "carbon dioxide (CO2) or ATP",
+        "flag": {
+          "groups": [
+            [
+              "carbon",
+              "co2",
+              "co₂",
+              "co 2",
+              "c02",
+              "atp",
+              "adenosine"
+            ]
+          ],
+          "say": "does not name carbon dioxide or ATP"
+        }
       }
     },
     {
@@ -111,7 +127,24 @@
       "exemplar": "The respiratory system provides oxygen from the lungs to the red blood cells and the circulatory system transports the oxygen to the cells throughout the body.<br><i>OR</i><br>The respiratory system and circulatory system work together to transfer oxygen from the air to the lungs to the blood, and then to the body cells.",
       "teacher": {
         "checks": "Using the hemoglobin model to explain how the respiratory and circulatory systems work together to deliver oxygen to body cells.",
-        "miss": "Full credit names both systems and their roles: the respiratory system brings oxygen in through the lungs, and the circulatory system (red blood cells) carries it to body cells. Common gaps are naming only one system or skipping the lungs."
+        "miss": "Full credit names both systems and their roles: the respiratory system brings oxygen in through the lungs, and the circulatory system (red blood cells) carries it to body cells. Common gaps are naming only one system or skipping the lungs.",
+        "tag": "Named one system or skipped the lungs",
+        "needs": "respiratory system brings in oxygen, circulatory system carries it to cells",
+        "flag": {
+          "groups": [
+            [
+              "respirat",
+              "lung",
+              "breath"
+            ],
+            [
+              "circulat",
+              "blood",
+              "heart"
+            ]
+          ],
+          "say": "does not name both systems"
+        }
       }
     },
     {
@@ -136,6 +169,11 @@
           "A": "Picked the best-known organelle. The model shows food going in and ATP coming out, which is energy release, not control of the cell.",
           "B": "Confuses cellular respiration with photosynthesis. The model takes in food and releases ATP; it does not capture light energy to make food.",
           "D": "Read \"food in, waste out\" literally as materials crossing the cell boundary. The model shows food being broken down to make ATP inside an organelle."
+        },
+        "tags": {
+          "A": "Picked the best known organelle",
+          "B": "Confused respiration with photosynthesis",
+          "D": "Read food in, waste out as cell boundary"
         }
       }
     },
@@ -161,6 +199,11 @@
           "A": "Thinks humans make glucose. Confuses respiration with photosynthesis and misses that the passage is about low oxygen.",
           "B": "Picked a change in a respiration product that the passage never mentions. Did not connect the low oxygen environment to how oxygen is used.",
           "C": "Thinks cellular respiration releases oxygen. Respiration uses oxygen; releasing oxygen is part of photosynthesis."
+        },
+        "tags": {
+          "A": "Confused respiration with photosynthesis",
+          "B": "Chose a change the passage never mentions",
+          "C": "Thought respiration releases oxygen"
         }
       }
     },
@@ -186,6 +229,11 @@
           "A": "Reversed the direction of selection and chose asexual reproduction. Does not understand that favorable traits become more common, or that humans reproduce sexually.",
           "B": "Knows humans reproduce sexually but reversed selection. Favorable traits increase in frequency because those individuals survive and reproduce more.",
           "C": "Understands favorable traits increase but chose asexual reproduction. Did not apply that humans reproduce sexually."
+        },
+        "tags": {
+          "A": "Reversed selection, chose asexual",
+          "B": "Reversed the direction of selection",
+          "C": "Chose asexual reproduction for humans"
         }
       }
     }

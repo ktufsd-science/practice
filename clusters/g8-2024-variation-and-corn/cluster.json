@@ -151,6 +151,11 @@
           "A": "Reversed the branch change. Teosinte has many branches and corn has one main branch.",
           "B": "Got branches right but reversed food. Teosinte structures are not edible, while corn produces large edible ears.",
           "D": "Reversed the branch change. Corn has fewer branches than teosinte, not more. May have mixed up which drawing is the ancestor."
+        },
+        "tags": {
+          "A": "Reversed the branching change",
+          "B": "Reversed the edible food change",
+          "D": "Reversed branching, mixed up the ancestor"
         }
       }
     },
@@ -183,7 +188,22 @@
       "exemplar": "Selective breeding. Over the years, people chose teosinte plants with desirable characteristics to breed and produce seeds with these desirable traits.<br><i>OR</i><br>Selective breeding. Selective breeding involves choosing parents with particular characteristics to breed together and produce offspring with more desirable characteristics. This eventually resulted in modern corn.",
       "teacher": {
         "checks": "Identifying selective breeding as the technique that produced corn from teosinte, using passage evidence that farmers saved seeds from the best plants over generations.",
-        "miss": "Full credit names selective breeding and cites evidence, such as farmers choosing plants with favorable traits and planting their seeds over many generations. Common misses are choosing genetic engineering (mixing up this passage with the Bt corn section) or naming the technique with no evidence."
+        "miss": "Full credit names selective breeding and cites evidence, such as farmers choosing plants with favorable traits and planting their seeds over many generations. Common misses are choosing genetic engineering (mixing up this passage with the Bt corn section) or naming the technique with no evidence.",
+        "tag": "Chose genetic engineering or gave no evidence",
+        "needs": "selective breeding, citing people choosing plants with desired traits",
+        "flag": {
+          "groups": [
+            [
+              "select",
+              "breed",
+              "artificial",
+              "chos",
+              "choos",
+              "pick"
+            ]
+          ],
+          "say": "does not mention selective breeding"
+        }
       }
     },
     {
@@ -203,7 +223,25 @@
       "exemplar": "Sexual reproduction allows for variation in offspring traits so the best traits can be obtained, while asexual reproduction leads to the same traits in parents and offspring.<br><i>OR</i><br>Sexual reproduction leads to more variety in traits so better traits can be obtained.",
       "teacher": {
         "checks": "Explaining that sexual reproduction produces variation in offspring traits, which farmers needed to select better traits, while asexual reproduction copies the parent.",
-        "miss": "Full credit says sexual reproduction creates variety in offspring traits so better traits can be chosen (asexual offspring match the parent). Common gaps are saying sexual reproduction makes \"better\" or \"more\" offspring without mentioning variation, or describing only asexual reproduction."
+        "miss": "Full credit says sexual reproduction creates variety in offspring traits so better traits can be chosen (asexual offspring match the parent). Common gaps are saying sexual reproduction makes \"better\" or \"more\" offspring without mentioning variation, or describing only asexual reproduction.",
+        "tag": "Said better offspring without naming variation",
+        "needs": "sexual reproduction creates variety in traits so the best can be chosen",
+        "flag": {
+          "groups": [
+            [
+              "variat",
+              "variet",
+              "differen",
+              "diverse",
+              "vary",
+              "varies",
+              "unique",
+              "mix",
+              "combin"
+            ]
+          ],
+          "say": "does not mention variation in offspring"
+        }
       }
     },
     {
@@ -228,6 +266,11 @@
           "A": "Confuses a natural process with a human technology. In natural selection people do not move genes between organisms.",
           "B": "Picked a general life science term. Biodiversity is variety among organisms, not a process of inserting a gene.",
           "C": "Knows genes are being changed but chose a medical term. Gene therapy treats disease in a person; this chart changes a crop's DNA."
+        },
+        "tags": {
+          "A": "Mixed up a natural process with technology",
+          "B": "Picked a general term, not gene insertion",
+          "C": "Chose a medical term for a crop change"
         }
       }
     },
@@ -253,6 +296,11 @@
           "B": "Does not see that sex cells carry genes to offspring, so a change there can be inherited. May have missed the word \"not\" in the stem.",
           "C": "Does not connect seed production to passing genes to the next generation. May have missed the word \"not\" in the stem.",
           "D": "Does not recognize pollen as a reproductive cell that carries genes to offspring. May have missed the word \"not\" in the stem."
+        },
+        "tags": {
+          "B": "Missed that sex cells pass on genes",
+          "C": "Missed that seeds pass on genes",
+          "D": "Missed that pollen carries genes"
         }
       }
     },
@@ -278,6 +326,11 @@
           "A": "Misread the solid line. Insecticide falls from about 0.24 to about 0.05 pounds per acre between 1996 and 2008.",
           "B": "Picked a variable the graph does not show. The graph tracks percent of acres planted with Bt corn, not total corn grown.",
           "D": "Reversed the dashed line trend, which rises from 0% to almost 60%. May have mixed up which line goes with which axis."
+        },
+        "tags": {
+          "A": "Misread the insecticide line",
+          "B": "Thought the graph shows total corn grown",
+          "D": "Reversed the dashed line trend"
         }
       }
     }

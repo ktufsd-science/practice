@@ -83,6 +83,11 @@
           "A": "Picked a water cycle term without linking it to ice loss. Condensation forms liquid water from vapor in the air; it does not remove ice from the glacier.",
           "C": "Snow falling on the glacier adds ice, so it would make the glacier grow. May not have compared the photos to see the glacier got smaller.",
           "D": "Transpiration is water released by plants, and the photos show a rocky slope, not forest. Likely chose a familiar water cycle word."
+        },
+        "tags": {
+          "A": "Picked a water cycle term unrelated to ice loss",
+          "C": "Thought snowfall shrinks the glacier",
+          "D": "Picked plant water release, not melting"
         }
       }
     },
@@ -108,6 +113,11 @@
           "A": "Reversed the effect. Planting trees removes carbon dioxide from the air, which would work against a temperature rise, not cause it.",
           "B": "Confuses cause and effect. The change in glacial ice is a result of rising temperatures, not the factor that started the rise.",
           "C": "Confuses seasons, a yearly cycle, with a long term trend from 1901 to 2011. Seasons repeat each year and do not explain a century of warming."
+        },
+        "tags": {
+          "A": "Reversed carbon dioxide and warming",
+          "B": "Mixed up cause and effect",
+          "C": "Confused seasons with a long term trend"
         }
       }
     },
@@ -127,7 +137,23 @@
       "exemplar": "The decrease in the size of the glacier decreases the amount of light reflected by the white glacial surface, causing more of it to be converted into heat, which will eventually warm the climate.",
       "teacher": {
         "checks": "Explaining that as white glacial ice shrinks, darker exposed land absorbs more sunlight than the ice reflected, which speeds melting and warms the local climate.",
-        "miss": "Full credit contrasts the surfaces: less white ice reflects less light, and more exposed dark land absorbs energy and converts it to heat, warming the area. Common gaps are saying only that it is getting warmer, or reversing which surface absorbs more energy."
+        "miss": "Full credit contrasts the surfaces: less white ice reflects less light, and more exposed dark land absorbs energy and converts it to heat, warming the area. Common gaps are saying only that it is getting warmer, or reversing which surface absorbs more energy.",
+        "tag": "Said warmer only, or reversed absorbing surfaces",
+        "needs": "less white ice reflects less light; more dark land absorbs energy and warms",
+        "flag": {
+          "groups": [
+            [
+              "reflect",
+              "absorb",
+              "dark",
+              "heat",
+              "energy",
+              "albedo",
+              "bounce"
+            ]
+          ],
+          "say": "does not mention light reflecting or absorbing"
+        }
       }
     },
     {
@@ -236,7 +262,8 @@
       "adapted": "The empty box beside each statement is a select-to-check cell (one choice per table). The two tables are two parts of one 1-credit question, and a correct statement in each table is required for credit.",
       "teacher": {
         "checks": "Reading Graphs 1 and 2 together (glacial surface area falls while sea level rises) and choosing a mitigation that addresses the effect (seawalls against coastal flooding).",
-        "miss": "Both tables must be correct. An \"increased\" choice means Graph 1's falling lines were misread. For mitigation, dark covering absorbs more energy and speeds melting, warming oceans worsens the problem, and shading glaciers with trees does not protect coasts from rising water."
+        "miss": "Both tables must be correct. An \"increased\" choice means Graph 1's falling lines were misread. For mitigation, dark covering absorbs more energy and speeds melting, warming oceans worsens the problem, and shading glaciers with trees does not protect coasts from rising water.",
+        "tag": "Misread the graphs or picked a wrong mitigation"
       }
     }
   ]

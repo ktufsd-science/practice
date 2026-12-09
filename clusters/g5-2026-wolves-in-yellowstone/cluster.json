@@ -118,6 +118,11 @@
           "B": "Caring for pups is a group benefit that supports the argument. Most likely missed the word not in the question.",
           "C": "Hunting large prey together is a pack benefit that supports the argument. Most likely missed the word not in the question.",
           "D": "Defending territory as a group supports the argument. Most likely missed the word not in the question."
+        },
+        "tags": {
+          "B": "Missed the word not in the question",
+          "C": "Missed the word not in the question",
+          "D": "Missed the word not in the question"
         }
       }
     },
@@ -143,6 +148,11 @@
           "A": "The studies do not say the environment changes coat color. May have picked a true idea that the passage does not support.",
           "C": "The studies do not say coat color is passed from parents. May have been drawn in by the fact that wolves choose mates of the opposite color.",
           "D": "Coat color is an outside feature, and the studies do not mention internal structures. Likely picked familiar wording without checking the passage."
+        },
+        "tags": {
+          "A": "Chose an idea the passage does not support",
+          "C": "Thought coat color is inherited from parents",
+          "D": "Chose internal structures, not mentioned in studies"
         }
       }
     },
@@ -178,7 +188,44 @@
       "exemplar": "Food source: cottonwood/willow<br>Effect on food source: The cottonwood (or willow) would probably increase because more deer would be killed by the wolves, so the deer would not be eating the plants. <i>OR</i> There would be more willow (or cottonwoods) because less deer would be eating them due to more wolves eating more deer. <i>OR other valid response</i>",
       "teacher": {
         "checks": "Using the food web to name a food source of white-tailed deer and predict that it would increase if more wolves ate more deer.",
-        "miss": "Full credit needs cottonwood or willow, a statement that it would increase, and a reason (fewer deer eating it because wolves eat deer). Common gaps are saying it would just change, giving no reason, or naming elk or beavers as the food source."
+        "miss": "Full credit needs cottonwood or willow, a statement that it would increase, and a reason (fewer deer eating it because wolves eat deer). Common gaps are saying it would just change, giving no reason, or naming elk or beavers as the food source.",
+        "tag": "Said change or gave no reason",
+        "needs": "cottonwood or willow would increase because wolves eat deer, so fewer deer eat it",
+        "flag": {
+          "groups": [
+            [
+              "cottonwood",
+              "willow"
+            ],
+            [
+              "increas",
+              "more",
+              "grow",
+              "rise",
+              "higher",
+              "thrive",
+              "recover",
+              "flourish",
+              "bigger",
+              "greater",
+              "come back",
+              "comeback",
+              "return",
+              "populat",
+              "abundan",
+              "less deer",
+              "fewer deer",
+              "not be eaten",
+              "less eaten",
+              "survive",
+              "multipl",
+              "plenty",
+              "lots",
+              "regrow"
+            ]
+          ],
+          "say": "does not name cottonwood or willow increasing"
+        }
       }
     },
     {
@@ -203,6 +250,11 @@
           "A": "Picked a loose description of 2010 to 2017; both lines go up and down in those years. May not see that wolves rising as elk fall shows wolves eating elk.",
           "B": "Misread the graphs. Both populations dropped from 2005 to 2006 (wolves about 80 to 45, elk about 10,000 to 6000).",
           "D": "Read the peaks correctly, but listing the highest years does not show a relationship between the two populations."
+        },
+        "tags": {
+          "A": "Described both lines loosely, missed the link",
+          "B": "Misread both populations dropping",
+          "D": "Listed peak years, showed no relationship"
         }
       }
     }

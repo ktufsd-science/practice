@@ -115,6 +115,11 @@
           "A": "Water is right, but the model shows no air interaction. May have focused on the oil reaching the top of the water instead of where it comes from.",
           "B": "Rock is right, but the model shows no living things. May confuse oil coming from long ago living things with the biosphere shown in the model.",
           "D": "Neither system is the focus of the model, which shows rock and ocean water. May not know which sphere is which."
+        },
+        "tags": {
+          "A": "Added air interaction not in the model",
+          "B": "Confused rock with living things",
+          "D": "Mixed up which Earth spheres are shown"
         }
       }
     },
@@ -140,7 +145,35 @@
       "exemplar": "Offshore drilling can cause oil spills on the ocean surface, which pollutes the water.",
       "teacher": {
         "checks": "Describing a negative effect of offshore drilling on the environment, using the oil seep information and the map as context.",
-        "miss": "Full credit names a specific harm, such as oil spills polluting the water or harming fish, birds, or their habitats. Common gaps are vague answers (it affects habitats), answers about losing the oil, or restating what an oil seep is."
+        "miss": "Full credit names a specific harm, such as oil spills polluting the water or harming fish, birds, or their habitats. Common gaps are vague answers (it affects habitats), answers about losing the oil, or restating what an oil seep is.",
+        "tag": "Gave vague effect or lost-oil answer",
+        "needs": "a specific harm, such as oil spills polluting water or harming animals",
+        "flag": {
+          "groups": [
+            [
+              "spill",
+              "pollut",
+              "harm",
+              "habitat",
+              "kill",
+              "dead",
+              "die",
+              "damage",
+              "contamin",
+              "noise",
+              "hurt",
+              "toxic",
+              "destroy",
+              "poison",
+              "dirty",
+              "leak",
+              "disturb",
+              "disrupt",
+              "danger"
+            ]
+          ],
+          "say": "does not name a specific harm"
+        }
       }
     },
     {
@@ -161,7 +194,35 @@
       "exemplar": "Wind turbines produce electricity without burning fossil fuels, which pollute the environment.",
       "teacher": {
         "checks": "Explaining how wind energy protects the environment compared with burning fossil fuels.",
-        "miss": "Full credit names a specific benefit, such as no air pollution or no burning of fossil fuels. Common gaps are describing how turbines make electricity without saying how that helps the environment, or vague answers like it does not damage things."
+        "miss": "Full credit names a specific benefit, such as no air pollution or no burning of fossil fuels. Common gaps are describing how turbines make electricity without saying how that helps the environment, or vague answers like it does not damage things.",
+        "tag": "Described how turbines work, not environmental benefit",
+        "needs": "a specific benefit, such as no air pollution or no fossil fuels burned",
+        "flag": {
+          "groups": [
+            [
+              "pollut",
+              "fossil",
+              "burn",
+              "habitat",
+              "emission",
+              "gas",
+              "clean",
+              "greenhouse",
+              "warming",
+              "carbon",
+              "co2",
+              "smog",
+              "harm",
+              "damage",
+              "renewable",
+              "air",
+              "fuel",
+              "coal",
+              "oil"
+            ]
+          ],
+          "say": "does not name an environmental benefit"
+        }
       }
     },
     {
@@ -186,6 +247,11 @@
           "A": "May be thinking of solar panels, which use light. The model shows wind turning the blades, so the input is motion.",
           "B": "Did not use the model's first step, wind turns the blades. Heat is not part of the turbine model. Likely a guess.",
           "D": "May know turbines make noise, but sound is not what produces the electricity. The model shows moving wind turning the blades."
+        },
+        "tags": {
+          "A": "Thought of solar panels, not wind",
+          "B": "Added heat energy not in the model",
+          "D": "Confused noise with the energy source"
         }
       }
     }

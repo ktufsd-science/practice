@@ -92,6 +92,11 @@
           "A": "A few dots appear inside Asia and Australia, but most are along coastlines around the Pacific. May have focused on the scattered inland dots instead of the overall pattern.",
           "B": "A few small groups of dots are out in the ocean, but most are at the edges of the Pacific. May have focused on those groups instead of the overall pattern.",
           "D": "Overgeneralized. The Atlantic coast of North America, where New York is, has no earthquake dots, so not every ocean and continent edge has earthquakes."
+        },
+        "tags": {
+          "A": "Focused on scattered inland dots",
+          "B": "Focused on a few ocean groups of dots",
+          "D": "Overgeneralized to every coastline"
         }
       }
     },
@@ -113,7 +118,9 @@
       "exemplar": "Many earthquakes and volcanoes occur in the same places/locations.",
       "teacher": {
         "checks": "Describing the pattern on the Ring of Fire map: earthquakes and volcanoes mostly occur in the same places.",
-        "miss": "Full credit states that earthquakes and volcanoes occur in the same or similar places, such as along the Ring of Fire. Common gaps are describing only earthquakes or only volcanoes, or listing places without saying the two patterns match."
+        "miss": "Full credit states that earthquakes and volcanoes occur in the same or similar places, such as along the Ring of Fire. Common gaps are describing only earthquakes or only volcanoes, or listing places without saying the two patterns match.",
+        "tag": "Described only one pattern, not the match",
+        "needs": "earthquakes and volcanoes occur in the same or similar places"
       }
     },
     {
@@ -134,7 +141,25 @@
       "exemplar": "There is a greater chance of a destructive earthquake occurring in Oregon because it’s located near the Ring of Fire, where many destructive earthquakes have occurred.",
       "teacher": {
         "checks": "Using the Ring of Fire map and the passage (the 20 most destructive earthquakes occurred along the Ring of Fire) to compare earthquake chances in Oregon and New York.",
-        "miss": "Full credit says Oregon has a greater chance (or New York a lower one) with evidence: Oregon is near the Ring of Fire with many earthquake dots, and New York has none. Common gaps are a comparison with no evidence, or evidence with no clear comparison."
+        "miss": "Full credit says Oregon has a greater chance (or New York a lower one) with evidence: Oregon is near the Ring of Fire with many earthquake dots, and New York has none. Common gaps are a comparison with no evidence, or evidence with no clear comparison.",
+        "tag": "Compared with no map evidence",
+        "needs": "Oregon greater chance than New York, citing Ring of Fire or map dots",
+        "flag": {
+          "groups": [
+            [
+              "oregon",
+              "greater",
+              "higher",
+              "more",
+              "likely",
+              "fewer",
+              "less",
+              "lower",
+              "ring"
+            ]
+          ],
+          "say": "does not compare Oregon and New York"
+        }
       }
     },
     {
@@ -159,6 +184,11 @@
           "A": "The northwest is mostly the striped low chance area, with one small light gray spot. May have mixed up directions on the compass rose.",
           "C": "The southwest is striped, the lowest chance. May have read the key backwards or mixed up directions.",
           "D": "The southeast, around New York City, is light gray (low to medium chance), not the darkest shading. May have assumed a big city has more risk or misread the shades."
+        },
+        "tags": {
+          "A": "Mixed up compass directions on the map",
+          "C": "Read the key backwards",
+          "D": "Assumed a big city means more risk"
         }
       }
     },
@@ -184,6 +214,11 @@
           "B": "Solution 2 is strong, but Solution 3 conflicts with the passage, which says buildings on soft, shallow soil above bedrock shake faster. May not have checked each solution against the passage.",
           "C": "Solution 4 conflicts with the passage, which says shorter buildings on shallow soil shake faster. It also covers only new buildings, while the passage stresses the many existing buildings.",
           "D": "Solution 5 is reasonable, but Solution 3 conflicts with the passage, which says buildings on soft, shallow soil above bedrock shake faster, not less."
+        },
+        "tags": {
+          "B": "Chose a solution the passage contradicts",
+          "C": "Ignored existing buildings in the passage",
+          "D": "Chose a solution the passage contradicts"
         }
       }
     }

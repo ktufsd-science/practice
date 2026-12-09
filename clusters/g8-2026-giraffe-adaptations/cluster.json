@@ -124,6 +124,11 @@
           "B": "Extinction removes a whole species; it does not shift trait frequencies within a living one. May be linking giraffe ancestors to extinct species.",
           "C": "Confuses selective breeding (people choose which animals reproduce) with natural selection in a wild population. Nothing in the passage involves people breeding giraffes.",
           "D": "Fossil evidence shows that traits changed; it does not cause the change. Mixes up evidence for evolution with the mechanism."
+        },
+        "tags": {
+          "B": "Confused extinction with trait change",
+          "C": "Confused selective breeding with natural selection",
+          "D": "Mixed up evidence with mechanism"
         }
       }
     },
@@ -149,6 +154,11 @@
           "A": "Read the shared ancestor near 30 million years ago as the modern animals themselves. The modern groups branch off much later.",
           "B": "Did not notice that three lines stop short of 0 million years ago. Not every ancestor survived to the present.",
           "D": "Reversed the pattern. The lines keep splitting over time, so diversity increased overall rather than decreasing consistently."
+        },
+        "tags": {
+          "A": "Read shared ancestor as modern animals",
+          "B": "Missed lines that end early",
+          "D": "Reversed the pattern of diversity"
         }
       }
     },
@@ -185,7 +195,36 @@
       "exemplar": "Difference between <i>Decennatherium rex</i> and modern-day boar: The neck length of the boar is much shorter than the <i>Decennatherium rex</i>, so the boar is not related to the <i>Decennatherium rex</i>. Similarity between <i>Decennatherium rex</i> and modern-day giraffe: The neck length of the modern-day giraffe is similar to the <i>Decennatherium rex</i>.",
       "teacher": {
         "checks": "Comparing skeleton diagrams to name one structural difference between D. rex and the boar and one structural similarity between D. rex and the giraffe.",
-        "miss": "Full credit gives a skeletal difference from the boar (shorter neck, no horns) and a skeletal similarity with the giraffe (long neck, leg bones, horns). Common gaps are a similarity with the boar instead of the giraffe, function instead of bones, or a vague difference."
+        "miss": "Full credit gives a skeletal difference from the boar (shorter neck, no horns) and a skeletal similarity with the giraffe (long neck, leg bones, horns). Common gaps are a similarity with the boar instead of the giraffe, function instead of bones, or a vague difference.",
+        "tag": "Gave a boar similarity or a vague difference",
+        "needs": "a skeletal difference from the boar and a skeletal similarity to the giraffe",
+        "flag": {
+          "groups": [
+            [
+              "neck",
+              "leg",
+              "horn",
+              "bone",
+              "spine",
+              "toe",
+              "feet",
+              "foot",
+              "skull",
+              "skeleton",
+              "tall",
+              "long",
+              "short",
+              "hoof",
+              "body",
+              "head",
+              "limb",
+              "ossicone",
+              "height",
+              "structure"
+            ]
+          ],
+          "say": "does not name a skeletal feature"
+        }
       }
     },
     {
@@ -227,6 +266,11 @@
           "B": "Reversed the map key or the direction of time. The dark present range is much smaller than the light historic range, so numbers fell.",
           "C": "Assumed the population stayed the same. Did not compare the size of the historic and present ranges on the map.",
           "D": "Picked a rise and fall pattern the map cannot show. The map gives only two points in time, historic and present, and the range shrank."
+        },
+        "tags": {
+          "B": "Reversed the key or time direction",
+          "C": "Did not compare the range sizes",
+          "D": "Chose a pattern the map cannot show"
         }
       }
     },
@@ -253,7 +297,29 @@
       "adapted": "The scoring materials print the third No credit note as \"but does describe how restoring habitats protects giraffe population stability\", which contradicts the same note's conclusion that the response is insufficient for credit. \"[not]\" is inserted in brackets so the note reads as intended. No other wording was changed.",
       "teacher": {
         "checks": "Explaining that replanting Acacia trees restores the giraffes' food source, which keeps the population from declining (passage and conservation text).",
-        "miss": "Full credit links Acacia trees to giraffes as food or habitat and says this keeps the population from declining. Common gaps are restating the passage about replanting without saying why giraffes need the trees, or describing human activities without connecting them to the trees."
+        "miss": "Full credit links Acacia trees to giraffes as food or habitat and says this keeps the population from declining. Common gaps are restating the passage about replanting without saying why giraffes need the trees, or describing human activities without connecting them to the trees.",
+        "tag": "Restated passage, no link to giraffes",
+        "needs": "Acacia trees give giraffes food or habitat, so numbers do not decline",
+        "flag": {
+          "groups": [
+            [
+              "food",
+              "eat",
+              "leaves",
+              "leaf",
+              "feed",
+              "habitat",
+              "shelter",
+              "graz",
+              "browse",
+              "diet",
+              "nutri",
+              "home",
+              "live"
+            ]
+          ],
+          "say": "does not mention food or habitat"
+        }
       }
     }
   ]

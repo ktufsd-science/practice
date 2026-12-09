@@ -78,7 +78,40 @@
       "exemplar": "The sweet taste of the seed pods attracts animals to eat them and spread the seeds.",
       "teacher": {
         "checks": "Explaining how a plant structure (sweet seed pods) helps the honey locust reproduce by getting animals to eat the pods and spread the seeds.",
-        "miss": "Full credit needs both parts: the sweet taste attracts animals to eat the pods, and the animals then spread the seeds. Common gaps are naming only that animals like the taste, or only that seeds get spread, with no link between them."
+        "miss": "Full credit needs both parts: the sweet taste attracts animals to eat the pods, and the animals then spread the seeds. Common gaps are naming only that animals like the taste, or only that seeds get spread, with no link between them.",
+        "tag": "Gave taste or seed spread, not the link",
+        "needs": "sweet taste attracts animals that eat pods and spread seeds",
+        "flag": {
+          "groups": [
+            [
+              "sweet",
+              "tast",
+              "attract",
+              "sugar",
+              "delicious",
+              "eat",
+              "like"
+            ],
+            [
+              "spread",
+              "dispers",
+              "seed",
+              "poop",
+              "waste",
+              "drop",
+              "carry",
+              "eliminat",
+              "scatter",
+              "plant",
+              "travel",
+              "move",
+              "germinat",
+              "grow",
+              "reproduc"
+            ]
+          ],
+          "say": "does not link taste to seed spread"
+        }
       }
     },
     {
@@ -103,6 +136,11 @@
           "A": "Picked a way people use the tree, not a trait of the tree. May not know a trait is a feature of the organism itself.",
           "B": "Picked a trait all honey locusts share. A variation means the trait differs from tree to tree, like thorns versus no thorns.",
           "D": "Picked an ability the passage gives for honey locusts in general. It does not describe a difference between trees, so it is not a variation."
+        },
+        "tags": {
+          "A": "Picked a human use, not a tree trait",
+          "B": "Picked a trait all trees share",
+          "D": "Picked an ability, not a difference"
         }
       }
     },
@@ -129,6 +167,11 @@
           "A": "Gives thorns a job that leaves do. May not know which plant part makes food, and did not use the passage clue about deer eating bark.",
           "B": "Gives thorns a job that roots do. Did not connect thorns to the passage clue that deer eat the bark in winter.",
           "C": "The passage says nothing about moths or caterpillars, and a home for other animals would not help the tree survive. Likely a guess."
+        },
+        "tags": {
+          "A": "Gave thorns the job of leaves",
+          "B": "Gave thorns the job of roots",
+          "C": "Guessed, ignored passage clues"
         }
       }
     },
@@ -154,6 +197,11 @@
           "A": "Missed that the black locust blocks light from low plants, so grass and clover decrease. Got the rest right, so the misreading is at the first step.",
           "C": "Knows the grass decreases but did not follow the food chain. Less grass means less food for grasshoppers, and fewer grasshoppers means less food for owls.",
           "D": "Thinks adding a tree helps every part of the ecosystem. Did not use the passage clue that the trees block light from low-growing plants."
+        },
+        "tags": {
+          "A": "Missed that tree blocks light for grass",
+          "C": "Did not follow the food chain",
+          "D": "Thought a new tree helps everything"
         }
       }
     }

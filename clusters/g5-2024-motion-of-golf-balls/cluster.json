@@ -164,7 +164,17 @@
       "exemplar": "The speed of the ball increased from 4.43 to 6.26 m/s, and when an object is moving faster, it has more energy.",
       "teacher": {
         "checks": "Using Data Table 1 to show that a faster moving ball has more energy (faster balls at impact also bounced higher).",
-        "miss": "Full credit links greater speed to greater energy and uses the table, such as speed rising from 4.43 to 6.26 m/s or faster balls bouncing higher. Common gaps are restating numbers without mentioning energy, or talking about drop height without connecting speed to energy."
+        "miss": "Full credit links greater speed to greater energy and uses the table, such as speed rising from 4.43 to 6.26 m/s or faster balls bouncing higher. Common gaps are restating numbers without mentioning energy, or talking about drop height without connecting speed to energy.",
+        "tag": "Restated numbers without linking speed to energy",
+        "needs": "faster speed means more energy, using Data Table 1 numbers or bounce height",
+        "flag": {
+          "groups": [
+            [
+              "energ"
+            ]
+          ],
+          "say": "does not mention energy"
+        }
       }
     },
     {
@@ -189,6 +199,11 @@
           "A": "Thinks balanced forces can change speed. Balanced forces leave motion unchanged; a change in speed is the sign of unbalanced forces. Also mixes up bounce height with falling speed.",
           "C": "When the ball hits the floor it stops and changes direction, so the forces are unbalanced. May think a stop or a turnaround means the forces balance.",
           "D": "Knows unbalanced forces change motion but reversed the change. The table shows balls dropped from higher are faster at the floor, so the ball speeds up as it falls."
+        },
+        "tags": {
+          "A": "Thought balanced forces change speed",
+          "C": "Thought a stop means balanced forces",
+          "D": "Reversed the speed change while falling"
         }
       }
     },
@@ -214,6 +229,11 @@
           "A": "Reversed the conversion and the evidence. The ball slows down when it hits the floor; it does not get faster, and heat is not what makes it move.",
           "B": "Right evidence, but the conversion is backwards. The noise comes from the moving ball, so motion energy changed into sound, not sound into motion.",
           "C": "Motion into heat is a real conversion, but the evidence is wrong. A ball that gains heat energy would warm up, not cool down. May have read the evidence column carelessly."
+        },
+        "tags": {
+          "A": "Reversed the conversion and the evidence",
+          "B": "Right evidence, conversion backwards",
+          "C": "Right conversion, evidence mismatched"
         }
       }
     },
@@ -247,7 +267,22 @@
       "exemplar": "Solution Number: 2. Explanation: Increasing the height of the ramp will solve the problem because the ball will gain more speed/have more energy to travel around the loop and get to the end of the track.",
       "teacher": {
         "checks": "Comparing two design solutions and using energy reasoning to pick raising the ramp (Solution 2), which gives the ball more speed and energy for the loop.",
-        "miss": "Full credit names Solution 2 and explains that starting higher makes the ball go faster or have more energy for the loop. Common gaps are choosing Solution 1 (a longer track adds no speed) or naming Solution 2 with no speed or energy reason."
+        "miss": "Full credit names Solution 2 and explains that starting higher makes the ball go faster or have more energy for the loop. Common gaps are choosing Solution 1 (a longer track adds no speed) or naming Solution 2 with no speed or energy reason.",
+        "tag": "Picked longer track or gave no speed reason",
+        "needs": "Solution 2, with higher start giving more speed or energy",
+        "flag": {
+          "groups": [
+            [
+              "speed",
+              "fast",
+              "energ",
+              "veloc",
+              "moment",
+              "gain"
+            ]
+          ],
+          "say": "does not link height to speed or energy"
+        }
       }
     },
     {
@@ -273,6 +308,11 @@
           "A": "Thinks no energy moves between objects in a collision and that the balls stop together. Missed that Ball 2 starting to move shows it received energy.",
           "B": "The motion column has Ball 2 starting to move, which cannot happen without energy from Ball 1, so the two columns contradict each other. The student did not connect a change in motion with energy transfer.",
           "D": "Knows energy is transferred but thinks Ball 1 keeps its original speed. If Ball 1 gives some of its energy to Ball 2, Ball 1 must slow down."
+        },
+        "tags": {
+          "A": "Thought no energy moves in a collision",
+          "B": "Motion and energy columns contradict",
+          "D": "Kept Ball 1 speed after giving energy away"
         }
       }
     }

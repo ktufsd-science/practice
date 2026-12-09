@@ -91,7 +91,31 @@
       "exemplar": "Position number: 2. Description: It is harmful because a person would not have enough normal red blood cells to carry oxygen throughout their body.",
       "teacher": {
         "checks": "Locating the mutation in Model 1 (position 2, where the shape differs) and describing its effect on the person as harmful.",
-        "miss": "Full credit names position 2 and says the effect is harmful because there are not enough normal red blood cells to carry oxygen. Common gaps are naming position 1 or 3, calling it neutral, or saying harmful with no reason tied to oxygen."
+        "miss": "Full credit names position 2 and says the effect is harmful because there are not enough normal red blood cells to carry oxygen. Common gaps are naming position 1 or 3, calling it neutral, or saying harmful with no reason tied to oxygen.",
+        "tag": "Wrong position or harm without oxygen reason",
+        "needs": "position 2, harmful because too few normal red blood cells carry oxygen",
+        "flag": {
+          "groups": [
+            [
+              "2",
+              "two",
+              "second"
+            ],
+            [
+              "harm",
+              "oxygen",
+              "o2",
+              "o₂",
+              "bad",
+              "negative",
+              "danger",
+              "damag",
+              "disease",
+              "sick"
+            ]
+          ],
+          "say": "does not give position 2 or harm"
+        }
       }
     },
     {
@@ -111,7 +135,27 @@
       "exemplar": "The mutation causes the hemoglobin molecule to become chained together instead of separated molecules. This causes the shape of the red blood cells to become sickle shaped.",
       "teacher": {
         "checks": "Using Model 1 to trace the mutation from molecule to cell: hemoglobin molecules join into chains instead of staying separate, which makes the red blood cell sickle shaped.",
-        "miss": "Full credit describes both levels: hemoglobin molecules become linked or chained together, and this bends the red blood cell into a sickle shape. Common gaps are describing only the cell shape, or saying the hemoglobin is \"abnormal\" without saying how it changed."
+        "miss": "Full credit describes both levels: hemoglobin molecules become linked or chained together, and this bends the red blood cell into a sickle shape. Common gaps are describing only the cell shape, or saying the hemoglobin is \"abnormal\" without saying how it changed.",
+        "tag": "Described only cell shape, not hemoglobin",
+        "needs": "hemoglobin chained together, bending red blood cells into sickle shape",
+        "flag": {
+          "groups": [
+            [
+              "sickle",
+              "bend",
+              "crescent",
+              "curv",
+              "c shape",
+              "banana",
+              "moon",
+              "deform",
+              "rigid",
+              "stiff",
+              "hook"
+            ]
+          ],
+          "say": "does not mention sickle shape or bending"
+        }
       }
     },
     {
@@ -136,6 +180,11 @@
           "A": "Treats one sickle cell allele as enough to cause the disease. Model 2 labels both Hh offspring as having normal hemoglobin; only hh has sickle cell anemia.",
           "C": "Thinks it matters which parent passed on the allele. Model 2 shows Hh carriers have normal hemoglobin no matter which parent the h came from.",
           "D": "Overreaches from \"carrier\" to an advantage. Nothing in Model 2 or the passage says a carrier transports more oxygen than an HH person."
+        },
+        "tags": {
+          "A": "Thought one allele causes the disease",
+          "C": "Thought the parent source matters",
+          "D": "Overreached from carrier to advantage"
         }
       }
     },
@@ -232,7 +281,9 @@
       "adapted": "On paper, students write the outcomes in the boxes. On screen, they place the outcomes in the boxes by dragging. The stem text is kept verbatim.",
       "teacher": {
         "checks": "Completing a Punnett square for an Hh mother and HH father, then using it to explain that no offspring (like neither parent) would have sickle cell anemia.",
-        "miss": "Full credit places HH and Hh in each row and explains that no offspring is hh, so, like the parents, none have the disease. Common slips are placing hh even though the father has no h, or treating Hh carriers as having the disease."
+        "miss": "Full credit places HH and Hh in each row and explains that no offspring is hh, so, like the parents, none have the disease. Common slips are placing hh even though the father has no h, or treating Hh carriers as having the disease.",
+        "tag": "Placed hh or treated carriers as diseased",
+        "needs": "HH and Hh in each row; no offspring is hh so none have the disease"
       }
     },
     {
@@ -257,6 +308,11 @@
           "B": "Confuses edited body cells with cells that develop into a new person. The diagram shows edited cells going back into the same patient to make normal blood cells.",
           "C": "Thinks the gene is only removed, not corrected. The diagram says CRISPR corrects the mutation, so the cells still make hemoglobin, now normal.",
           "D": "Overgeneralizes to all body cells and to offspring. The diagram shows only specific cells removed and edited, not sex cells, so the change is not inherited."
+        },
+        "tags": {
+          "B": "Confused edited body cells with reproductive cells",
+          "C": "Thought gene is removed, not corrected",
+          "D": "Thought change affects all cells and offspring"
         }
       }
     }

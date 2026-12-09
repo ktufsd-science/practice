@@ -90,6 +90,11 @@
           "B": "Reversed the relationship. The model's arrows point opposite ways: frequency increases to the left while wavelength increases to the right.",
           "C": "Also reversed; lower frequency waves (toward radio waves) have longer wavelengths. Likely misread which way each arrow points.",
           "D": "Missed the two arrows under the spectrum, which show frequency and wavelength changing in opposite directions."
+        },
+        "tags": {
+          "B": "Reversed the frequency and wavelength arrows",
+          "C": "Reversed the frequency and wavelength arrows",
+          "D": "Missed the opposite arrows under the spectrum"
         }
       }
     },
@@ -115,6 +120,11 @@
           "A": "Thinks sound can cross space. Sound is a vibration passed through matter, so it cannot travel through empty space.",
           "C": "Swapped the two waves. Sound is the one that needs matter; light is the one that crosses space.",
           "D": "Reversed both. Light also travels through matter (air, water, glass), and sound cannot travel through space."
+        },
+        "tags": {
+          "A": "Thought sound can cross empty space",
+          "C": "Swapped which wave needs matter",
+          "D": "Reversed both light and sound needs"
         }
       }
     },
@@ -140,6 +150,11 @@
           "A": "Misread the model. The ray stops at the surface of block A; nothing continues through it.",
           "B": "Sees that block A absorbs the light but does not know that a material that absorbs light is opaque, not transparent.",
           "D": "Knows block B is transparent but gives the wrong reason. The ray passes through B, which is transmission, not absorption."
+        },
+        "tags": {
+          "A": "Misread where the ray stops",
+          "B": "Called a light absorber transparent",
+          "D": "Right material, wrong reason"
         }
       }
     },
@@ -245,7 +260,8 @@
       "exemplar": "An arrow pointing up and to the right in the upper right box.",
       "teacher": {
         "checks": "Modeling reflection: the reflected ray leaves point X up and to the right, at about the same angle as the incoming ray.",
-        "miss": "Credit needs one up and right arrow in the upper right box. Common slips are a down and right arrow below the surface (ray continues into the metal as if transmitted), an up and left arrow (ray bounces straight back), or a straight up arrow."
+        "miss": "Credit needs one up and right arrow in the upper right box. Common slips are a down and right arrow below the surface (ray continues into the metal as if transmitted), an up and left arrow (ray bounces straight back), or a straight up arrow.",
+        "tag": "Drew the ray continuing or bouncing back"
       }
     },
     {
@@ -264,7 +280,21 @@
       "exemplar": "The sound becomes louder.<br><i>OR</i><br>The energy of the sound will increase.",
       "teacher": {
         "checks": "Relating wave amplitude to sound: larger amplitude means a louder sound that carries more energy.",
-        "miss": "Full credit: the sound gets louder or carries more energy. Common gaps are confusing amplitude with frequency (saying the pitch gets higher) or saying only that the waves get bigger without saying what happens to the sound."
+        "miss": "Full credit: the sound gets louder or carries more energy. Common gaps are confusing amplitude with frequency (saying the pitch gets higher) or saying only that the waves get bigger without saying what happens to the sound.",
+        "tag": "Confused amplitude with frequency or pitch",
+        "needs": "the sound gets louder or has more energy",
+        "flag": {
+          "groups": [
+            [
+              "loud",
+              "energ",
+              "volume",
+              "decibel",
+              "noisier"
+            ]
+          ],
+          "say": "does not say louder or more energy"
+        }
       }
     }
   ]
