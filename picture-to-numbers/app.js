@@ -88,14 +88,14 @@ function vtWords(a, b) {
 // A numeric problem: {scene, pre?, q, round?, unit, ans, dp, why[], wrongIf?, hint}
 // A choice problem:  {scene, q, mc:[{k, html, words}], why[], miss{k: text}, signKeys[], hint}
 var SPEEDS = [0.5, 0.8, 1.2, 1.5, 2.0, 2.4, 3.0, 3.5, 4.0, 4.5, 5.0, 6.0];
-var SIGN_HINT = 'Before any math: which way is the + key pointing? Which arrows point against it?';
+var SIGN_HINT = 'Before any math: right and up are positive, and left and down are negative. Which arrows point left or down?';
 var gen = {
   signs: function () {
     var t = R(0, 2), plus, s1, v, ans, dir;
     if (t === 0) {
       v = pick(SPEEDS);
       if (Math.random() < 0.4) { // a ball moving straight up or down; the words do not say which way
-        var down = Math.random() < 0.5; plus = pick(['up', 'down']);
+        var down = Math.random() < 0.5; plus = 'up'; // Andy Wann: up is always positive
         ans = (down ? -1 : 1) * (plus === 'up' ? 1 : -1) * v;
         var vd = down ? 'down' : 'up';
         return { scene: svg(640, 230, '<circle cx="300" cy="115" r="22" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' + (down ? arrow(340, 80, 340, 170) : arrow(340, 170, 340, 80)) + txt(395, 130, v.toFixed(1) + ' m/s') + plusKey(560, 120, plus),
@@ -103,37 +103,37 @@ var gen = {
           q: 'A ball is thrown straight up or straight down. The arrow shows its velocity. Write its velocity as a signed value.', unit: 'm/s', ans: ans, dp: 1, hint: SIGN_HINT,
           why: ['The + direction is <b>' + plus + '</b>.', 'The arrow points <b>' + vd + '</b>, which is ' + (vd === plus ? 'with' : 'against') + ' the + direction.', 'So v = <b>' + f(ans, 1) + ' m/s</b>.'] };
       }
-      dir = pick([1, -1]); plus = pick(['right', 'left']);
+      dir = pick([1, -1]); plus = 'right'; // right is always positive
       ans = dir * (plus === 'right' ? 1 : -1) * v;
       return { scene: svg(640, 200, ground(40, 600, 160) + cart(260, 160, 110, 55, '') + varrow(260, 370, 95, dir, v.toFixed(1) + ' m/s') + plusKey(570, 70, plus),
           'A cart with a velocity arrow pointing ' + dirWord(dir) + ', labeled ' + v.toFixed(1) + ' meters per second. The plus direction key points ' + plus + '.'),
         q: 'Write the velocity of the cart as a signed value.', unit: 'm/s', ans: ans, dp: 1, hint: SIGN_HINT,
         why: ['The + direction is <b>' + plus + '</b>.', 'The cart\'s arrow points <b>' + dirWord(dir) + '</b>: ' + (dirWord(dir) === plus ? 'with' : 'against') + ' the + direction.', 'So v = <b>' + f(ans, 1) + ' m/s</b>.'] };
     }
-    if (t === 1) { // total momentum of two carts
-      var m1, m2, v1, v2, d2, sv1, sv2;
+    if (t === 1) { // total momentum of two carts; either cart can move either way
+      var m1, m2, v1, v2, d1, d2, sv1, sv2;
+      plus = 'right';
       do {
-        plus = pick(['right', 'left']); s1 = plus === 'right' ? 1 : -1;
         m1 = pick([1.0, 1.5, 2.0, 2.5, 3.0]); m2 = pick([0.5, 1.0, 1.5, 2.0]);
-        v1 = pick(SPEEDS.slice(0, 8)); v2 = pick(SPEEDS.slice(0, 8)); d2 = pick([-1, 1]);
-        sv1 = s1 * v1; sv2 = d2 * s1 * v2; ans = m1 * sv1 + m2 * sv2;
+        v1 = pick(SPEEDS.slice(0, 8)); v2 = pick(SPEEDS.slice(0, 8)); d1 = pick([-1, 1]); d2 = pick([-1, 1]);
+        sv1 = d1 * v1; sv2 = d2 * v2; ans = m1 * sv1 + m2 * sv2;
       } while (Math.abs(ans) < 0.2); // never a total so close to zero that the sign is a guess
-      return { scene: svg(680, 210, ground(20, 660, 170) + cart(80, 170, 110, 55, '1') + txt(135, 82, m1.toFixed(1) + ' kg') + varrow(80, 190, 125, 1, v1.toFixed(1) + ' m/s', 25 + v1 * 16) + cart(400, 170, 90, 48, '2') + txt(445, 90, m2.toFixed(1) + ' kg') + varrow(400, 490, 125, d2, v2.toFixed(1) + ' m/s', 25 + v2 * 16) + plusKey(615, 70, plus),
-          'Cart 1, ' + m1.toFixed(1) + ' kilograms, with a velocity arrow pointing right, labeled ' + v1.toFixed(1) + ' meters per second. Cart 2, ' + m2.toFixed(1) + ' kilograms, with a velocity arrow pointing ' + dirWord(d2) + ', labeled ' + v2.toFixed(1) + ' meters per second. The plus direction key points ' + plus + '.'),
+      return { scene: svg(680, 210, ground(20, 660, 170) + cart(130, 170, 110, 55, '1') + txt(185, 82, m1.toFixed(1) + ' kg') + varrow(130, 240, 125, d1, v1.toFixed(1) + ' m/s', 25 + v1 * 16) + cart(440, 170, 90, 48, '2') + txt(485, 90, m2.toFixed(1) + ' kg') + varrow(440, 530, 125, d2, v2.toFixed(1) + ' m/s', 25 + v2 * 16) + plusKey(615, 60, plus),
+          'Cart 1, ' + m1.toFixed(1) + ' kilograms, with a velocity arrow pointing ' + dirWord(d1) + ', labeled ' + v1.toFixed(1) + ' meters per second. Cart 2, ' + m2.toFixed(1) + ' kilograms, with a velocity arrow pointing ' + dirWord(d2) + ', labeled ' + v2.toFixed(1) + ' meters per second. The plus direction key points right.'),
         q: 'Calculate the total momentum of the two-cart system.', unit: 'kg·m/s', ans: ans, dp: 2, hint: SIGN_HINT + ' Then use p = mv for each cart and add.',
-        why: ['+ is <b>' + plus + '</b>. Cart 1 moves right, so v₁ = ' + f(sv1, 1) + ' m/s.', 'Cart 2 moves ' + dirWord(d2) + ', so v₂ = ' + f(sv2, 1) + ' m/s.', 'p = (' + m1.toFixed(1) + ')(' + f(sv1, 1) + ') + (' + m2.toFixed(1) + ')(' + f(sv2, 1) + ') = <b>' + f(ans) + ' kg·m/s</b>.'],
-        wrongIf: [{ v: m1 * v1 + m2 * v2, msg: 'That total treats every arrow as positive. Check each arrow against the + key.', sign: true }, { v: -(m1 * v1 + m2 * v2), msg: 'That total gives both carts the same sign. Check each arrow against the + key.', sign: true }] };
+        why: ['Right is positive. Cart 1 moves ' + dirWord(d1) + ', so v₁ = ' + f(sv1, 1) + ' m/s.', 'Cart 2 moves ' + dirWord(d2) + ', so v₂ = ' + f(sv2, 1) + ' m/s.', 'p = (' + m1.toFixed(1) + ')(' + f(sv1, 1) + ') + (' + m2.toFixed(1) + ')(' + f(sv2, 1) + ') = <b>' + f(ans) + ' kg·m/s</b>.'],
+        wrongIf: [{ v: m1 * v1 + m2 * v2, msg: 'That total treats every arrow as positive. Right is positive and left is negative. Check each arrow.', sign: true }, { v: -(m1 * v1 + m2 * v2), msg: 'That total treats every arrow as negative. Right is positive and left is negative. Check each arrow.', sign: true }] };
     }
-    // two horizontal forces on a box
-    var F1, F2;
-    do { plus = pick(['right', 'left']); s1 = plus === 'right' ? 1 : -1; F1 = R(4, 12) * 5; F2 = R(1, 7) * 4; } while (F1 === F2);
-    ans = s1 * (F1 - F2);
-    var l1 = Math.min(150, F1 * 2.2), l2 = Math.min(130, F2 * 2.2);
-    return { scene: svg(640, 200, ground(80, 460, 150) + '<rect x="230" y="80" width="90" height="70" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' + arrow(320, 115, 320 + l1, 115) + txt(320 + l1 / 2, 103, F1 + ' N') + arrow(230, 115, 230 - l2, 115) + txt(230 - l2 / 2, 103, F2 + ' N') + plusKey(570, 70, plus),
-        'A box with a ' + F1 + ' newton force arrow pointing right and a ' + F2 + ' newton force arrow pointing left. The plus direction key points ' + plus + '.'),
+    // two horizontal forces on a box; the bigger force is on either side
+    var big = R(5, 12) * 5, small = R(1, 6) * 4, Fr, Fl;
+    if (Math.random() < 0.5) { Fr = big; Fl = small; } else { Fr = small; Fl = big; }
+    plus = 'right'; ans = Fr - Fl;
+    var l1 = Math.min(150, Fr * 2.2), l2 = Math.min(130, Fl * 2.2);
+    return { scene: svg(640, 200, ground(80, 460, 150) + '<rect x="230" y="80" width="90" height="70" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' + arrow(320, 115, 320 + l1, 115) + txt(320 + l1 / 2, 103, Fr + ' N') + arrow(230, 115, 230 - l2, 115) + txt(230 - l2 / 2, 103, Fl + ' N') + plusKey(570, 70, plus),
+        'A box with a ' + Fr + ' newton force arrow pointing right and a ' + Fl + ' newton force arrow pointing left. The plus direction key points right.'),
       q: 'Two horizontal forces act on the box. Write the net horizontal force as a signed value.', unit: 'N', ans: ans, dp: 0, hint: SIGN_HINT + ' Then add the signed forces.',
-      why: ['+ is <b>' + plus + '</b>. The ' + F1 + ' N force points right: ' + (s1 > 0 ? '+' : '−') + F1 + ' N. The ' + F2 + ' N force points left: ' + (s1 > 0 ? '−' : '+') + F2 + ' N.', 'F<sub>net</sub> = <b>' + f(ans, 0) + ' N</b>.'],
-      wrongIf: [{ v: F1 + F2, msg: 'You added the two sizes. Opposite arrows get opposite signs.', sign: true }, { v: -(F1 + F2), msg: 'You added the two sizes. Opposite arrows get opposite signs.', sign: true }] };
+      why: ['Right is positive. The ' + Fr + ' N force points right: +' + Fr + ' N. The ' + Fl + ' N force points left: −' + Fl + ' N.', 'F<sub>net</sub> = <b>' + f(ans, 0) + ' N</b>.'],
+      wrongIf: [{ v: Fr + Fl, msg: 'You added the two sizes. Opposite arrows get opposite signs.', sign: true }, { v: -(Fr + Fl), msg: 'You added the two sizes. Opposite arrows get opposite signs.', sign: true }] };
   },
 
   tables: function () {
@@ -142,23 +142,29 @@ var gen = {
     var rows = ['P', 'Q', 'R', 'S'].map(function (n, i) { return [n, masses[i]]; });
     var M = {}; rows.forEach(function (r) { M[r[0]] = r[1]; });
     var a = names[0], b = names[1]; // a on the left, b on the right
+    // The math is done with glider a moving forward (+1). flip = -1 mirrors the picture so glider a starts on the
+    // right and moves left; right stays positive, so every signed value is flip times the forward value.
+    var flip = pick([1, -1]);
     var va, vb, db, pa, pb, P0;
     do { va = pick([0.40, 0.60, 0.80, 1.0, 1.2]); vb = pick([0.20, 0.30, 0.40, 0.50, 0.60]); db = pick([-1, 1]); pa = M[a] * va; pb = M[b] * db * vb; P0 = pa + pb; }
     while (Math.abs(P0) < 0.05 || (db > 0 && va < vb + 0.15)); // the gliders must be closing on each other
     var tbl = '<table class="data"><caption>Table 1: Glider masses</caption><tr><th scope="col">Glider</th><th scope="col">Mass (kg)</th></tr>' + rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1].toFixed(2) + '</td></tr>'; }).join('') + '</table>';
     var GL = function (v) { return 22 + Math.abs(v) * 60; }; // glider arrow length, to scale
+    var X = function (x) { return flip > 0 ? x : 640 - x - 80; }; // glider position, mirrored when flip is -1
     var track = function (y) { return '<rect x="30" y="' + y + '" width="580" height="12" fill="none" stroke="' + INK + '" stroke-width="1.5"/>'; };
     var glider = function (x, y, lab) { return '<rect x="' + x + '" y="' + (y - 40) + '" width="80" height="40" fill="#fff" stroke="' + INK + '" stroke-width="2"/>' + txt(x + 40, y - 14, lab, 'font-weight="700" font-size="17"'); };
-    var before = txt(320, 20, 'Before', 'font-weight="700"') + track(110) + glider(60, 110, a) + varrow(60, 140, 70, 1, va.toFixed(2) + ' m/s', GL(va)) + glider(380, 110, b) + varrow(380, 460, 70, db, vb.toFixed(2) + ' m/s', GL(vb));
-    var beforeWords = 'Before the collision, glider ' + a + ' moves right at ' + va.toFixed(2) + ' meters per second and glider ' + b + ' moves ' + dirWord(db) + ' at ' + vb.toFixed(2) + ' meters per second.';
+    var key = flip > 0 ? plusKey(585, 52, 'right') : plusKey(55, 52, 'right');
+    var A0 = flip * va, B0 = flip * db * vb, Pa = flip * pa, Pb = flip * pb, Ptot = flip * P0; // signed, right positive
+    var before = txt(320, 20, 'Before', 'font-weight="700"') + track(110) + glider(X(60), 110, a) + varrow(X(60), X(60) + 80, 70, Math.sign(A0), va.toFixed(2) + ' m/s', GL(va)) + glider(X(380), 110, b) + varrow(X(380), X(380) + 80, 70, Math.sign(B0), vb.toFixed(2) + ' m/s', GL(vb));
+    var beforeWords = 'Before the collision, glider ' + a + ' moves ' + dirWord(A0) + ' at ' + va.toFixed(2) + ' meters per second and glider ' + b + ' moves ' + dirWord(B0) + ' at ' + vb.toFixed(2) + ' meters per second.';
     var mixups = [];
-    rows.forEach(function (r) { rows.forEach(function (s) { if (r[0] !== s[0] && !(r[0] === a && s[0] === b)) mixups.push(r[1] * va + s[1] * db * vb); }); });
+    rows.forEach(function (r) { rows.forEach(function (s) { if (r[0] !== s[0] && !(r[0] === a && s[0] === b)) mixups.push(r[1] * A0 + s[1] * B0); }); });
     if (Math.random() < 0.5) {
-      return { scene: svg(640, 140, before + plusKey(585, 52, 'right'), beforeWords + ' The plus direction key points right.'), pre: tbl,
-        q: 'Using Table 1 and the diagram, calculate the total momentum of gliders ' + a + ' and ' + b + ' before the collision.', round: 'Round to the nearest 0.001 kg·m/s.', unit: 'kg·m/s', ans: P0, dp: 3,
-        hint: 'Find glider ' + a + ' and glider ' + b + ' in Table 1. Then sign each velocity with the + key, and add p = mv for each.',
-        why: ['Find each glider in Table 1. ' + a + ' → ' + M[a].toFixed(2) + ' kg, ' + sg(va) + ' m/s, p = ' + f(pa, 3) + '.', b + ' → ' + M[b].toFixed(2) + ' kg, ' + sg(db * vb) + ' m/s, p = ' + f(pb, 3) + '.', 'Total = <b>' + f(P0, 3) + ' kg·m/s</b>. The other two rows in the table are not in the picture.'],
-        wrongIf: [{ v: M[a] * va + M[b] * vb, msg: 'That total treats both arrows as positive. Check the arrow on each glider.', sign: true }].concat(mixups.map(function (x) { return { v: x, msg: 'Check which rows you used. Match each letter in the picture to its own row in Table 1.' }; })) };
+      return { scene: svg(640, 140, before + key, beforeWords + ' The plus direction key points right.'), pre: tbl,
+        q: 'Using Table 1 and the diagram, calculate the total momentum of gliders ' + a + ' and ' + b + ' before the collision.', round: 'Round to the nearest 0.001 kg·m/s.', unit: 'kg·m/s', ans: Ptot, dp: 3,
+        hint: 'Find glider ' + a + ' and glider ' + b + ' in Table 1. Then sign each velocity (right is positive, left is negative) and add p = mv for each.',
+        why: ['Find each glider in Table 1. ' + a + ' → ' + M[a].toFixed(2) + ' kg, ' + sg(A0) + ' m/s, p = ' + f(Pa, 3) + '.', b + ' → ' + M[b].toFixed(2) + ' kg, ' + sg(B0) + ' m/s, p = ' + f(Pb, 3) + '.', 'Total = <b>' + f(Ptot, 3) + ' kg·m/s</b>. The other two rows in the table are not in the picture.'],
+        wrongIf: [{ v: M[a] * va + M[b] * vb, msg: 'That total treats both arrows as positive. Right is positive and left is negative.', sign: true }, { v: -(M[a] * va + M[b] * vb), msg: 'That total treats both arrows as negative. Right is positive and left is negative.', sign: true }].concat(mixups.map(function (x) { return { v: x, msg: 'Check which rows you used. Match each letter in the picture to its own row in Table 1.' }; })) };
     }
     var vaf, vbf, tries = 0;
     var ke = function (m, v) { return 0.5 * m * v * v; }, K0 = ke(M[a], va) + ke(M[b], vb);
@@ -166,29 +172,33 @@ var gen = {
     var bad = function () { return vbf < vaf + 0.05 || Math.abs(vbf) < 0.05 || ke(M[a], vaf) + ke(M[b], vbf) > K0; };
     do { vaf = pick([-0.40, -0.30, -0.20, -0.10, 0.10, 0.20]); vbf = (P0 - M[a] * vaf) / M[b]; } while (bad() && ++tries < 60);
     if (bad()) return gen.tables();
-    var after = txt(320, 170, 'After', 'font-weight="700"') + track(260) + glider(160, 260, a) + varrow(160, 240, 220, Math.sign(vaf), Math.abs(vaf).toFixed(2) + ' m/s', GL(vaf)) + glider(380, 260, b) + txt(540, 225, 'v<tspan font-size="11" dy="4">' + b + '</tspan><tspan dy="-4"> = ?</tspan>');
-    return { scene: svg(640, 290, before + after + plusKey(585, 52, 'right'), beforeWords + ' After the collision, glider ' + a + ' moves ' + dirWord(vaf) + ' at ' + Math.abs(vaf).toFixed(2) + ' meters per second, and the velocity of glider ' + b + ' is unknown. The plus direction key points right.'), pre: tbl,
-      q: 'The track has no friction, so the momentum of the two gliders is conserved. Calculate the velocity of glider ' + b + ' after the collision, as a signed value.', round: 'Round to the nearest 0.01 m/s.', unit: 'm/s', ans: vbf, dp: 2,
+    var Af = flip * vaf, Bf = flip * vbf; // signed, right positive
+    var after = txt(320, 170, 'After', 'font-weight="700"') + track(260) + glider(X(160), 260, a) + varrow(X(160), X(160) + 80, 220, Math.sign(Af), Math.abs(vaf).toFixed(2) + ' m/s', GL(vaf)) + glider(X(380), 260, b) + txt(flip > 0 ? 540 : 100, 225, 'v<tspan font-size="11" dy="4">' + b + '</tspan><tspan dy="-4"> = ?</tspan>');
+    return { scene: svg(640, 290, before + after + key, beforeWords + ' After the collision, glider ' + a + ' moves ' + dirWord(Af) + ' at ' + Math.abs(vaf).toFixed(2) + ' meters per second, and the velocity of glider ' + b + ' is unknown. The plus direction key points right.'), pre: tbl,
+      q: 'The track has no friction, so the momentum of the two gliders is conserved. Calculate the velocity of glider ' + b + ' after the collision, as a signed value.', round: 'Round to the nearest 0.01 m/s.', unit: 'm/s', ans: Bf, dp: 2,
       hint: 'Total momentum before = total momentum after. Find each glider\'s mass in Table 1 and sign every velocity first.',
-      why: ['p before = (' + M[a].toFixed(2) + ')(' + sg(va) + ') + (' + M[b].toFixed(2) + ')(' + sg(db * vb) + ') = ' + f(P0, 3) + ' kg·m/s.', 'After: ' + f(P0, 3) + ' = (' + M[a].toFixed(2) + ')(' + sg(vaf) + ') + (' + M[b].toFixed(2) + ')v.', 'v = <b>' + f(vbf, 2) + ' m/s</b> (' + (vbf >= 0 ? 'right' : 'left') + ').'],
-      wrongIf: [{ v: (P0 + M[a] * vaf) / M[b], msg: 'Check the sign of glider ' + a + '\'s velocity after the collision. Its arrow points ' + dirWord(vaf) + '.', sign: true }] };
+      why: ['p before = (' + M[a].toFixed(2) + ')(' + sg(A0) + ') + (' + M[b].toFixed(2) + ')(' + sg(B0) + ') = ' + f(Ptot, 3) + ' kg·m/s.', 'After: ' + f(Ptot, 3) + ' = (' + M[a].toFixed(2) + ')(' + sg(Af) + ') + (' + M[b].toFixed(2) + ')v.', 'v = <b>' + f(Bf, 2) + ' m/s</b> (' + dirWord(Bf) + ').'],
+      wrongIf: [{ v: flip * (P0 + M[a] * vaf) / M[b], msg: 'Check the sign of glider ' + a + '\'s velocity after the collision. Its arrow points ' + dirWord(Af) + '.', sign: true }] };
   },
 
   graphs: function () {
-    var plus = pick(['right', 'left']), s1 = plus === 'right' ? 1 : -1;
+    var plus = 'right', s1 = 1; // right is always positive (Andy Wann, 2026-12-10)
     if (Math.random() < 0.5) { // a collision and its force pair
       var AB = shuffle(['Cart A', 'Cart B', 'Cart C', 'Cart D']).slice(0, 2), A = AB[0], B = AB[1];
-      var fL = -s1, fR = s1; // the left cart is pushed left, the right cart is pushed right
+      // A is the cart moving toward B. flip = -1 mirrors the picture: A starts on the right and moves left.
+      var flip = pick([1, -1]);
+      var fA = -flip, fB = flip; // A is pushed back against its motion, B is pushed the way A was moving
       var lw = R(70, 120), rw = R(60, 110), bMoves = Math.random() < 0.5;
+      var Ax = flip > 0 ? 110 : 640 - 110 - lw, Bx = flip > 0 ? 370 : 640 - 370 - rw;
       var sizeWords = lw > rw + 10 ? A + ' is bigger.' : rw > lw + 10 ? B + ' is bigger.' : 'The carts are about the same size.';
-      var s = svg(640, 200, ground(20, 620, 170) + cart(110, 170, lw, 50, '') + txt(110 + lw / 2, 95, A, 'font-weight="700"') + varrow(110, 110 + lw, 125, 1, 'moving') + cart(370, 170, rw, 45, '') + txt(370 + rw / 2, 100, B, 'font-weight="700"') + (bMoves ? varrow(370, 370 + rw, 125, -1, 'moving') : txt(370 + rw / 2, 145, 'at rest', 'font-size="12"')) + plusKey(575, 70, plus),
-        A + ', on the left, moves right toward ' + B + ', which is ' + (bMoves ? 'moving left' : 'at rest') + '. ' + sizeWords + ' The plus direction key points ' + plus + '.');
-      var opts = shuffle([{ k: 'right', g: [[fL, 1], [fR, 1]] }, { k: 'swap', g: [[fR, 1], [fL, 1]] }, { k: 'unequal', g: rw > lw + 10 ? [[fL, 0.45], [fR, 1]] : [[fL, 1], [fR, 0.45]] } /* the distractor gives the bigger (or the moving) cart the bigger force */, { k: 'same', g: [[fR, 1], [fR, 1]] }]);
+      var s = svg(640, 200, ground(20, 620, 170) + cart(Ax, 170, lw, 50, '') + txt(Ax + lw / 2, 95, A, 'font-weight="700"') + varrow(Ax, Ax + lw, 125, flip, 'moving', 50) + cart(Bx, 170, rw, 45, '') + txt(Bx + rw / 2, 100, B, 'font-weight="700"') + (bMoves ? varrow(Bx, Bx + rw, 125, -flip, 'moving', 50) : txt(Bx + rw / 2, 145, 'at rest', 'font-size="12"')) + plusKey(575, 70, plus),
+        A + ', on the ' + (flip > 0 ? 'left' : 'right') + ', moves ' + dirWord(flip) + ' toward ' + B + ', which is ' + (bMoves ? 'moving ' + dirWord(-flip) : 'at rest') + '. ' + sizeWords + ' The plus direction key points right.');
+      var opts = shuffle([{ k: 'right', g: [[fA, 1], [fB, 1]] }, { k: 'swap', g: [[fB, 1], [fA, 1]] }, { k: 'unequal', g: rw > lw + 10 ? [[fA, 0.45], [fB, 1]] : [[fA, 1], [fB, 0.45]] } /* the distractor gives the bigger (or the moving) cart the bigger force */, { k: 'same', g: [[fB, 1], [fB, 1]] }]);
       return { scene: s,
         q: A + ' collides head-on with ' + B + '. Which pair of graphs shows the force on each cart from the other cart during the collision?', round: 'All the graphs use the same scale.',
         mc: opts.map(function (o) { return { k: o.k, html: '<span class="pair">' + miniGraph('ft', A, o.g[0][0], o.g[0][1]) + miniGraph('ft', B, o.g[1][0], o.g[1][1]) + '</span>', words: ftWords(A, o.g[0][0], o.g[0][1]) + '. ' + ftWords(B, o.g[1][0], o.g[1][1]) + '.' }; }),
         hint: 'Ask two questions. Which way does each cart get pushed? Are the two pushes the same size?',
-        why: ['During contact, ' + B + ' pushes ' + A + ' to the <b>left</b> and ' + A + ' pushes ' + B + ' to the <b>right</b>.', '+ is <b>' + plus + '</b>, so the force on ' + A + ' is ' + (fL > 0 ? 'positive (above the zero line)' : 'negative (below the zero line)') + ' and the force on ' + B + ' is ' + (fR > 0 ? 'positive' : 'negative') + '.', 'Newton\'s third law: the two forces are <b>equal in size</b>, even if one cart is bigger or moving faster.'],
+        why: ['During contact, ' + B + ' pushes ' + A + ' to the <b>' + dirWord(fA) + '</b> and ' + A + ' pushes ' + B + ' to the <b>' + dirWord(fB) + '</b>.', 'Right is positive, so the force on ' + A + ' is ' + (fA > 0 ? 'positive (above the zero line)' : 'negative (below the zero line)') + ' and the force on ' + B + ' is ' + (fB > 0 ? 'positive (above the zero line)' : 'negative (below the zero line)') + '.', 'Newton\'s third law: the two forces are <b>equal in size</b>, even if one cart is bigger or moving faster.'],
         miss: { swap: 'The directions are swapped. Ask: which way does each cart get shoved?', unequal: 'Compare the two peak heights. The bigger or faster cart does not push harder: the two forces in a third-law pair are always equal in size.', same: 'The two carts cannot push each other the same way. The forces point in opposite directions.' },
         signKeys: ['swap', 'same'] };
     }
@@ -209,13 +219,13 @@ var gen = {
       var k = key(l); if (k === want) return;
       var signOK = k.slice(0, 3) === want.slice(0, 3), trendOK = k.slice(3) === want.slice(3);
       miss[k] = signOK ? 'Your sign is right. Now the trend: longer arrows mean the line moves away from zero. Shorter arrows mean it moves toward zero.'
-        : trendOK ? 'Your trend is right. Now check the sign: do the arrows point with the + key or against it?'
-        : 'Start with the sign: compare the arrows to the + key. Then check whether the arrows get longer or shorter.';
+        : trendOK ? 'Your trend is right. Now check the sign: arrows that point right are positive, and arrows that point left are negative.'
+        : 'Start with the sign: right is positive and left is negative. Then check whether the arrows get longer or shorter.';
     });
     return { scene: s2,
       q: 'The dots show where a cart is every 1 second. Each arrow shows the cart\'s velocity at that moment. Which velocity-time graph matches the motion?',
       mc: shuffle(lines.map(function (l) { return { k: key(l) === want ? 'right' : key(l), html: miniGraph('vt', '', l[0], l[1]), words: vtWords(l[0], l[1]) }; })),
-      hint: 'First the sign: do the arrows point with the + key or against it? Then the trend: do the arrows get longer or shorter?',
+      hint: 'First the sign: right is positive and left is negative. Then the trend: do the arrows get longer or shorter?',
       why: ['+ is <b>' + plus + '</b>. The arrows point <b>' + dirWord(dir) + '</b>, so every velocity is <b>' + (sign > 0 ? 'positive' : 'negative') + '</b>: the line stays ' + (sign > 0 ? 'above' : 'below') + ' zero.', 'The arrows get <b>' + (speeding ? 'longer' : 'shorter') + '</b> (and the dots get ' + (speeding ? 'farther apart' : 'closer together') + '), so the line moves ' + (speeding ? 'away from' : 'toward') + ' zero.'],
       miss: miss, signKeys: Object.keys(miss).filter(function (k) { return k.slice(0, 3) !== want.slice(0, 3); }) };
   }
@@ -298,7 +308,7 @@ function checkNum(m) {
     finish(m); return;
   }
   var extra = '', signMiss = false;
-  if (Math.abs(Math.abs(x) - Math.abs(p.ans)) <= tol) { extra = 'Right size, wrong sign. Look at the arrows and the + key again.'; signMiss = true; }
+  if (Math.abs(Math.abs(x) - Math.abs(p.ans)) <= tol) { extra = 'Right size, wrong sign. Right and up are positive. Left and down are negative.'; signMiss = true; }
   else if (p.wrongIf) p.wrongIf.some(function (w) { if (Math.abs(x - w.v) <= tol) { extra = w.msg; signMiss = !!w.sign; return true; } return false; });
   if (c.tries === 0) {
     score(m, false, signMiss); c.tries = 1;
