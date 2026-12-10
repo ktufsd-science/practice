@@ -1,0 +1,210 @@
+/* KTUFSD SCIENCE WORK PAGE: the long student page where the real work happens (an investigation, a lab, a packet).
+   Consolidated from the For the Birds site as Mary Beth approved it on 2026-11-23 (ktufsd/for-the-birds/site/styles.css,
+   the "KTUFSD SCIENCE LOOK" layer and the Codex visual fixes after it). Same family as the hub and the student front
+   page: self-hosted Lato, the white KT logo lockup, an aurora header, the hub's indigo, violet, magenta and teal, and
+   the yellow "you are here" signal. The work area itself stays calm and light, because students read and type here
+   for a whole class period; the night sky is for arriving, not for reading.
+
+   Load after fonts.css. Pair with work.js for the step menu, part colors, progress bar and Back/Next. */
+
+:root{
+ /* hub colors */
+ --night:#0c1350;--indigo:#1b2380;--royal:#3b49b2;--violet:#5b2a9a;--magenta:#9a2f8f;--teal:#0f6f78;--signal:#ffd166;
+ /* reading surface */
+ --ink:#1d2240;--muted:#4f5574;--line:#d5d8e8;--paper:#f4f5fb;--soft:#eef0fa;--soft2:#e6e8f7;
+ /* the current part's accent (work.js sets body[data-accent] from the step on screen) */
+ --part:#3b49b2;--part-soft:#eceefb;
+ --font:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* PART ACCENTS: each part of the activity gets its own color on the card's top edge, the kicker, the progress bar and
+   the menu dots, the way each hub course has its own sky. Pick them in order of the activity. */
+body[data-accent="teal"]{--part:#0f6f78;--part-soft:#e6f4f5}
+body[data-accent="magenta"]{--part:#9a2f8f;--part-soft:#f7eaf5}
+body[data-accent="violet"]{--part:#5b2a9a;--part-soft:#f0eaf8}
+body[data-accent="royal"]{--part:#2f43b0;--part-soft:#e9ecfb}
+body[data-accent="purple"]{--part:#4b2aa6;--part-soft:#eeeafb}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:17px/1.6 var(--font);color:var(--ink);background:var(--paper)}
+h1,h2,h3,h4{font-family:var(--font);color:var(--ink)}
+a{color:var(--royal)}
+p{margin:0 0 12px}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px;box-shadow:0 0 0 5px var(--indigo)}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--indigo);padding:8px 14px;z-index:100;font-weight:700}
+.skip:focus{left:8px;top:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hide{display:none!important}
+[hidden]{display:none!important}
+
+/* MASTHEAD: the hub's aurora in a band, a few still stars, the logo lockup, then the activity title. */
+.mast{position:relative;overflow:hidden;color:#fff;background:var(--night);isolation:isolate}
+.mast::before{content:"";position:absolute;inset:-40% -10%;z-index:-2;background:
+ radial-gradient(ellipse 60% 90% at 18% 70%,rgba(63,192,200,.55),transparent 70%),
+ radial-gradient(ellipse 45% 120% at 62% 30%,rgba(193,63,196,.5),transparent 70%),
+ radial-gradient(ellipse 55% 100% at 44% 90%,rgba(66,29,145,.8),transparent 72%),
+ radial-gradient(ellipse 40% 110% at 92% 60%,rgba(165,121,215,.45),transparent 70%),
+ linear-gradient(115deg,#0c1350 0%,#1b2380 30%,#33187a 55%,#123d6e 80%,#0c1350 100%)}
+.mast::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.75;pointer-events:none;background-image:
+ radial-gradient(1.5px 1.5px at 8% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 23% 72%,#fff,transparent),
+ radial-gradient(1.6px 1.6px at 37% 22%,#fff,transparent),radial-gradient(1.2px 1.2px at 54% 64%,#fff,transparent),
+ radial-gradient(1.8px 1.8px at 71% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 86% 74%,#fff,transparent),
+ radial-gradient(1.4px 1.4px at 95% 18%,#fff,transparent)}
+@media (prefers-reduced-motion:no-preference){.mast::before{animation:mastDrift 40s ease-in-out infinite alternate}}
+@keyframes mastDrift{to{transform:translate3d(4%,-6%,0) scale(1.06)}}
+.mast .in{max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}
+.mast a{color:#fff;text-decoration:none}
+.lockup{display:flex;align-items:center;gap:12px;padding-right:22px;border-right:1px solid rgba(255,255,255,.28)}
+.lockup img{width:52px;height:52px;display:block}
+.lockup b{display:block;font:900 20px/1.05 var(--font)}
+.lockup small{display:block;font:700 10.5px/1.4 var(--font);letter-spacing:.2em;text-transform:uppercase;opacity:.92}
+.mast .ttl{margin-right:auto}
+.mast h1{font:900 clamp(1.35rem,2.6vw,1.9rem)/1.1 var(--font);color:#fff;margin:0}
+.mast .sub{display:block;font:700 12px/1.5 var(--font);letter-spacing:.14em;text-transform:uppercase;opacity:.9;margin-top:4px}
+
+/* TOOLBAR under the masthead: read aloud, text size, save/open. Labels in small caps, groups split by thin rules. */
+.toolbar{background:#fff;border-bottom:1px solid var(--line)}
+.toolbar .in{max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.toolbar .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.toolbar .lbl{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.toolbar .sep{width:1px;align-self:stretch;background:var(--line)}
+.toolbar .btn{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;min-height:36px;font-size:.92rem}
+.toolbar .btn svg{width:16px;height:16px;fill:currentColor}
+.filestat{font-size:.95rem;font-weight:700;color:var(--muted);padding:2px 4px}
+.filestat.warn{color:#8a3b00}
+
+/* LAYOUT: step menu on the left, one step at a time on the right. */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1200px;margin:0 auto;gap:24px;padding:24px}
+main{min-width:0;padding:0 24px 48px}
+
+/* STEP MENU: parts fold open and closed; the step you are on gets the yellow signal bar and a tint of its part color. */
+nav.side{position:sticky;top:16px;align-self:start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 0;max-height:calc(100vh - 32px);overflow:auto;font-size:.95rem}
+nav.side details+details{border-top:1px solid var(--line)}
+nav.side summary{cursor:pointer;padding:8px 12px;color:var(--ink);font-weight:900;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+nav.side button{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;border-left:5px solid transparent;background:none;padding:6px 16px;font:inherit;font-size:.9rem;color:var(--ink);cursor:pointer}
+nav.side button:hover{background:var(--soft)}
+nav.side button.on{background:var(--part-soft);border-left-color:var(--signal);font-weight:900}
+nav.side .dot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);margin-top:6px}
+nav.side button.seen .dot{background:var(--part);border-color:var(--part)}
+.mobnav{display:none;margin-bottom:12px}
+.mobnav select{width:100%}
+
+/* STEPS: only the current one shows; it lifts in gently. */
+section.step{display:none}
+section.step.on{display:block;animation:stepIn .25s ease}
+@keyframes stepIn{from{transform:translateY(6px)}to{transform:none}}
+
+/* THE WORK CARD: white, a colored top edge for the part of the activity you are in. */
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--part);border-radius:8px;padding:clamp(17px,3vw,40px);margin-bottom:16px;box-shadow:0 1px 2px rgba(20,24,70,.05)}
+.card h2{font-weight:900;font-size:clamp(1.45rem,2.6vw,2rem);line-height:1.1;letter-spacing:-.01em;margin:.25em 0 .45em}
+.card h2[tabindex]:focus{outline:none;box-shadow:none}
+.card h3{font-weight:900;font-size:1.2rem;margin:20px 0 8px}
+.kicker{font-size:.75rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--part);margin:0 0 4px}
+.lead{font-size:1.1rem}
+.who{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--part-soft);color:var(--part);margin-left:6px;vertical-align:middle;letter-spacing:.06em}
+.who.solo{background:#fff4d6;color:#7a5200}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+
+/* STATE OR SCORED QUESTIONS stand out: indigo frame, numbered tag, bigger bold wording. Never reword them. */
+.q{position:relative;background:#fbfbff;border:2px solid var(--indigo);border-radius:8px;padding:14px 52px 14px 16px;margin:16px 0}
+.q .qn{display:inline-block;background:var(--indigo);color:#fff;font-weight:700;font-size:1rem;border-radius:6px;padding:2px 10px;margin-right:8px}
+.q p{font-size:1.22rem;line-height:1.5;font-weight:700;margin:0}
+
+/* HELP BOXES: a thick left edge in a hub color, no rounded-card look. tip = how to, think = stop and think,
+   key = the big idea, safety = lab safety. */
+.box{position:relative;border-left:5px solid;border-radius:0 6px 6px 0;padding:14px 52px 14px 16px;margin:14px 0}
+.box h4{margin:0 0 6px;font-size:1rem}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.box.tip{background:#f1f3fc;border-color:var(--royal)}
+.box.think{background:#f8eff7;border-color:var(--magenta)}
+.box.key{background:#eaf5f5;border-color:var(--teal)}
+.box.safety{background:#fff7df;border-color:#c99a1a}
+.paperline{padding:.8rem 1rem;background:var(--part-soft);border-left:4px solid var(--part)}
+details.words{margin:10px 0;padding:8px 14px;border-left:4px solid var(--violet);background:#f4f2fc;border-radius:6px}
+details.example{margin:10px 0;border:1px dashed #b9bedc;border-radius:8px;padding:6px 14px;background:#fbfbff}
+summary{cursor:pointer;color:var(--indigo);font-weight:700;padding:.3em 0}
+.starter{font-size:.9rem;color:var(--muted);background:#f6f7fc;border:1px dashed #c9cde6;border-radius:4px;padding:8px 10px;margin:6px 0}
+.starter b{color:var(--ink)}
+
+/* FEEDBACK after a check: green right, red not yet, gold almost. */
+.fb{margin-top:8px;border-radius:4px;font-size:.95rem}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:#e4f3ec;color:#0f4d2c}.fb.no{background:#fbe9ec;color:#7a1b2b}.fb.hm{background:#fff4d6;color:#5c3d00}
+
+/* FORMS */
+label.f{display:block;font-weight:700;margin:12px 0 4px}
+textarea,input[type=text],input[type=number],input[type=date],select{font:inherit;color:var(--ink);background:#fff;border:1px solid #9aa0c2;border-radius:6px;padding:8px}
+textarea{width:100%;min-height:96px;resize:vertical}
+
+/* BUTTONS: indigo for the main action, white outline for the rest, yellow when a toggle is on. */
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{cursor:pointer;font:inherit;font-weight:700;background:var(--indigo);color:#fff;border:1px solid var(--indigo);border-radius:6px;padding:8px 14px;min-height:40px;line-height:22px}
+.btn:hover,.btn:focus-visible{background:var(--night);border-color:var(--night)}
+.btn.sec,.toolbar .btn{background:#fff;color:var(--indigo);border-color:#b9bedc}
+.btn.sec:hover,.toolbar .btn:hover,.btn.sec:focus-visible{background:var(--soft);color:var(--indigo)}
+.btn[aria-pressed="true"]{background:var(--signal);color:#111;border-color:#c99a1a}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:4px 10px;min-height:32px;font-size:.9rem}
+
+/* BACK / NEXT: Next is the yellow pill, the one thing on the page that says "go on". */
+.navbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.prog{flex:1;height:8px;background:#e1e3f2;border-radius:4px;overflow:hidden}
+.prog span{display:block;height:100%;width:0;background:var(--part);transition:width .3s}
+.stepnum{font-size:.82rem;color:var(--muted)}
+.btn.next{background:var(--signal);color:#111;border-color:#e0b343;border-radius:999px;padding:10px 26px;font-weight:900}
+.btn.next:hover{background:#ffc947}
+.btn.back{border-radius:999px}
+
+/* DATA */
+table{border-collapse:collapse;width:100%;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:middle}
+th{background:var(--soft2);font-weight:700}
+td input[type=number],td input[type=text],td select{width:100%;min-width:60px}
+table caption{text-align:left;font-weight:700}
+.tablewrap{overflow-x:auto}
+.stat{display:flex;gap:14px;align-items:center;background:var(--part-soft);border-radius:4px;padding:14px;margin:12px 0}
+.stat .n{font-size:2.2rem;font-weight:700;color:var(--part);line-height:1}
+figure{margin:12px 0}
+figure img,figure svg{display:block;max-width:100%;height:auto;border-radius:8px}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+
+/* NUDGE: the yellow reminder bar (for example, unsaved work). Sticks to the top while you scroll. */
+.nudge{position:sticky;top:8px;z-index:15;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;padding:10px 14px;background:#fff3cd;border:2px solid #c9a400;border-radius:8px;color:#3d3000;font-size:.95rem}
+
+/* DIALOGS sit on a dimmed night sky. */
+dialog{width:min(560px,94vw);max-height:92vh;overflow:auto;border:1px solid var(--line);padding:22px 24px;border-radius:10px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:rgba(12,19,80,.82)}
+dialog h2{margin-top:0;font-weight:900}
+body:has(dialog[open]){overflow:hidden}
+
+/* READ ALOUD highlight (the shared engine adds .reading to the sentence being spoken). */
+.reading{background:#fff1bf!important;outline:3px solid #c99a1a;outline-offset:2px;border-radius:3px}
+
+@media (max-width:900px){
+ .shell{grid-template-columns:1fr;padding:12px}
+ main{padding:0 0 40px}
+ nav.side{display:none}
+ .mobnav{display:block}
+ .cols{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+ .lockup{border-right:0;padding-right:0}.lockup img{width:40px;height:40px}
+ .mast .in{padding:12px 14px}
+ .card{padding:16px}
+ /* The toolbar becomes one sideways-scrolling row that fades at the right edge, so it never eats half the screen. */
+ .toolbar .in{flex-wrap:nowrap;overflow-x:auto;padding:8px 12px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+ .toolbar .grp{flex-wrap:nowrap}.toolbar .btn{white-space:nowrap}.toolbar .lbl,.toolbar .sep{display:none}
+}
+@media (prefers-reduced-motion:reduce){section.step.on{animation:none}.prog span{transition:none}}
+
+/* PRINT: anything printed follows the burple skill (Calibri, steel blue headings), not the screen look. A site with a
+   real paper version should build its own print view; this just keeps a plain Ctrl+P readable. */
+@media print{
+ .mast{background:#6B9BCC!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .mast::before,.mast::after,.toolbar,nav.side,.mobnav,.navbar,.nudge,.skip{display:none!important}
+ body{background:#fff;font:10.5pt/1.35 Calibri,Carlito,Arial,sans-serif;color:#1A160D}
+ .shell{display:block;padding:0}main{padding:0}
+ section.step{display:block!important;animation:none}
+ .card{border:0;border-top:0;box-shadow:none;padding:0;break-inside:avoid-page}
+ .card h2{font:700 13pt Calibri,Carlito,Arial,sans-serif;color:#6B9BCC;border-bottom:1.5px solid #6B9BCC;padding-bottom:2px}
+ .card h3{font:700 11pt Calibri,Carlito,Arial,sans-serif;color:#7B6BAF}
+}

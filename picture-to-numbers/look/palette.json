@@ -1,0 +1,59 @@
+{
+  "note": "Generated from home-scenes.js. MOOD = [page background, glow] per course; HOME = the aurora indigo.",
+  "HOME": [
+    "#0c1350",
+    "#3b49b2"
+  ],
+  "MOOD": {
+    "grade-5": [
+      "#0e3a3c",
+      "#2f9a9a"
+    ],
+    "grade-6": [
+      "#4d3b0e",
+      "#d9a63a"
+    ],
+    "grade-7": [
+      "#4a1820",
+      "#c4485a"
+    ],
+    "grade-8": [
+      "#2f3a10",
+      "#9bb43a"
+    ],
+    "biology": [
+      "#12402f",
+      "#3f8a52"
+    ],
+    "earth-space": [
+      "#102f55",
+      "#3b78c4"
+    ],
+    "chemistry": [
+      "#5b2a12",
+      "#e0793a"
+    ],
+    "physics": [
+      "#3a1f3d",
+      "#b25a8e"
+    ],
+    "general": [
+      "#1f2d38",
+      "#6f8fa6"
+    ]
+  },
+  "FALLBACK": [
+    [
+      "#3b2a1a",
+      "#b07a4a"
+    ],
+    [
+      "#1f3a33",
+      "#5fa38a"
+    ],
+    [
+      "#3a2f2f",
+      "#b0706a"
+    ]
+  ]
+}

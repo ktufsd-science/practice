@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Picture to Numbers</title>
+<meta name="theme-color" content="#0c1350">
+<link rel="stylesheet" href="look/fonts.css">
+<link rel="stylesheet" href="look/work.css">
+<link rel="stylesheet" href="ptn.css">
+<script>
+// Older links used #signs, #tables and #graphs. Send them to the matching step before the step code reads the address.
+(function () { var m = { '#signs': '#s-signs', '#tables': '#s-tables', '#graphs': '#s-graphs', '#results': '#s-results' }[location.hash]; if (m && history.replaceState) history.replaceState(null, '', m); })();
+</script>
+</head>
+<body data-site="picture-to-numbers">
+<a class="skip" href="#maincontent">Skip to the practice</a>
+
+<header class="mast"><div class="in">
+<span class="lockup"><img src="look/kt-logo-white.png" alt="KTUFSD" width="52" height="52"><span><b>Science</b><small>Practice</small></span></span>
+<div class="ttl"><h1>Picture to Numbers</h1><span class="sub">Physics · Skill practice</span></div>
+</div></header>
+
+<div class="toolbar" role="region" aria-label="Reading tools"><div class="in">
+<div class="grp"><span class="lbl">Read aloud</span>
+<button class="btn" id="ra-page" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span>Read this page</span></button>
+<button class="btn sec" id="ra-stop" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg><span>Stop</span></button>
+<button class="btn sec" id="ra-cant" type="button" aria-expanded="false" aria-controls="ra-help">Can't hear it?</button>
+<label class="sr-only" for="ra-rate">Reading speed</label><select id="ra-rate"><option value="0.75">Slow</option><option value="0.9">A little slow</option><option value="1" selected>Normal speed</option><option value="1.2">Fast</option></select>
+</div>
+<div class="sep" aria-hidden="true"></div>
+<div class="grp"><span class="lbl">Text size</span><button class="btn sec" id="ts-down" type="button" aria-label="Make text smaller">A&minus;</button><button class="btn sec" id="ts-up" type="button" aria-label="Make text bigger">A+</button></div>
+<div class="ra-help hide" id="ra-help" role="status"><b id="ra-help-lead">Can't hear the reading?</b> <span id="ra-help-text"></span> <button class="btn sec" id="ra-again" type="button">Try again</button></div>
+</div></div>
+
+<div class="shell">
+<nav class="side" id="sidenav" aria-label="Practice sections"></nav>
+<main id="maincontent" tabindex="-1">
+<div class="mobnav"><label for="mobsel" class="stepnum">Jump to a section</label><select id="mobsel"></select></div>
+
+<section class="step" id="s-start" data-part="Start" data-title="How it works" data-accent="teal">
+<div class="card">
+<p class="kicker">Start</p>
+<h2>Turn the picture into numbers</h2>
+<p class="lead">On a physics test, the numbers you need are often hidden in a picture. A sign hides in an arrow. A mass hides in a table. A size hides in the length of a vector. This page gives you practice finding them.</p>
+<div class="box key"><h4>The routine</h4>
+<ol class="routine">
+<li><b>Find the + direction.</b> Every picture has a + key. Look at it first.</li>
+<li><b>Sign every arrow.</b> An arrow that points with the + key is positive. An arrow that points against it is negative.</li>
+<li><b>Match each label to the table.</b> Find each letter in the picture, then find its row. Rows that are not in the picture do not belong in your math.</li>
+</ol>
+<p>Then do the math.</p></div>
+<details class="words" open><summary>Words on this page</summary><ul>
+<li><b>Signed value:</b> a number with + or − in front of it. The sign shows the direction. Write a minus sign for negative. You do not need to type a plus sign.</li>
+<li><b>Vector:</b> a quantity with a size and a direction, like velocity or force. A picture shows a vector as an arrow: the arrow's direction gives the sign, and its length shows the size. Arrows in the same picture are drawn to the same scale.</li>
+<li><b>Momentum (p):</b> mass times velocity, p = mv. It has a sign, just like velocity.</li>
+</ul></details>
+<div class="box tip"><h4>How scoring works</h4>
+<p>Only your <b>first try</b> counts in your results. If you miss, you get a hint and one more try. After that, you see the worked answer. Then click <b>New problem</b>. Every problem is new.</p><p>A problem you skip is not counted. Your results are your own report, so use them to see which skill needs more work.</p></div>
+<p>Practice all three skills in the menu. When you finish, open <b>My results</b>, copy them, and paste them into the assignment in Canvas.</p>
+<div class="btns"><a class="btn" href="#s-signs">Start with Arrows to signs</a></div>
+<p class="note">Your work stays in this browser. Nothing is sent anywhere.</p>
+</div>
+</section>
+
+<section class="step" id="s-signs" data-part="Practice" data-title="Arrows to signs" data-accent="magenta">
+<div class="card">
+<p class="kicker">Skill 1</p>
+<h2>Arrows to signs</h2>
+<p class="lead">The arrow holds the sign. Compare it to the + key before you write a number.</p>
+<div class="practice" data-mode="signs"></div>
+</div>
+</section>
+
+<section class="step" id="s-tables" data-part="Practice" data-title="Tables to diagrams" data-accent="violet">
+<div class="card">
+<p class="kicker">Skill 2</p>
+<h2>Tables to diagrams</h2>
+<p class="lead">The label in the picture points to a row in the table. The arrow in the picture gives the sign.</p>
+<div class="practice" data-mode="tables"></div>
+</div>
+</section>
+
+<section class="step" id="s-graphs" data-part="Practice" data-title="Vectors to graphs" data-accent="royal">
+<div class="card">
+<p class="kicker">Skill 3</p>
+<h2>Vectors to graphs</h2>
+<p class="lead">An arrow's direction tells you which side of zero the graph is on. Its length tells you how far from zero.</p>
+<div class="practice" data-mode="graphs"></div>
+</div>
+</section>
+
+<section class="step" id="s-results" data-part="Finish" data-title="My results" data-accent="purple">
+<div class="card">
+<p class="kicker">Finish</p>
+<h2>My results</h2>
+<p class="lead">These are your first tries on every problem you answered. Skipped problems are not counted. A first try still counts if you used the hint.</p>
+<div id="rtable"></div>
+<label class="f" for="rtext">Your results to paste into Canvas</label>
+<textarea id="rtext" readonly></textarea>
+<div class="btns"><button class="btn" id="copy" type="button">Copy my results</button><button class="btn sec" id="restart" type="button">Start over</button></div>
+<div class="fb" id="copied" role="status" aria-live="polite"></div>
+<div class="box tip"><h4>Turn it in</h4><p>Open the assignment in Canvas. Click in the answer box and paste (Ctrl+V). Then submit.</p></div>
+<p class="note">Your work stays in this browser. Nothing is sent anywhere. Start over clears your results on this computer.</p>
+</div>
+</section>
+
+<div class="navbar"><button class="btn sec back" id="backbtn" type="button">Back</button><div class="prog" aria-hidden="true"><span id="progbar"></span></div><span class="stepnum" id="stepnum"></span><button class="btn next" id="nextbtn" type="button">Next</button></div>
+</main>
+</div>
+<script src="look/work.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
