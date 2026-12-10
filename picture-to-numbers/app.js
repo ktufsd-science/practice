@@ -25,9 +25,16 @@ var NAMES = { signs: 'Arrows to signs', tables: 'Tables to diagrams', graphs: 'V
 // ---------- saved results (this browser only) ----------
 var KEY = 'ptn:results';
 var S;
-function fresh() { return { by: { signs: { c: 0, t: 0 }, tables: { c: 0, t: 0 }, graphs: { c: 0, t: 0 } }, signErr: 0, streak: 0, best: 0, since: new Date().toLocaleDateString() }; }
+// The goal (Andy Wann, 2026-12-10): each skill is done after 10 answered problems, or early with 5 first-try
+// correct answers in a row. The skills open in order. n counts answered problems; run is the current streak.
+var GOAL_N = 10, GOAL_RUN = 5;
+function freshGoal() { return { n: 0, run: 0, done: false, how: '' }; }
+function fresh() { return { by: { signs: { c: 0, t: 0 }, tables: { c: 0, t: 0 }, graphs: { c: 0, t: 0 } }, goal: { signs: freshGoal(), tables: freshGoal(), graphs: freshGoal() }, signErr: 0, best: 0, since: new Date().toLocaleDateString() }; }
 try { S = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { S = null; }
 if (!S || !S.by || !S.by.signs) S = fresh();
+if (!S.goal) S.goal = { signs: freshGoal(), tables: freshGoal(), graphs: freshGoal() }; // results saved before goals existed
+function prevMode(m) { return MODES[MODES.indexOf(m) - 1]; }
+function isOpen(m) { var pm = prevMode(m); return !pm || S.goal[pm].done; }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 // ---------- drawing ----------
@@ -233,12 +240,24 @@ var gen = {
 
 // ---------- one problem on screen ----------
 var boxes = {}, cur = {}, count = { signs: 0, tables: 0, graphs: 0 };
+function dots(k, total, cls) { var h = ''; for (var i = 0; i < total; i++) h += '<i class="' + cls + (i < k ? ' on' : '') + '"></i>'; return h; }
 function tallyHTML(m) {
-  var b = S.by[m];
-  return '<span>Correct on the first try: <b>' + b.c + '</b> of <b>' + b.t + '</b></span><span>Streak: <b>' + S.streak + '</b></span>';
+  var b = S.by[m], g = S.goal[m];
+  if (g.done) return '<span class="goalmet">Goal met</span><span>Correct on the first try: <b>' + b.c + '</b> of <b>' + b.t + '</b></span><span>In a row: <b>' + g.run + '</b></span>';
+  return '<span class="meter"><span>Problems answered: <b>' + g.n + '</b> of <b>' + GOAL_N + '</b></span><span class="cells" aria-hidden="true">' + dots(g.n, GOAL_N, 'cell') + '</span></span>' +
+    '<span class="meter"><span>Right on the first try in a row: <b>' + Math.min(g.run, GOAL_RUN) + '</b> of <b>' + GOAL_RUN + '</b></span><span class="cells" aria-hidden="true">' + dots(g.run, GOAL_RUN, 'star') + '</span></span>' +
+    '<span class="goalnote">Answer ' + GOAL_N + ' problems, or get ' + GOAL_RUN + ' in a row right on the first try. Each problem counts once. A wrong first try resets only your in-a-row count.</span>';
+}
+function lockedHTML(m) {
+  var pm = prevMode(m);
+  return '<div class="box lock"><h4>Finish ' + NAMES[pm] + ' to open ' + NAMES[m] + '</h4><p>Answer ' + GOAL_N + ' problems there, or get ' + GOAL_RUN + ' in a row right on the first try.</p>' +
+    '<p>' + NAMES[pm] + ': <b>' + S.goal[pm].n + '</b> of ' + GOAL_N + ' problems, <b>' + Math.min(S.goal[pm].run, GOAL_RUN) + '</b> of ' + GOAL_RUN + ' in a row.</p>' +
+    '<div class="btns"><a class="btn" href="#s-' + pm + '">Go to ' + NAMES[pm] + '</a></div></div>';
 }
 function render(m, focus) {
-  var box = boxes[m], p = gen[m]();
+  var box = boxes[m];
+  if (!isOpen(m)) { cur[m] = null; box.innerHTML = lockedHTML(m); return; }
+  var p = gen[m]();
   cur[m] = { p: p, tries: 0, done: false }; count[m]++;
   var pk = (p.scene.match(/plus direction key points (\w+)/) || [])[1];
   var body;
@@ -264,11 +283,42 @@ function render(m, focus) {
   else $('.frm', box).addEventListener('submit', function (e) { e.preventDefault(); checkNum(m); });
   if (focus) { window.__raStop && window.__raStop(); $('.probnum', box).focus(); var top = box.getBoundingClientRect().top; if (top < 0) box.scrollIntoView({ block: 'start' }); }
 }
-function score(m, ok, signMiss) {
+var news = {}; // what to celebrate when the current problem ends
+function score(m, ok, signMiss, answered) {
+  var g = S.goal[m];
   S.by[m].t++;
-  if (ok) { S.by[m].c++; S.streak++; S.best = Math.max(S.best, S.streak); } else { S.streak = 0; if (signMiss) S.signErr++; }
+  if (ok) { S.by[m].c++; g.run++; S.best = Math.max(S.best, g.run); } else { g.run = 0; if (signMiss) S.signErr++; }
+  if (answered !== false) g.n++; // showing the answer before trying breaks the streak but is not an answered problem
+  if (!g.done && (g.run >= GOAL_RUN || g.n >= GOAL_N)) { g.done = true; g.how = g.run >= GOAL_RUN ? 'run' : 'ten'; news[m] = 'done'; }
+  else if (!g.done && ok && g.run === 3) news[m] = 'three';
   save();
   MODES.forEach(function (k) { var t = boxes[k] && $('.tally', boxes[k]); if (t) t.innerHTML = tallyHTML(k); });
+  updateMenu();
+}
+function updateMenu() {
+  MODES.forEach(function (k, i) {
+    var b = $('#sidenav button[data-i="' + (i + 1) + '"]'), o = $('#mobsel option[value="' + (i + 1) + '"]');
+    var st = S.goal[k].done ? 'Done' : isOpen(k) ? '' : 'Locked';
+    if (b) {
+      b.classList.toggle('locked', st === 'Locked'); b.classList.toggle('met', st === 'Done');
+      var tag = $('.gtag', b); if (!tag) { tag = document.createElement('span'); tag.className = 'gtag'; b.appendChild(tag); }
+      tag.textContent = st;
+    }
+    if (o) o.textContent = NAMES[k] + (st ? ' (' + st.toLowerCase() + ')' : '');
+  });
+  var gl = $('#goallist'); if (gl) gl.innerHTML = MODES.map(function (k) {
+    var g = S.goal[k], st = g.done ? '<b>Done</b>' : isOpen(k) ? g.n + ' of ' + GOAL_N + ' problems, ' + Math.min(g.run, GOAL_RUN) + ' of ' + GOAL_RUN + ' in a row' : 'Opens after ' + NAMES[prevMode(k)];
+    return '<li class="' + (g.done ? 'met' : isOpen(k) ? 'open' : 'locked') + '"><span>' + NAMES[k] + '</span><span>' + st + '</span></li>';
+  }).join('');
+}
+function cheer(m) {
+  var what = news[m]; news[m] = null; if (!what) return '';
+  if (what === 'three') return '<div class="cheer small"><b>3 in a row.</b> Two more right on the first try and this skill is done.</div>';
+  var g = S.goal[m], nx = MODES[MODES.indexOf(m) + 1];
+  var all = MODES.every(function (k) { return S.goal[k].done; });
+  return '<div class="cheer big"><h3>' + (all ? 'All three skills done!' : NAMES[m] + ': goal met!') + '</h3>' +
+    '<p>' + (g.how === 'run' ? 'You got ' + GOAL_RUN + ' in a row right on the first try.' : 'You answered ' + GOAL_N + ' problems.') + (all ? ' Open My results and copy them.' : nx ? ' ' + NAMES[nx] + ' is open now.' : '') + '</p>' +
+    '<div class="btns"><a class="btn" href="#s-' + (nx && !all ? nx : 'results') + '">' + (nx && !all ? 'Go to ' + NAMES[nx] : 'See my results') + '</a></div>' + '</div>';
 }
 function say(m, cls, head, extra, showWhy) {
   var c = cur[m], fb = $('.fb', boxes[m]);
@@ -285,11 +335,12 @@ function finish(m) {
     if (c.p.mc[+b.getAttribute('data-i')].k === 'right') { b.classList.add('right'); $('.tag', b).textContent = 'Correct'; }
   });
   var nb = $('.newb', box); nb.textContent = 'New problem'; nb.classList.remove('sec');
+  var ch = cheer(m); if (ch) { $('.fb', box).insertAdjacentHTML('beforeend', ch); if (/cheer big/.test(ch)) { nb.textContent = 'Keep practicing here'; nb.classList.add('sec'); } }
   $('.fb', box).focus({ preventScroll: true });
 }
 function reveal(m, head) {
   if (cur[m].done) return;
-  if (cur[m].tries === 0) score(m, false, false); // showing the answer before any try counts as a miss
+  if (cur[m].tries === 0) score(m, false, false, false); // showing the answer before any try counts as a miss, not an answer
   say(m, 'no', head, '', true); finish(m);
 }
 var NUM = /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
@@ -335,27 +386,33 @@ function choose(m, i, btn) {
 
 // ---------- results ----------
 function pct(c, t) { return t ? Math.round(100 * c / t) + '%' : ''; }
+function goalWords(k) {
+  var g = S.goal[k];
+  return g.done ? (g.how === 'run' ? 'Met (' + GOAL_RUN + ' in a row)' : 'Met (' + GOAL_N + ' problems)') : isOpen(k) ? 'Not yet (' + g.n + ' of ' + GOAL_N + ')' : 'Not open yet';
+}
 function showResults() {
-  var tc = 0, tt = 0, rows = MODES.map(function (k) { var b = S.by[k]; tc += b.c; tt += b.t; return [NAMES[k], b.c, b.t]; });
-  $('#rtable').innerHTML = '<div class="tablewrap"><table class="data"><caption>First tries since ' + S.since + '</caption><tr><th scope="col">Skill</th><th scope="col">Correct</th><th scope="col">Tried</th><th scope="col">Score</th></tr>' +
-    rows.map(function (r) { return r[2] ? '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + pct(r[1], r[2]) + '</td></tr>' : '<tr><td>' + r[0] + '</td><td colspan="3" class="none">No problems yet</td></tr>'; }).join('') +
-    '<tr><td><b>Total</b></td><td><b>' + tc + '</b></td><td><b>' + tt + '</b></td><td><b>' + pct(tc, tt) + '</b></td></tr></table></div>' +
+  var tc = 0, tt = 0, rows = MODES.map(function (k) { var b = S.by[k]; tc += b.c; tt += b.t; return [NAMES[k], b.c, b.t, goalWords(k)]; });
+  var met = MODES.filter(function (k) { return S.goal[k].done; }).length;
+  $('#rtable').innerHTML = '<div class="tablewrap"><table class="data"><caption>First tries since ' + S.since + '</caption><tr><th scope="col">Skill</th><th scope="col">Goal</th><th scope="col">Correct</th><th scope="col">Tried</th><th scope="col">Score</th></tr>' +
+    rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[3] + '</td>' + (r[2] ? '<td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + pct(r[1], r[2]) + '</td>' : '<td colspan="3" class="none">No problems yet</td>') + '</tr>'; }).join('') +
+    '<tr><td><b>Total</b></td><td><b>' + met + ' of 3 met</b></td><td><b>' + tc + '</b></td><td><b>' + tt + '</b></td><td><b>' + pct(tc, tt) + '</b></td></tr></table></div>' +
     '<p>Likely sign mistakes on first tries: <b>' + S.signErr + '</b>. Best streak: <b>' + S.best + '</b>.</p>';
   $('#rtext').value = ['Picture to Numbers practice results', 'Self-reported. Only first tries count.', 'Since: ' + S.since + '   Copied: ' + new Date().toLocaleDateString()]
-    .concat(rows.map(function (r) { return r[0] + ': ' + (r[2] ? r[1] + ' of ' + r[2] + ' correct (' + pct(r[1], r[2]) + ')' : 'No problems yet'); }))
-    .concat(['Total: ' + tc + ' of ' + tt + ' correct' + (tt ? ' (' + pct(tc, tt) + ')' : ''), 'Likely sign mistakes on first tries: ' + S.signErr, 'Best streak: ' + S.best]).join('\n');
+    .concat(rows.map(function (r) { return r[0] + ': goal ' + r[3].charAt(0).toLowerCase() + r[3].slice(1) + '. ' + (r[2] ? r[1] + ' of ' + r[2] + ' correct (' + pct(r[1], r[2]) + ')' : 'No problems yet'); }))
+    .concat(['Goals met: ' + met + ' of 3', 'Total: ' + tc + ' of ' + tt + ' correct' + (tt ? ' (' + pct(tc, tt) + ')' : ''), 'Likely sign mistakes on first tries: ' + S.signErr, 'Best streak: ' + S.best]).join('\n');
   $('#copied').className = 'fb'; $('#copied').textContent = '';
 }
 $('#copy').addEventListener('click', function () {
   var ta = $('#rtext'), msg = $('#copied');
   function selected() { ta.focus(); ta.select(); msg.className = 'fb hm'; msg.textContent = 'Your results are selected. Press Ctrl+C to copy them.'; }
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { msg.className = 'fb ok'; msg.textContent = 'Copied. Now paste them into the assignment in Canvas.'; }, selected);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(function () { msg.className = 'fb ok'; msg.textContent = 'Copied. If your teacher assigned this in Canvas, paste them into that assignment.'; }, selected);
   else selected();
 });
 $('#restart').addEventListener('click', function () {
   if (!confirm('Clear your results on this computer and start over?')) return;
   S = fresh(); save(); showResults();
   MODES.forEach(function (k) { if (boxes[k]) render(k, false); });
+  updateMenu();
 });
 
 // ---------- wiring to the step menu ----------
@@ -364,10 +421,13 @@ $$('.practice').forEach(function (el) { boxes[el.getAttribute('data-mode')] = el
 $$('#sidenav details').forEach(function (d) { d.open = true; });
 function onStep(step) {
   var box = $('.practice', step);
-  if (box) { var m = box.getAttribute('data-mode'); if (!cur[m]) render(m, false); else $('.tally', box).innerHTML = tallyHTML(m); }
+  if (box) { var m = box.getAttribute('data-mode'); if (!cur[m]) render(m, false); else { var t = $('.tally', box); if (t) t.innerHTML = tallyHTML(m); } }
+  updateMenu();
   if (step.id === 's-results') showResults();
 }
 document.addEventListener('stepchange', function (e) { onStep(e.detail.step); });
+// Test hook for automated checks only (?ptntest in the address); students never see it.
+if (/[?&]ptntest\b/.test(location.search)) window.__ptn = { cur: cur, boxes: boxes, S: function () { return S; } };
 if (window.KTWork) onStep(KTWork.steps[KTWork.current()]);
 
 // ---------- read aloud ----------
