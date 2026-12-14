@@ -744,30 +744,24 @@
       return L.join('\n');
     };
 
-    const CHIP = {
-      correct: ['#1f7a3a', '#e6f4ea', '#9fd1ae', '✓'],
-      incorrect: ['#b3261e', '#fdecea', '#f0a9a3', '✗'],
-      self: ['#8a5a00', '#fff4d6', '#e9c97a', '?'],
-      blank: ['#5f6b73', '#eef1f3', '#c9d0d4', '–']
-    };
+    // Canvas's essay box strips inline styles on paste (colors, backgrounds,
+    // borders, widths) but keeps bold, italics, line breaks and characters.
+    // So the card uses only those, and the color comes from the symbols
+    // themselves: emoji marks keep their red and green after Canvas cleans it.
+    const MARK = { correct: '✅', incorrect: '❌', self: '📝', blank: '➖' };
     const buildHTML = () => {
-      const chips = res.map(x => {
-        const [fg, bg, bd, mark] = CHIP[x.s] || CHIP.blank;
-        return `<span style="display:inline-block;font-weight:bold;font-size:12px;padding:1px 7px;margin:0 3px 3px 0;border-radius:10px;border:1px solid ${bd};background:${bg};color:${fg}">${x.it.n} ${mark}</span>`;
-      }).join('');
-      const td = 'padding:4px 8px;border-top:1px solid #e3e6e8;vertical-align:top';
-      const rows = missRows.map(x => `<tr><td style="${td};white-space:nowrap;width:1%"><b>Q${x.it.n}</b>${x.it.type === 'mc' && x.s !== 'blank' ? ` <span style="color:#6b7780">(${esc(x.r)})</span>` : ''}</td><td style="${td}">${esc(reasonFor(x))}</td></tr>`)
-        .concat(teacherItems.map(x => {
-          const z = likelyZero(x), n = tN(x.it);
-          return `<tr><td style="${td};white-space:nowrap;width:1%"><b>Q${x.it.n}</b> <span style="color:#8a5a00">to grade</span></td><td style="${td}"><i>"${esc(writtenText(x.it, x.r) || ITEMS.describe(x.it, x.r))}"</i>`
-            + (n.needs ? `<br><span style="color:#5f6b73">Full credit needs: ${esc(n.needs)}</span>` : '')
-            + (z ? `<br><b style="color:#b3261e">Likely 0: ${esc(z)}</b>` : '') + '</td></tr>';
-        })).join('');
-      return `<div style="border:1px solid #cfd6db;padding:8px 10px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.4;max-width:640px">`
-        + `<div><span style="display:inline-block;background:#394b58;color:#ffffff;font-weight:bold;font-size:20px;padding:2px 10px;border-radius:4px;margin:0 8px 4px 0">${gotPts}/${autoMax}${teacherItems.length ? ` <span style="font-size:12px">+${teacherPts} to grade</span>` : ''}</span>${chips}</div>`
-        + `<div style="font-size:12px;color:#5f6b73;margin:2px 0 4px">${esc(setLabel)} &middot; ${esc(enterLine)}</div>`
-        + (rows ? `<table style="border-collapse:collapse;width:100%">${rows}</table>` : `<div style="color:#1f7a3a;font-weight:bold">All correct</div>`)
-        + `</div>`;
+      const strip = res.map(x => `Q${x.it.n}&nbsp;${MARK[x.s] || MARK.blank}`).join(' &nbsp; ');
+      const misses = missRows.map(x => `${MARK[x.s] || MARK.blank} <b>Q${x.it.n}${x.it.type === 'mc' && x.s !== 'blank' ? ` (${esc(x.r)})` : ''}</b>: ${esc(reasonFor(x))}`);
+      const graded = teacherItems.map(x => {
+        const z = likelyZero(x), n = tN(x.it);
+        return `${MARK.self} <b>Q${x.it.n} to grade</b>: <i>"${esc(writtenText(x.it, x.r) || ITEMS.describe(x.it, x.r))}"</i>`
+          + (n.needs ? `<br>Full credit needs: ${esc(n.needs)}` : '')
+          + (z ? `<br><b>Likely 0: ${esc(z)}</b>` : '');
+      });
+      const body = misses.concat(graded);
+      return `<p><b>SCORE ${gotPts}/${autoMax}</b>${teacherItems.length ? ` (+${teacherPts} to grade)` : ''} &middot; <b>${esc(enterLine)}</b><br>${esc(setLabel)}</p>`
+        + `<p>${strip}</p>`
+        + (body.length ? body.map(b => `<p>${b}</p>`).join('') : `<p>${MARK.correct} <b>All correct</b></p>`);
     };
 
     app.innerHTML = '';
